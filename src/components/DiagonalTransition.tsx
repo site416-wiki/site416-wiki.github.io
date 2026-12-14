@@ -86,6 +86,8 @@ export function DiagonalTransitionProvider({ children }: { children: ReactNode }
       const goingToConas = to.includes('/subfactions/conas');
       const goingToVirux = to.includes('/subfactions/virux');
       const goingToFuroshiwa = to.includes('/subfactions/furoshiwa');
+      const goingToAmbrose = to.includes('/subfactions/ambrose');
+      const goingToAwcy = to.includes('/subfactions/awcy');
       setDirection(
         goingToFad ||
           goingToIca ||
@@ -107,20 +109,22 @@ export function DiagonalTransitionProvider({ children }: { children: ReactNode }
           goingToAsc ||
           goingToConas ||
           goingToVirux ||
-          goingToFuroshiwa
+          goingToFuroshiwa ||
+          goingToAmbrose ||
+          goingToAwcy
           ? 'forward'
           : 'reverse'
       );
       setAccentTone(
         goingToFad || goingToVirux
           ? 'teal'
-          : goingToIca || goingToAngus
+          : goingToIca || goingToAngus || goingToAwcy
             ? 'crimson'
             : goingToTsb
               ? 'blue'
               : goingToTpr
                 ? 'white'
-                : goingToCdrp || goingToMp || goingToL88 || goingToEt
+                : goingToCdrp || goingToMp || goingToL88 || goingToEt || goingToAmbrose
                   ? 'amber'
               : goingToDri
                 ? 'emerald'

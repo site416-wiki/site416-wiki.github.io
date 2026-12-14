@@ -28,6 +28,8 @@ import AscPage from './pages/AscPage';
 import ConasPage from './pages/ConasPage';
 import ViruxPage from './pages/ViruxPage';
 import FuroshiwaPage from './pages/FuroshiwaPage';
+import AmbrosePage from './pages/AmbrosePage';
+import AwcyPage from './pages/AwcyPage';
 import HomePage from './pages/HomePage';
 import { DiagonalTransitionProvider, usePageFlip } from './components/DiagonalTransition';
 import { CORE_DEPARTMENTS } from './components/DepartmentsDropdown';
@@ -858,6 +860,8 @@ export function App() {
           <Route path="/subfactions/conas" element={<ConasPage />} />
           <Route path="/subfactions/virux" element={<ViruxPage />} />
           <Route path="/subfactions/furoshiwa" element={<FuroshiwaPage />} />
+          <Route path="/subfactions/ambrose" element={<AmbrosePage />} />
+          <Route path="/subfactions/awcy" element={<AwcyPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </DiagonalTransitionProvider>

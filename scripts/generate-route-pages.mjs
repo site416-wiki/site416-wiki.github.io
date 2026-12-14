@@ -248,6 +248,24 @@ const ROUTES = [
     favicon: '/images/furoshiwa-logo.png',
     color: '#070c10',
   },
+  {
+    route: 'subfactions/ambrose',
+    title: 'Ambrose Restaurants · Site-416',
+    description:
+      'Servir le meilleur du meilleur. The premier inter-dimensional anomalous dining experience across Front of House, Back of House, Security Wing, and External Affairs.',
+    og: 'og-ambrose.jpg',
+    favicon: '/images/ambrose-logo.png',
+    color: '#0d0812',
+  },
+  {
+    route: 'subfactions/awcy',
+    title: 'Are We Cool Yet? · Site-416',
+    description:
+      'Art for Art’s Sake! Anomalous art movement operating Official Anartists, RENA living paintings, and The High Art Council.',
+    og: 'og-awcy.jpg',
+    favicon: '/images/awcy-logo.png',
+    color: '#090507',
+  },
 ];
 
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');

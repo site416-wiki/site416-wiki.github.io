@@ -169,6 +169,13 @@ const DIRECTORY_GROUPS: DirectoryGroup[] = [
     heading: 'Subfactions',
     items: [
       {
+        path: '/subfactions/ambrose',
+        name: 'Ambrose Restaurants',
+        logo: '/images/ambrose-logo.png',
+        accent: 'text-amber-300',
+        summary: 'Inter-dimensional anomalous fine-dining chain serving Site-416 across Front of House, Back of House, Security, and External Affairs.',
+      },
+      {
         path: '/subfactions/angus',
         name: 'ANGUS Corporation',
         logo: '/images/angus-logo.png',
@@ -181,6 +188,13 @@ const DIRECTORY_GROUPS: DirectoryGroup[] = [
         logo: '/images/asc-logo.png',
         accent: 'text-purple-300',
         summary: 'NASA and SpaceX remnants partnering with Site-416 to operate the FEVC-01 Reactor Core and study extraterrestrial anomalies.',
+      },
+      {
+        path: '/subfactions/awcy',
+        name: 'Are We Cool Yet?',
+        logo: '/images/awcy-logo.png',
+        accent: 'text-red-400',
+        summary: 'Art for Art’s Sake! Anomalous art movement operating Official Anartists, living-painting squadron RENA, and The High Art Council.',
       },
       {
         path: '/subfactions/conas',

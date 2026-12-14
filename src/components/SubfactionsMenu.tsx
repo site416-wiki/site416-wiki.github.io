@@ -10,6 +10,11 @@ export interface SubfactionNavItem {
 
 export const SUBFACTIONS: SubfactionNavItem[] = [
   {
+    path: '/subfactions/ambrose',
+    label: 'Ambrose Restaurants',
+    colorClass: 'text-amber-300 hover:text-amber-200',
+  },
+  {
     path: '/subfactions/angus',
     label: 'ANGUS Corporation',
     colorClass: 'text-red-300 hover:text-red-200',
@@ -18,6 +23,11 @@ export const SUBFACTIONS: SubfactionNavItem[] = [
     path: '/subfactions/asc',
     label: 'Apex Stellar Control',
     colorClass: 'text-purple-300 hover:text-purple-200',
+  },
+  {
+    path: '/subfactions/awcy',
+    label: 'Are We Cool Yet?',
+    colorClass: 'text-red-400 hover:text-red-300',
   },
   {
     path: '/subfactions/conas',
