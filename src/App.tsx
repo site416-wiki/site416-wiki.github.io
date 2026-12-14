@@ -22,6 +22,7 @@ import Zulu9Page from './pages/Zulu9Page';
 import EtPage from './pages/EtPage';
 import Iota4Page from './pages/Iota4Page';
 import UngocPage from './pages/UngocPage';
+import UngocPsycheSubpage from './pages/UngocPsycheSubpage';
 import HomePage from './pages/HomePage';
 import { DiagonalTransitionProvider, usePageFlip } from './components/DiagonalTransition';
 
@@ -964,6 +965,7 @@ export function App() {
           <Route path="/et" element={<EtPage />} />
           <Route path="/subfactions/iota-4" element={<Iota4Page />} />
           <Route path="/subfactions/ungoc" element={<UngocPage />} />
+          <Route path="/subfactions/ungoc/psyche" element={<UngocPsycheSubpage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </DiagonalTransitionProvider>

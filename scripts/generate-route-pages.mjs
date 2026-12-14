@@ -194,6 +194,15 @@ const ROUTES = [
     favicon: '/images/ungoc-logo.png',
     color: '#060a12',
   },
+  {
+    route: 'subfactions/ungoc/psyche',
+    title: 'PSYCHE Embassy · UN Global Occult Coalition · Site-416',
+    description:
+      'External relations, negotiations, partnerships, alliances, Special Observers, and Ambassadors of the UN Global Occult Coalition.',
+    og: 'og-ungoc-psyche.jpg',
+    favicon: '/images/ungoc-psyche.png',
+    color: '#060a12',
+  },
 ];
 
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
