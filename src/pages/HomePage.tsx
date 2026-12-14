@@ -257,16 +257,6 @@ export default function HomePage() {
               Discord
               <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
             </a>
-            <div className="hidden items-center gap-2 rounded-full border border-white/15 bg-[#12141a]/70 px-3.5 py-1.5 text-[13px] font-medium text-white/90 backdrop-blur-md sm:flex">
-              <img
-                src="./images/ec-official-seal.png"
-                alt="Site-416 Seal"
-                width={20}
-                height={20}
-                className="h-5 w-5 object-contain"
-              />
-              <span>Svalbard</span>
-            </div>
           </div>
         </header>
 
