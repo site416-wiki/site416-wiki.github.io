@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+html.og-capture,
+html.og-capture body {
+  overflow: hidden !important;
+}
+html.og-capture header {
+  display: none !important;
+}
+html.og-capture section:first-of-type {
+  height: 630px !important;
+  min-height: 630px !important;
+  max-height: 630px !important;
+}
+
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
