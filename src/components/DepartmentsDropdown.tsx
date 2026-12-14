@@ -5,35 +5,107 @@ import { usePageFlip } from './DiagonalTransition';
 export interface DepartmentNavItem {
   path: string;
   label: string;
-  logo: string;
-  logoClass?: string;
+  colorClass: string;
+  activeClass: string;
 }
 
 export const CORE_DEPARTMENTS: DepartmentNavItem[] = [
-  { path: '/ec', label: 'Ethics Committee', logo: '/images/ec-logo.png' },
-  { path: '/ica', label: 'Internal Compliance Authority', logo: '/images/ica-logo.png' },
-  { path: '/cdrp', label: 'Class-D Reform Programme', logo: '/images/cdrp-logo.png' },
-  { path: '/dri', label: 'Develon Research Institute', logo: '/images/dri-logo.png' },
-  { path: '/ami', label: 'Archangel Medical Institute', logo: '/images/ami-logo.png' },
-  { path: '/raisa', label: 'RAISA', logo: '/images/raisa-logo.png' },
-  { path: '/ipb', label: 'Internal Press Bureau', logo: '/images/ipb-logo.png' },
-  { path: '/ettra', label: 'ETTRA', logo: '/images/ettra-logo.png' },
+  {
+    path: '/ami',
+    label: 'Archangel Medical Institute',
+    colorClass: 'text-violet-300 hover:bg-white/10 hover:text-violet-200',
+    activeClass: 'bg-violet-400/20 font-semibold text-violet-200',
+  },
+  {
+    path: '/cdrp',
+    label: 'Class-D Reform Programme',
+    colorClass: 'text-amber-300 hover:bg-white/10 hover:text-amber-200',
+    activeClass: 'bg-amber-500/15 font-semibold text-amber-200',
+  },
+  {
+    path: '/dri',
+    label: 'Develon Research Institute',
+    colorClass: 'text-emerald-300 hover:bg-white/10 hover:text-emerald-200',
+    activeClass: 'bg-emerald-500/15 font-semibold text-emerald-200',
+  },
+  {
+    path: '/et',
+    label: 'Engineering & Technical',
+    colorClass: 'text-yellow-300 hover:bg-white/10 hover:text-yellow-200',
+    activeClass: 'bg-yellow-400/15 font-semibold text-yellow-200',
+  },
+  {
+    path: '/ec',
+    label: 'Ethics Committee',
+    colorClass: 'text-white/85 hover:bg-white/10 hover:text-white',
+    activeClass: 'bg-white/15 font-semibold text-white',
+  },
+  {
+    path: '/ettra',
+    label: 'ETTRA',
+    colorClass: 'text-orange-300 hover:bg-white/10 hover:text-orange-200',
+    activeClass: 'bg-orange-500/20 font-semibold text-orange-200',
+  },
+  {
+    path: '/ica',
+    label: 'Internal Compliance Authority',
+    colorClass: 'text-red-300 hover:bg-white/10 hover:text-red-200',
+    activeClass: 'bg-red-500/15 font-semibold text-red-200',
+  },
+  {
+    path: '/ipb',
+    label: 'Internal Press Bureau',
+    colorClass: 'text-[#e85d42] hover:bg-white/10 hover:text-[#f3ece1]',
+    activeClass: 'bg-[#e85d42]/20 font-semibold text-[#f3ece1]',
+  },
+  {
+    path: '/mtf/lambda-88',
+    label: 'λ-88 “The Bulwark”',
+    colorClass: 'text-amber-300 hover:bg-white/10 hover:text-amber-200',
+    activeClass: 'bg-amber-500/20 font-semibold text-amber-200',
+  },
+  {
+    path: '/nrc',
+    label: 'Nordic Regional Command',
+    colorClass: 'text-[#8cd8c7] hover:bg-white/10 hover:text-[#b2ece0]',
+    activeClass: 'bg-[#58b8a4]/20 font-semibold text-[#b2ece0]',
+  },
+  {
+    path: '/oota',
+    label: 'Office of The Administrator',
+    colorClass: 'text-white/80 hover:bg-white/10 hover:text-white',
+    activeClass: 'bg-white/15 font-semibold text-white',
+  },
+  {
+    path: '/raisa',
+    label: 'RAISA',
+    colorClass: 'text-[#e8e4d5] hover:bg-white/10 hover:text-white',
+    activeClass: 'bg-white/15 font-semibold text-white',
+  },
+  {
+    path: '/ssf',
+    label: 'Site Security Force',
+    colorClass: 'text-blue-300 hover:bg-white/10 hover:text-blue-200',
+    activeClass: 'bg-blue-500/20 font-semibold text-blue-200',
+  },
+  {
+    path: '/mtf/zulu-9',
+    label: 'Zulu-9 “Pax Praetoriana”',
+    colorClass: 'text-[#d4c5a9] hover:bg-white/10 hover:text-white',
+    activeClass: 'bg-[#d4c5a9]/20 font-semibold text-white',
+  },
 ];
 
 interface DepartmentsDropdownProps {
-  currentPath: string;
+  currentPath?: string;
   surfaceClass?: string;
-  activeClass?: string;
-  hoverClass?: string;
-  buttonClass?: string;
+  onOpen?: () => void;
 }
 
 export function DepartmentsDropdown({
   currentPath,
   surfaceClass = 'border-white/15 bg-[#0f1014]/95',
-  activeClass = 'bg-white/12 text-white',
-  hoverClass = 'text-white/75 hover:bg-white/10 hover:text-white',
-  buttonClass = 'text-white/90 hover:text-white',
+  onOpen,
 }: DepartmentsDropdownProps) {
   const { flipTo } = usePageFlip();
   const [open, setOpen] = useState(false);
@@ -60,22 +132,25 @@ export function DepartmentsDropdown({
     <div ref={ref} className="relative">
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={() =>
+          setOpen((o) => {
+            const next = !o;
+            if (next && onOpen) onOpen();
+            return next;
+          })
+        }
         aria-expanded={open}
         aria-haspopup="menu"
-        className={`flex items-center gap-1 rounded-full px-1 py-0.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${buttonClass}`}
+        className="inline-flex items-center gap-1 transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
       >
-        <span>Departments</span>
-        <ChevronDown
-          className={`h-3.5 w-3.5 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
-          aria-hidden="true"
-        />
+        Departments
+        <ChevronDown className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
       </button>
 
       {open ? (
         <div
           role="menu"
-          className={`absolute left-0 top-full mt-3 w-72 rounded-2xl border p-2 shadow-2xl backdrop-blur-xl ${surfaceClass}`}
+          className={`absolute top-full left-1/2 mt-2.5 grid w-[440px] -translate-x-1/2 grid-cols-2 gap-1 rounded-2xl border p-2.5 shadow-2xl backdrop-blur-xl ${surfaceClass}`}
         >
           {CORE_DEPARTMENTS.map((dept) => {
             const isActive = currentPath === dept.path;
@@ -88,18 +163,11 @@ export function DepartmentsDropdown({
                   setOpen(false);
                   if (!isActive) flipTo(dept.path);
                 }}
-                className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] font-medium transition ${
-                  isActive ? activeClass : hoverClass
+                className={`block w-full rounded-xl px-3 py-2 text-left text-xs transition-colors ${
+                  isActive ? dept.activeClass : dept.colorClass
                 }`}
               >
-                <img
-                  src={dept.logo}
-                  alt=""
-                  width={20}
-                  height={20}
-                  className="h-5 w-5 shrink-0 object-contain"
-                />
-                <span className="truncate">{dept.label}</span>
+                {dept.label}
               </button>
             );
           })}

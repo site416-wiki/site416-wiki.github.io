@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ChevronDown, ExternalLink } from 'lucide-react';
 import { usePageFlip } from '../components/DiagonalTransition';
+import { CORE_DEPARTMENTS } from '../components/DepartmentsDropdown';
 
 const CIVILIAN_DIVISIONS = [
   {
@@ -139,143 +140,24 @@ export default function AmiPage() {
 
             {openMenu === 'departments' ? (
               <div className="absolute top-full left-1/2 mt-2.5 grid w-[440px] -translate-x-1/2 grid-cols-2 gap-1 rounded-2xl border border-violet-200/15 bg-[#110e1a]/95 p-2 shadow-2xl backdrop-blur-xl">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpenMenu(null);
-                    flipTo('/ec');
-                  }}
-                  className="block w-full rounded-xl px-3 py-2 text-left text-xs text-white/85 hover:bg-white/10 hover:text-white"
-                >
-                  Ethics Committee
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpenMenu(null);
-                    flipTo('/ica');
-                  }}
-                  className="block w-full rounded-xl px-3 py-2 text-left text-xs text-red-300 hover:bg-white/10 hover:text-red-200"
-                >
-                  Internal Compliance Authority
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpenMenu(null);
-                    flipTo('/cdrp');
-                  }}
-                  className="block w-full rounded-xl px-3 py-2 text-left text-xs text-amber-300 hover:bg-white/10 hover:text-amber-200"
-                >
-                  Class-D Reform Programme
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpenMenu(null);
-                    flipTo('/dri');
-                  }}
-                  className="block w-full rounded-xl px-3 py-2 text-left text-xs text-emerald-300 hover:bg-white/10 hover:text-emerald-200"
-                >
-                  Develon Research Institute
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setOpenMenu(null)}
-                  className="block w-full rounded-xl bg-violet-400/20 px-3 py-2 text-left text-xs font-semibold text-violet-200"
-                >
-                  Archangel Medical Institute
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpenMenu(null);
-                    flipTo('/raisa');
-                  }}
-                  className="block w-full rounded-xl px-3 py-2 text-left text-xs text-[#e8e4d5] hover:bg-white/10 hover:text-white"
-                >
-                  RAISA
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpenMenu(null);
-                    flipTo('/ipb');
-                  }}
-                  className="block w-full rounded-xl px-3 py-2 text-left text-xs text-[#e85d42] hover:bg-white/10 hover:text-[#f3ece1]"
-                >
-                  Internal Press Bureau
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpenMenu(null);
-                    flipTo('/ettra');
-                  }}
-                  className="block w-full rounded-xl px-3 py-2 text-left text-xs text-orange-300 hover:bg-white/10 hover:text-orange-200"
-                >
-                  ETTRA
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpenMenu(null);
-                    flipTo('/nrc');
-                  }}
-                  className="block w-full rounded-xl px-3 py-2 text-left text-xs text-[#8cd8c7] hover:bg-white/10 hover:text-[#b2ece0]"
-                >
-                  Nordic Regional Command
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpenMenu(null);
-                    flipTo('/oota');
-                  }}
-                  className="block w-full rounded-xl px-3 py-2 text-left text-xs text-white/80 hover:bg-white/10 hover:text-white"
-                >
-                  Office of The Administrator
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpenMenu(null);
-                    flipTo('/ssf');
-                  }}
-                  className="block w-full rounded-xl px-3 py-2 text-left text-xs text-blue-300 hover:bg-white/10 hover:text-blue-200"
-                >
-                  Site Security Force
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpenMenu(null);
-                    flipTo('/mtf/lambda-88');
-                  }}
-                  className="block w-full rounded-xl px-3 py-2 text-left text-xs text-amber-300 hover:bg-white/10 hover:text-amber-200"
-                >
-                  λ-88 “The Bulwark”
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpenMenu(null);
-                    flipTo('/mtf/zulu-9');
-                  }}
-                  className="block w-full rounded-xl px-3 py-2 text-left text-xs text-[#d4c5a9] hover:bg-white/10 hover:text-white"
-                >
-                  Zulu-9 “Pax Praetoriana”
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpenMenu(null);
-                    flipTo('/et');
-                  }}
-                  className="block w-full rounded-xl px-3 py-2 text-left text-xs text-yellow-300 hover:bg-white/10 hover:text-yellow-200"
-                >
-                  Engineering &amp; Technical
-                </button>
+                {CORE_DEPARTMENTS.map((dept) => {
+                  const isActive = dept.path === '/ami';
+                  return (
+                    <button
+                      key={dept.path}
+                      type="button"
+                      onClick={() => {
+                        setOpenMenu(null);
+                        if (!isActive) flipTo(dept.path);
+                      }}
+                      className={`block w-full rounded-xl px-3 py-2 text-left text-xs transition-colors ${
+                        isActive ? dept.activeClass : dept.colorClass
+                      }`}
+                    >
+                      {dept.label}
+                    </button>
+                  );
+                })}
               </div>
             ) : null}
           </nav>

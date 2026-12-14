@@ -418,13 +418,7 @@ export default function UngocPage() {
       <section id="goc-mission" className="mx-auto max-w-[1400px] px-6 py-20 sm:px-12">
         <div className="grid gap-12 border-b border-blue-400/20 pb-14 lg:grid-cols-[1fr_1.45fr] lg:items-start">
           <div>
-            <p
-              style={{ fontFamily: '"JetBrains Mono", monospace' }}
-              className="text-[11px] tracking-[0.2em] text-blue-400 uppercase"
-            >
-              [ GANZIR SECTOR-09 · DIRECTORATE-0 · COUNCIL OF 108 ]
-            </p>
-            <h1 className="mt-3 text-4xl font-bold tracking-tight text-white uppercase sm:text-5xl">
+            <h1 className="text-4xl font-bold tracking-tight text-white uppercase sm:text-5xl">
               United Nations Global Occult Coalition
             </h1>
           </div>

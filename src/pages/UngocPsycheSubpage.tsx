@@ -171,13 +171,7 @@ export default function UngocPsycheSubpage() {
       <section id="psyche-mandate" className="mx-auto max-w-[1400px] px-6 py-20 sm:px-12">
         <div className="grid gap-12 border-b border-blue-400/20 pb-14 lg:grid-cols-[1fr_1.45fr] lg:items-start">
           <div>
-            <p
-              style={{ fontFamily: '"JetBrains Mono", monospace' }}
-              className="text-[11px] tracking-[0.2em] text-sky-400 uppercase"
-            >
-              [ UNGOC · DIPLOMATIC ARM ]
-            </p>
-            <h1 className="mt-3 text-4xl font-bold tracking-tight text-white uppercase sm:text-5xl">
+            <h1 className="text-4xl font-bold tracking-tight text-white uppercase sm:text-5xl">
               PSYCHE Embassy
             </h1>
           </div>

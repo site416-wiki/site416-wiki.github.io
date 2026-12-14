@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, ChevronRight, ExternalLink, Search } from 'lucide-react';
 import { usePageFlip } from '../components/DiagonalTransition';
+import { CORE_DEPARTMENTS } from '../components/DepartmentsDropdown';
 import { SubfactionsMenu } from '../components/SubfactionsMenu';
 import mopData from '../data/manual-of-operations.json';
 
@@ -377,21 +378,24 @@ export default function HomePage() {
 
               {openMenu === 'departments' ? (
                 <div className="absolute top-full left-1/2 mt-2.5 grid w-[440px] -translate-x-1/2 grid-cols-2 gap-1 rounded-2xl border border-white/15 bg-[#101218]/95 p-2.5 shadow-2xl backdrop-blur-xl">
-                  {DIRECTORY_GROUPS.filter((g) => g.heading !== 'Subfactions')
-                    .flatMap((g) => g.items)
-                    .map((dept) => (
-                      <button
-                        key={dept.path}
-                        type="button"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          flipTo(dept.path);
-                        }}
-                        className={`block w-full rounded-xl px-3 py-2 text-left text-xs ${dept.accent} hover:bg-white/10 hover:text-white`}
-                      >
-                        {dept.name}
-                      </button>
-                    ))}
+                  {CORE_DEPARTMENTS.map((dept) => {
+                  const isActive = dept.path === '/';
+                  return (
+                    <button
+                      key={dept.path}
+                      type="button"
+                      onClick={() => {
+                        setOpenMenu(null);
+                        if (!isActive) flipTo(dept.path);
+                      }}
+                      className={`block w-full rounded-xl px-3 py-2 text-left text-xs transition-colors ${
+                        isActive ? dept.activeClass : dept.colorClass
+                      }`}
+                    >
+                      {dept.label}
+                    </button>
+                  );
+                })}
                 </div>
               ) : null}
             </div>

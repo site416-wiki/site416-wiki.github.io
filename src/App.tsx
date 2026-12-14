@@ -25,6 +25,7 @@ import UngocPage from './pages/UngocPage';
 import UngocPsycheSubpage from './pages/UngocPsycheSubpage';
 import HomePage from './pages/HomePage';
 import { DiagonalTransitionProvider, usePageFlip } from './components/DiagonalTransition';
+import { CORE_DEPARTMENTS } from './components/DepartmentsDropdown';
 
 function highlightMatch(text: string, query: string) {
   const q = query.trim();
@@ -277,143 +278,24 @@ function EthicsCommitteeHome() {
               >
                 {openMenu === 'departments' ? (
                   <>
+                                                    {CORE_DEPARTMENTS.map((dept) => {
+                  const isActive = dept.path === '/ec';
+                  return (
                     <button
-                      type="button"
-                      onClick={() => setOpenMenu(null)}
-                      className="block w-full rounded-xl bg-white/10 px-3 py-2 text-left text-xs font-semibold text-white"
-                    >
-                      Ethics Committee
-                    </button>
-                    <button
+                      key={dept.path}
                       type="button"
                       onClick={() => {
                         setOpenMenu(null);
-                        flipTo('/ica');
+                        if (!isActive) flipTo(dept.path);
                       }}
-                      className="block w-full rounded-xl px-3 py-2 text-left text-xs text-red-300 hover:bg-white/10 hover:text-red-200"
+                      className={`block w-full rounded-xl px-3 py-2 text-left text-xs transition-colors ${
+                        isActive ? dept.activeClass : dept.colorClass
+                      }`}
                     >
-                      Internal Compliance Authority
+                      {dept.label}
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setOpenMenu(null);
-                        flipTo('/cdrp');
-                      }}
-                      className="block w-full rounded-xl px-3 py-2 text-left text-xs text-amber-300 hover:bg-white/10 hover:text-amber-200"
-                    >
-                      Class-D Reform Programme
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setOpenMenu(null);
-                        flipTo('/dri');
-                      }}
-                      className="block w-full rounded-xl px-3 py-2 text-left text-xs text-emerald-300 hover:bg-white/10 hover:text-emerald-200"
-                    >
-                      Develon Research Institute
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setOpenMenu(null);
-                        flipTo('/ami');
-                      }}
-                      className="block w-full rounded-xl px-3 py-2 text-left text-xs text-violet-300 hover:bg-white/10 hover:text-violet-200"
-                    >
-                      Archangel Medical Institute
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setOpenMenu(null);
-                        flipTo('/raisa');
-                      }}
-                      className="block w-full rounded-xl px-3 py-2 text-left text-xs text-[#e8e4d5] hover:bg-white/10 hover:text-white"
-                    >
-                      RAISA
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setOpenMenu(null);
-                        flipTo('/ipb');
-                      }}
-                      className="block w-full rounded-xl px-3 py-2 text-left text-xs text-[#e85d42] hover:bg-white/10 hover:text-[#f3ece1]"
-                    >
-                      Internal Press Bureau
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setOpenMenu(null);
-                        flipTo('/ettra');
-                      }}
-                      className="block w-full rounded-xl px-3 py-2 text-left text-xs text-orange-300 hover:bg-white/10 hover:text-orange-200"
-                    >
-                      ETTRA
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setOpenMenu(null);
-                        flipTo('/nrc');
-                      }}
-                      className="block w-full rounded-xl px-3 py-2 text-left text-xs text-[#8cd8c7] hover:bg-white/10 hover:text-[#b2ece0]"
-                    >
-                      Nordic Regional Command
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setOpenMenu(null);
-                        flipTo('/oota');
-                      }}
-                      className="block w-full rounded-xl px-3 py-2 text-left text-xs text-white/80 hover:bg-white/10 hover:text-white"
-                    >
-                      Office of The Administrator
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setOpenMenu(null);
-                        flipTo('/ssf');
-                      }}
-                      className="block w-full rounded-xl px-3 py-2 text-left text-xs text-blue-300 hover:bg-white/10 hover:text-blue-200"
-                    >
-                      Site Security Force
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setOpenMenu(null);
-                        flipTo('/mtf/lambda-88');
-                      }}
-                      className="block w-full rounded-xl px-3 py-2 text-left text-xs text-amber-300 hover:bg-white/10 hover:text-amber-200"
-                    >
-                      λ-88 “The Bulwark”
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setOpenMenu(null);
-                        flipTo('/mtf/zulu-9');
-                      }}
-                      className="block w-full rounded-xl px-3 py-2 text-left text-xs text-[#d4c5a9] hover:bg-white/10 hover:text-white"
-                    >
-                      Zulu-9 “Pax Praetoriana”
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setOpenMenu(null);
-                        flipTo('/et');
-                      }}
-                      className="block w-full rounded-xl px-3 py-2 text-left text-xs text-yellow-300 hover:bg-white/10 hover:text-yellow-200"
-                    >
-                      Engineering &amp; Technical
-                    </button>
+                  );
+                })}
                   </>
                 ) : (
                   <>
