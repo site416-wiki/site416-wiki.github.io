@@ -10,17 +10,23 @@ export interface SubfactionNavItem {
 
 export const SUBFACTIONS: SubfactionNavItem[] = [
   {
-    path: '/mtf/lambda-88',
-    label: 'λ-88 “The Bulwark”',
-    colorClass: 'text-amber-300 hover:text-amber-200',
+    path: '/subfactions/iota-4',
+    label: 'Iota-4 “Veilrunners”',
+    colorClass: 'text-violet-300 hover:text-violet-200',
+  },
+  {
+    path: '/subfactions/ungoc',
+    label: 'UN Global Occult Coalition',
+    colorClass: 'text-blue-300 hover:text-blue-200',
   },
 ];
 
 interface SubfactionsMenuProps {
   currentPath?: string;
+  onOpen?: () => void;
 }
 
-export function SubfactionsMenu({ currentPath }: SubfactionsMenuProps) {
+export function SubfactionsMenu({ currentPath, onOpen }: SubfactionsMenuProps) {
   const { flipTo } = usePageFlip();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -46,7 +52,13 @@ export function SubfactionsMenu({ currentPath }: SubfactionsMenuProps) {
     <div ref={ref} className="relative">
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() =>
+          setOpen((v) => {
+            const next = !v;
+            if (next && onOpen) onOpen();
+            return next;
+          })
+        }
         aria-expanded={open}
         className="inline-flex items-center gap-1 transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
       >

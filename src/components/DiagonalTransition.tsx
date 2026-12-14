@@ -52,6 +52,8 @@ export function DiagonalTransitionProvider({ children }: { children: ReactNode }
       const goingToFad = to.includes('fad');
       const goingToIca = to.includes('ica');
       const goingToCdrp = to.includes('cdrp');
+      const goingToTsb = to.includes('/cdrp/tsb');
+      const goingToTpr = to.includes('/cdrp/tpr');
       const goingToDri = to.includes('dri');
       const goingToAmi = to.includes('ami');
       const goingToRaisa = to.includes('raisa');
@@ -64,6 +66,8 @@ export function DiagonalTransitionProvider({ children }: { children: ReactNode }
       const goingToL88 = to.includes('lambda-88');
       const goingToZ9 = to.includes('zulu-9');
       const goingToEt = to === '/et';
+      const goingToIota4 = to.includes('iota-4');
+      const goingToUngoc = to.includes('ungoc');
       setDirection(
         goingToFad ||
           goingToIca ||
@@ -78,7 +82,9 @@ export function DiagonalTransitionProvider({ children }: { children: ReactNode }
           goingToSsf ||
           goingToL88 ||
           goingToZ9 ||
-          goingToEt
+          goingToEt ||
+          goingToIota4 ||
+          goingToUngoc
           ? 'forward'
           : 'reverse'
       );
@@ -87,11 +93,15 @@ export function DiagonalTransitionProvider({ children }: { children: ReactNode }
           ? 'teal'
           : goingToIca
             ? 'crimson'
-            : goingToCdrp || goingToMp || goingToL88 || goingToEt
-              ? 'amber'
+            : goingToTsb
+              ? 'blue'
+              : goingToTpr
+                ? 'white'
+                : goingToCdrp || goingToMp || goingToL88 || goingToEt
+                  ? 'amber'
               : goingToDri
                 ? 'emerald'
-                : goingToAmi
+                : goingToAmi || goingToIota4
                   ? 'violet'
                   : goingToIpb
                     ? 'vermilion'
@@ -99,7 +109,7 @@ export function DiagonalTransitionProvider({ children }: { children: ReactNode }
                       ? 'orange'
                       : goingToNrc
                         ? 'fjord'
-                        : goingToSsf
+                        : goingToSsf || goingToUngoc
                           ? 'blue'
                           : 'white'
       );

@@ -26,7 +26,7 @@ export default function OotaPage() {
     window.scrollTo({ top: 0, behavior: 'auto' });
     document.title = 'Office of The Administrator | Site-416';
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    if (icon) icon.href = './images/tf416-logo.png';
+    if (icon) icon.href = '/images/tf416-logo.png';
   }, []);
 
   return (
@@ -40,7 +40,7 @@ export default function OotaPage() {
       <section className="relative h-screen min-h-[680px] w-full bg-[#060607]">
         <div className="absolute inset-0 overflow-hidden">
           <img
-            src="./images/tf416-chess.jpg"
+            src="/images/tf416-chess.jpg"
             alt="Task Force 416 operatives Pyroath and Haze seated at a chess table"
             width={742}
             height={512}
@@ -73,7 +73,7 @@ export default function OotaPage() {
             className="flex w-fit items-center gap-2.5 rounded-full focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
           >
             <img
-              src="./images/tf416-logo.png"
+              src="/images/tf416-logo.png"
               alt="Task Force 416 Emblem"
               width={34}
               height={34}
@@ -253,16 +253,20 @@ export default function OotaPage() {
           </nav>
 
           <div className="flex items-center justify-end gap-3">
-            <div className="hidden items-center gap-2 rounded-full border border-white/15 bg-[#0c0c0e]/70 px-3.5 py-1.5 text-[13px] font-medium text-white/90 backdrop-blur-md sm:flex">
+            <button
+              type="button"
+              onClick={() => flipTo('/')}
+              className="hidden items-center gap-2 rounded-full border border-white/15 bg-[#0c0c0e]/70 px-3.5 py-1.5 text-[13px] font-medium text-white/90 backdrop-blur-md sm:flex transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none cursor-pointer"
+            >
               <img
-                src="./images/ec-official-seal.png"
+                src="/images/ec-official-seal.png"
                 alt="Site-416 Seal"
                 width={20}
                 height={20}
                 className="h-5 w-5 object-contain"
               />
               <span>Site-416</span>
-            </div>
+            </button>
           </div>
         </header>
 
@@ -353,7 +357,7 @@ export default function OotaPage() {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="flex justify-center lg:col-span-4">
               <img
-                src="./images/tf416-logo.png"
+                src="/images/tf416-logo.png"
                 alt="Task Force 416 Loyalty Above All Official Emblem"
                 width={300}
                 height={300}
@@ -417,7 +421,7 @@ export default function OotaPage() {
           <figure>
             <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0d0d10]">
               <img
-                src="./images/tf416-chess.jpg"
+                src="/images/tf416-chess.jpg"
                 alt="TF416 operatives Pyroath and Haze at chess table"
                 width={742}
                 height={512}
@@ -433,7 +437,7 @@ export default function OotaPage() {
           <figure>
             <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0d0d10]">
               <img
-                src="./images/tf416-patrol.jpg"
+                src="/images/tf416-patrol.jpg"
                 alt="Two Task Force 416 operatives on patrol under emergency lighting"
                 width={1024}
                 height={547}
@@ -449,7 +453,7 @@ export default function OotaPage() {
           <figure>
             <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0d0d10]">
               <img
-                src="./images/oota-escort.jpg"
+                src="/images/oota-escort.jpg"
                 alt="Office of The Administrator personnel under Task Force 416 close escort"
                 width={1024}
                 height={517}

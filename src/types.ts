@@ -43,12 +43,11 @@ export interface DocumentPayload extends Omit<DocumentIndexEntry, 'headingCount'
 export interface CdrpRecord {
   row: number;
   user: string;
+  faction?: string;
   type: string;
   designation: string;
-  date: string;
   changes: string;
   notes: string;
-  ambrose?: string;
 }
 
 export interface CdrpRegistryPayload {

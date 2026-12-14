@@ -42,7 +42,7 @@ export default function SsfMpSubpage() {
     window.scrollTo({ top: 0, behavior: 'auto' });
     document.title = 'Military Police · Site Security Force | Site-416';
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    if (icon) icon.href = './images/ssf-logo.png';
+    if (icon) icon.href = '/images/ssf-logo.png';
   }, []);
 
   return (
@@ -56,7 +56,7 @@ export default function SsfMpSubpage() {
       <section className="relative h-screen min-h-[680px] w-full bg-[#0b0a08]">
         <div className="absolute inset-0 overflow-hidden">
           <img
-            src="./images/ssf-mp.jpg"
+            src="/images/ssf-mp.jpg"
             alt="Site Security Force Military Police — Without US, Rules Would Be Suggestions"
             width={1024}
             height={560}
@@ -76,7 +76,7 @@ export default function SsfMpSubpage() {
         <header className="relative z-30 mx-auto grid w-full max-w-[1400px] grid-cols-[1fr_auto] items-center gap-4 px-6 pt-6 sm:px-12 md:grid-cols-[1fr_auto_1fr]">
           <div className="flex items-center gap-2.5">
             <img
-              src="./images/ssf-logo.png"
+              src="/images/ssf-logo.png"
               alt="Site Security Force Military Police Emblem"
               width={34}
               height={34}
@@ -122,11 +122,11 @@ export default function SsfMpSubpage() {
             </a>
             <button
               type="button"
-              onClick={() => flipTo('/ssf')}
+              onClick={() => flipTo('/')}
               className="hidden items-center gap-2 rounded-full border border-white/15 bg-[#14110c]/65 py-1.5 pr-4 pl-2 backdrop-blur-md transition-colors hover:bg-white/15 sm:flex"
             >
               <img
-                src="./images/ec-official-seal.png"
+                src="/images/ec-official-seal.png"
                 alt="Site-416 Official Logo"
                 width={26}
                 height={26}

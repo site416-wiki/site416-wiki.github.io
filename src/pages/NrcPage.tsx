@@ -143,7 +143,7 @@ export default function NrcPage() {
     window.scrollTo({ top: 0, behavior: 'auto' });
     document.title = 'Nordic Regional Command | Site-416';
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    if (icon) icon.href = './images/nrc-logo.png';
+    if (icon) icon.href = '/images/nrc-logo.png';
   }, []);
 
   useEffect(() => {
@@ -195,7 +195,7 @@ export default function NrcPage() {
       <section className="relative h-screen min-h-[680px] w-full bg-[#080d0d]">
         <div className="absolute inset-0 overflow-hidden">
           <img
-            src="./images/nrc-boardroom.jpg"
+            src="/images/nrc-boardroom.jpg"
             alt="Nordic Regional Command Executive Boardroom Session"
             width={1024}
             height={924}
@@ -239,7 +239,7 @@ export default function NrcPage() {
             className="flex w-fit items-center gap-2.5 rounded-full focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
           >
             <img
-              src="./images/nrc-logo.png"
+              src="/images/nrc-logo.png"
               alt="Nordic Regional Command Seal"
               width={34}
               height={34}
@@ -428,16 +428,20 @@ export default function NrcPage() {
               Discord
               <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
             </a>
-            <div className="hidden items-center gap-2 rounded-full border border-[#58b8a4]/20 bg-[#0c1414]/70 px-3.5 py-1.5 text-[13px] font-medium text-white/90 backdrop-blur-md sm:flex">
+            <button
+              type="button"
+              onClick={() => flipTo('/')}
+              className="hidden items-center gap-2 rounded-full border border-[#58b8a4]/20 bg-[#0c1414]/70 px-3.5 py-1.5 text-[13px] font-medium text-white/90 backdrop-blur-md sm:flex transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none cursor-pointer"
+            >
               <img
-                src="./images/ec-official-seal.png"
+                src="/images/ec-official-seal.png"
                 alt="Site-416 Seal"
                 width={20}
                 height={20}
                 className="h-5 w-5 object-contain"
               />
               <span>Site-416</span>
-            </div>
+            </button>
           </div>
         </header>
 
@@ -514,7 +518,7 @@ export default function NrcPage() {
           <figure className="lg:col-span-5">
             <div className="overflow-hidden rounded-xl border border-[#58b8a4]/20 bg-[#0d1515]">
               <img
-                src="./images/nrc-chairwoman.jpg"
+                src="/images/nrc-chairwoman.jpg"
                 alt="Chairwoman J. Winteride of Nordic Regional Command Sector Oversight"
                 width={567}
                 height={800}

@@ -18,6 +18,11 @@ html.og-capture section:first-of-type {
 }
 
 @layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+  }
+
   html {
     color-scheme: dark;
     scroll-behavior: smooth;

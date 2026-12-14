@@ -63,7 +63,7 @@ const VISUAL_DIVISIONS: VisualDivision[] = [
     coLeader: 'Colonel, Enzogam',
     summary:
       'Maintains Class-D Containment in a secure, unbreachable state while patrolling the facility, responding to emergencies, and handling threats or breaches as the main defense force of Site-416.',
-    img: './images/ssf-primary.jpg',
+    img: '/images/ssf-primary.jpg',
     imgAlt: 'Site Security Force Primary Division Officers',
   },
   {
@@ -73,7 +73,7 @@ const VISUAL_DIVISIONS: VisualDivision[] = [
     coLeader: 'First Lieutenant, hristrh · Officer, Isaacorsmthhaha',
     summary:
       'Equipped with heavy, large-scale weapons to hold the line against large hostile groups, riots, and severe containment breaches.',
-    img: './images/ssf-hs.jpg',
+    img: '/images/ssf-hs.jpg',
     imgAlt: 'Site Security Force Heavy Specialists Lineup',
   },
   {
@@ -83,7 +83,7 @@ const VISUAL_DIVISIONS: VisualDivision[] = [
     coLeader: 'First Lieutenant, megamanug2011 · Junior Officer, alt1Lucas3432542',
     summary:
       'Responsible for treating injured personnel on-site and during live combat operations, providing frontline medical care from minor wounds to critical emergencies.',
-    img: './images/ssf-cm.jpg',
+    img: '/images/ssf-cm.jpg',
     imgAlt: 'Site Security Force Combat Medics',
   },
   {
@@ -93,7 +93,7 @@ const VISUAL_DIVISIONS: VisualDivision[] = [
     coLeader: 'Colonel, Enzogam',
     summary:
       'Serves as internal law enforcement within SSF both in-game and out, handling warnings, strikes, bans, handbook violations, and operational oversight.',
-    img: './images/ssf-mp.jpg',
+    img: '/images/ssf-mp.jpg',
     imgAlt: 'Site Security Force Military Police',
     subpagePath: '/ssf/mp',
   },
@@ -131,7 +131,7 @@ export default function SsfPage() {
     window.scrollTo({ top: 0, behavior: 'auto' });
     document.title = 'Site Security Force | Site-416';
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    if (icon) icon.href = './images/ssf-logo.png';
+    if (icon) icon.href = '/images/ssf-logo.png';
   }, []);
 
   useEffect(() => {
@@ -183,7 +183,7 @@ export default function SsfPage() {
       <section className="relative h-screen min-h-[680px] w-full bg-[#080b10]">
         <div className="absolute inset-0 overflow-hidden">
           <img
-            src="./images/ssf-hero.jpg"
+            src="/images/ssf-hero.jpg"
             alt="Site Security Force Tactical Squad Lineup"
             width={1024}
             height={387}
@@ -216,7 +216,7 @@ export default function SsfPage() {
             className="flex w-fit items-center gap-2.5 rounded-full focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
           >
             <img
-              src="./images/ssf-logo.png"
+              src="/images/ssf-logo.png"
               alt="Site Security Force Emblem"
               width={34}
               height={34}
@@ -405,16 +405,20 @@ export default function SsfPage() {
               Discord
               <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
             </a>
-            <div className="hidden items-center gap-2 rounded-full border border-blue-300/15 bg-[#0c1118]/70 px-3.5 py-1.5 text-[13px] font-medium text-white/90 backdrop-blur-md sm:flex">
+            <button
+              type="button"
+              onClick={() => flipTo('/')}
+              className="hidden items-center gap-2 rounded-full border border-blue-300/15 bg-[#0c1118]/70 px-3.5 py-1.5 text-[13px] font-medium text-white/90 backdrop-blur-md sm:flex transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none cursor-pointer"
+            >
               <img
-                src="./images/ec-official-seal.png"
+                src="/images/ec-official-seal.png"
                 alt="Site-416 Seal"
                 width={20}
                 height={20}
                 className="h-5 w-5 object-contain"
               />
               <span>Site-416</span>
-            </div>
+            </button>
           </div>
         </header>
       </section>

@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Search } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Search } from 'lucide-react';
 import { usePageFlip } from '../components/DiagonalTransition';
 import type { CdrpRecord, CdrpRegistryPayload } from '../types';
 
@@ -30,7 +30,11 @@ const TYPE_TIERS = [
     accent: 'border-amber-400/60 text-amber-300',
     escort: 'Minimum 2 Armed Personnel',
     summary:
-      'Default designation for all Class-D personnel. Requires constant monitoring and may only leave the CDC for testing or janitorial work.',
+      'Default designation for all Class-D personnel. Requires constant monitoring and may only leave the CDC for testing or janitorial work while undergoing observation for TSEM evaluation.',
+    image: '/images/cdrp-type3.jpg',
+    imageWidth: 512,
+    imageHeight: 376,
+    imageAlt: 'CDRP Type-III Personnel Standard Uniform',
   },
   {
     tier: 'TYPE-IV',
@@ -77,23 +81,24 @@ const HIERARCHY = [
     scope: 'Field Observation & Behavioural Notes',
     description:
       'Observes Class-D conduct on shift and writes notes for the Executive Board to use in evaluating classifications. Members of the Advisory Board do not hold authorization to change Class-D classifications.',
+    image: '/images/cdrp-advisory.jpg',
+    imageWidth: 476,
+    imageHeight: 461,
+    imageAlt: 'CDRP Advisory Board Member Uniform',
   },
 ];
 
 const CO_SUBUNITS = [
-  {
-    code: 'AST',
-    hp: '120 HP',
-    name: 'Advanced Suppression Team',
-    description:
-      'Situational force activated by Command or the Advisory Board to suppress Class-D insurrections, riots, or system abuse where standard enforcement is insufficient. Promoted from exemplary SET or MET officers.',
-  },
   {
     code: 'SET',
     hp: '115 HP',
     name: 'Stationary Enforcement Team',
     description:
       'Round-the-clock enforcement presence inside the CDC. Guards containment blocks, files deployment reports to the Advisory Board, and conducts the bulk of TYPE-III and TYPE-IV test escorts.',
+    image: '/images/cdrp-set.jpg',
+    imageWidth: 483,
+    imageHeight: 462,
+    imageAlt: 'Stationary Enforcement Team Officer Uniform',
   },
   {
     code: 'MET',
@@ -101,6 +106,17 @@ const CO_SUBUNITS = [
     name: 'Mobile Enforcement Team',
     description:
       'Mobile correctional unit escorting civilian Advisory and Executive Board members alongside TYPE-I and TYPE-II Class-D personnel across the facility.',
+    image: '/images/cdrp-met.jpg',
+    imageWidth: 522,
+    imageHeight: 484,
+    imageAlt: 'Mobile Enforcement Team Officer Uniform',
+  },
+  {
+    code: 'AST',
+    hp: '120 HP',
+    name: 'Advanced Suppression Team',
+    description:
+      'Situational force activated by Command or the Advisory Board to suppress Class-D insurrections, riots, or system abuse where standard enforcement is insufficient. Promoted from exemplary SET or MET officers.',
   },
 ];
 
@@ -113,17 +129,17 @@ const CO_EQUIPMENT = [
 
 const GALLERY = [
   {
-    img: './images/cdrp-hero-clean.jpg',
+    img: '/images/cdrp-hero-clean.jpg',
     title: 'CDC Briefing & Escort Standards',
     meta: 'Mobile Enforcement Team officer reviewing containment protocols with Class-D subject',
   },
   {
-    img: './images/cdrp-escort-clean.jpg',
+    img: '/images/cdrp-escort-clean.jpg',
     title: 'On-Site Work Escort',
     meta: 'Correctional Officer accompanying Class-D personnel during authorized facility duties',
   },
   {
-    img: './images/cdrp-warden-clean.jpg',
+    img: '/images/cdrp-warden-clean.jpg',
     title: 'Stationary Enforcement Oversight',
     meta: 'SET correctional personnel monitoring Type-II Class-D conduct inside Site-416',
   },
@@ -140,6 +156,29 @@ const CDRP_SIGNATORIES = [
   { sig: 'Dr. R. Greene', font: '"Caveat", cursive', handle: 'ProLockMaster', title: '~DIRECTOR OF OPERATIONS, CONAS~' },
   { sig: 'F. David Avery', font: '"Great Vibes", cursive', handle: 'Resh_416', title: '~ICA Director~' },
 ];
+
+function getTypeTokenClass(token: string) {
+  const t = token.trim().toUpperCase();
+  if (t === 'TYPE I') return 'font-semibold text-emerald-400';
+  if (t === 'TYPE II') return 'font-semibold text-sky-400';
+  if (t === 'TYPE III') return 'font-semibold text-amber-300';
+  if (t === 'TYPE IV' || t === 'TYPE X' || t === 'DECEASED') return 'font-semibold text-red-400';
+  return 'font-semibold text-white/75';
+}
+
+function renderTypeTokens(typeStr: string) {
+  if (!typeStr) return <span className="font-semibold text-white/50">N/A</span>;
+  const parts = typeStr
+    .split('·')
+    .map((p) => p.trim())
+    .filter(Boolean);
+  return parts.map((part, i) => (
+    <Fragment key={`${part}-${i}`}>
+      {i > 0 ? <span className="mx-1.5 text-white/30">·</span> : null}
+      <span className={getTypeTokenClass(part)}>{part}</span>
+    </Fragment>
+  ));
+}
 
 function highlightAmber(text: string, query: string) {
   const q = query.trim();
@@ -160,7 +199,7 @@ function highlightAmber(text: string, query: string) {
 
 export default function CdrpPage() {
   const { flipTo } = usePageFlip();
-  const [openMenu, setOpenMenu] = useState<'departments' | null>(null);
+  const [openMenu, setOpenMenu] = useState<'departments' | 'gangs' | null>(null);
   const [typeDropdownOpen, setTypeDropdownOpen] = useState(false);
   const typeDropdownRef = useRef<HTMLDivElement>(null);
 
@@ -173,7 +212,7 @@ export default function CdrpPage() {
   useEffect(() => {
     document.title = 'Class-D Reform Programme | Site-416';
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    if (icon) icon.href = './images/cdrp-logo.png';
+    if (icon) icon.href = '/images/cdrp-logo.png';
     window.scrollTo(0, 0);
 
     let active = true;
@@ -203,10 +242,17 @@ export default function CdrpPage() {
   const filteredRows = useMemo(() => {
     const q = query.trim().toLowerCase();
     return activeRows.filter((r) => {
-      if (typeFilter !== 'ALL' && r.type.toUpperCase() !== typeFilter) return false;
+      if (typeFilter !== 'ALL') {
+        const types = r.type
+          .toUpperCase()
+          .split('·')
+          .map((t) => t.trim());
+        if (!types.includes(typeFilter)) return false;
+      }
       if (!q) return true;
       return (
         r.user.toLowerCase().includes(q) ||
+        (r.faction ? r.faction.toLowerCase().includes(q) : false) ||
         r.designation.toLowerCase().includes(q) ||
         r.notes.toLowerCase().includes(q) ||
         r.changes.toLowerCase().includes(q)
@@ -223,7 +269,7 @@ export default function CdrpPage() {
       {/* FULL-BLEED INDUSTRIAL AMBER & STEEL HERO */}
       <section className="relative h-screen min-h-[700px] w-full overflow-hidden">
         <img
-          src="./images/cdrp-hero-clean.jpg"
+          src="/images/cdrp-hero-clean.jpg"
           alt="Class-D Reform Programme Containment Briefing"
           width={640}
           height={480}
@@ -243,9 +289,6 @@ export default function CdrpPage() {
           <h1 className="font-sans text-[clamp(96px,20vw,285px)] font-extrabold leading-[0.84] tracking-[0.04em] bg-gradient-to-b from-amber-100/85 via-amber-300/45 to-amber-600/10 bg-clip-text text-transparent">
             CDRP
           </h1>
-          <p className="mt-4 text-xs font-medium tracking-[0.22em] text-amber-200/80 uppercase sm:text-sm">
-            Class-D Reform Programme · File Code CDRP-OM-01
-          </p>
         </div>
 
         {/* CENTERED FLOATING AMBER-TINTED GLASS PILL NAVBAR */}
@@ -255,7 +298,7 @@ export default function CdrpPage() {
             className="flex w-fit items-center gap-2.5 rounded-full focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
           >
             <img
-              src="./images/cdrp-logo.png"
+              src="/images/cdrp-logo.png"
               alt="Class-D Reform Programme Official Logo"
               width={34}
               height={34}
@@ -287,6 +330,14 @@ export default function CdrpPage() {
             <a href="#cdrp-co" className="transition-colors hover:text-white">
               CO
             </a>
+            <button
+              type="button"
+              onClick={() => setOpenMenu(openMenu === 'gangs' ? null : 'gangs')}
+              className="inline-flex items-center gap-1 transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+            >
+              Gangs
+              <ChevronDown className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+            </button>
             <a href="#cdrp-registry" className="transition-colors hover:text-white">
               Registry
             </a>
@@ -432,6 +483,48 @@ export default function CdrpPage() {
                 </button>
               </div>
             ) : null}
+
+            {openMenu === 'gangs' ? (
+              <div className="absolute top-full right-8 mt-2.5 w-56 space-y-1 rounded-2xl border border-amber-200/15 bg-[#16110a]/95 p-2 shadow-2xl backdrop-blur-xl">
+                <a
+                  href="#cdrp-gangs"
+                  onClick={() => setOpenMenu(null)}
+                  className="block w-full rounded-xl px-3 py-2 text-left text-xs text-white/80 hover:bg-white/10 hover:text-white"
+                >
+                  All Class-D Gangs
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpenMenu(null);
+                    flipTo('/cdrp/tsb');
+                  }}
+                  className="block w-full rounded-xl px-3 py-2 text-left text-xs text-sky-300 hover:bg-white/10 hover:text-sky-200"
+                >
+                  The Shark Biters
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpenMenu(null);
+                    flipTo('/cdrp/tbb');
+                  }}
+                  className="block w-full rounded-xl px-3 py-2 text-left text-xs text-amber-300 hover:bg-white/10 hover:text-amber-200"
+                >
+                  The Black Bargain
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpenMenu(null);
+                    flipTo('/cdrp/tpr');
+                  }}
+                  className="block w-full rounded-xl px-3 py-2 text-left text-xs text-rose-200 hover:bg-white/10 hover:text-white"
+                >
+                  The Pale Rose
+                </button>
+              </div>
+            ) : null}
           </nav>
 
           <div className="flex items-center justify-end gap-3">
@@ -450,7 +543,7 @@ export default function CdrpPage() {
               className="flex items-center gap-2 rounded-full border border-amber-200/15 bg-[#221a10]/65 py-1.5 pr-4 pl-2 backdrop-blur-md transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
             >
               <img
-                src="./images/ec-official-seal.png"
+                src="/images/ec-official-seal.png"
                 alt="Site-416 Official Logo"
                 width={26}
                 height={26}
@@ -471,9 +564,6 @@ export default function CdrpPage() {
             <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Rehabilitation &amp; Order
             </h2>
-            <p className="mt-3 text-xs text-amber-300/75">
-              SID-CDP2011/01 · Issued by Hex, Class-D Reform Programme Lead
-            </p>
           </div>
           <div className="space-y-4 text-sm leading-relaxed text-white/75">
             <p>
@@ -513,28 +603,68 @@ export default function CdrpPage() {
 
       {/* CLASS-D CLASSIFICATION SYSTEM (TYPE I TO TYPE IV) */}
       <section id="cdrp-types" className="mx-auto max-w-[1400px] px-6 py-16 sm:px-12">
-        <div className="flex flex-col justify-between gap-4 border-b border-amber-200/10 pb-8 md:flex-row md:items-end">
+        <div className="border-b border-amber-200/10 pb-8">
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Class-D Classification System
           </h2>
-          <p className="text-xs text-white/55">
-            48-hour minimum observation · Type-Set Evaluation Meeting (TSEM) with Miranda Rights
-          </p>
         </div>
 
-        <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {TYPE_TIERS.map((t) => (
-            <div key={t.tier} className={`border-l-2 pl-5 ${t.accent}`}>
-              <h3 className="text-xl font-extrabold tracking-tight">{t.tier}</h3>
-              <p className="mt-0.5 text-xs font-medium text-white/60">{t.risk}</p>
-              <p className="mt-3 text-xs leading-relaxed text-white/75">{t.summary}</p>
-              <p className="mt-3 text-[11px] font-semibold text-white/85">Escort: {t.escort}</p>
-            </div>
-          ))}
+        <div className="divide-y divide-white/10">
+          {TYPE_TIERS.map((t, idx) =>
+            t.image ? (
+              <div
+                key={t.tier}
+                className={`grid items-center gap-8 py-10 lg:gap-12 ${
+                  idx % 2 === 1 ? 'md:grid-cols-[1fr_240px]' : 'md:grid-cols-[240px_1fr]'
+                }`}
+              >
+                <div
+                  className={`w-full max-w-[240px] overflow-hidden rounded-2xl border border-white/10 bg-[#14100a] ${
+                    idx % 2 === 1 ? 'md:order-2 md:justify-self-end' : 'md:order-1'
+                  }`}
+                >
+                  <img
+                    src={t.image}
+                    alt={t.imageAlt}
+                    width={t.imageWidth}
+                    height={t.imageHeight}
+                    loading="lazy"
+                    className="h-auto w-full object-cover"
+                  />
+                </div>
+                <div
+                  className={`border-l-2 pl-5 ${t.accent} ${
+                    idx % 2 === 1 ? 'md:order-1' : 'md:order-2'
+                  }`}
+                >
+                  <h3 className="text-2xl font-extrabold tracking-tight">{t.tier}</h3>
+                  <p className="mt-0.5 text-xs font-medium text-white/60">{t.risk}</p>
+                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/75">
+                    {t.summary}
+                  </p>
+                  <p className="mt-3 text-xs font-semibold text-white/85">Escort: {t.escort}</p>
+                </div>
+              </div>
+            ) : (
+              <div
+                key={t.tier}
+                className="grid gap-4 py-8 lg:grid-cols-[240px_1fr_240px] lg:items-start"
+              >
+                <div className={`border-l-2 pl-5 ${t.accent}`}>
+                  <h3 className="text-xl font-extrabold tracking-tight">{t.tier}</h3>
+                  <p className="mt-0.5 text-xs font-medium text-white/60">{t.risk}</p>
+                </div>
+                <p className="text-sm leading-relaxed text-white/75">{t.summary}</p>
+                <p className="text-xs font-semibold text-white/85 lg:text-right">
+                  Escort: {t.escort}
+                </p>
+              </div>
+            )
+          )}
         </div>
       </section>
 
-      {/* PROGRAMME HIERARCHY (01 LEAD -> 05 ADVISORY BOARD) */}
+      {/* PROGRAMME HIERARCHY */}
       <section id="cdrp-hierarchy" className="mx-auto max-w-[1400px] px-6 py-16 sm:px-12">
         <div className="border-b border-amber-200/10 pb-8">
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -543,21 +673,53 @@ export default function CdrpPage() {
         </div>
 
         <div className="divide-y divide-white/10">
-          {HIERARCHY.map((h) => (
-            <div
-              key={h.role}
-              className="grid gap-4 py-8 lg:grid-cols-[70px_260px_1fr] lg:items-start"
-            >
-              <span className="text-2xl font-extrabold text-amber-400/70 tabular-nums">
-                {h.tier}
-              </span>
-              <div>
-                <h3 className="text-lg font-bold text-white">{h.role}</h3>
-                <p className="mt-1 text-xs text-amber-200/70">{h.scope}</p>
+          {HIERARCHY.map((h, idx) =>
+            h.image ? (
+              <div
+                key={h.role}
+                className={`grid items-center gap-8 py-10 ${
+                  idx % 2 === 1 ? 'lg:grid-cols-[240px_1fr]' : 'lg:grid-cols-[1fr_240px]'
+                }`}
+              >
+                <div
+                  className={`grid gap-4 lg:grid-cols-[240px_1fr] lg:items-start ${
+                    idx % 2 === 1 ? 'lg:order-2' : 'lg:order-1'
+                  }`}
+                >
+                  <div>
+                    <h3 className="text-lg font-bold text-white">{h.role}</h3>
+                    <p className="mt-1 text-xs text-amber-200/70">{h.scope}</p>
+                  </div>
+                  <p className="text-sm leading-relaxed text-white/75">{h.description}</p>
+                </div>
+                <div
+                  className={`w-full max-w-[240px] overflow-hidden rounded-2xl border border-white/10 bg-[#14100a] ${
+                    idx % 2 === 1 ? 'lg:order-1' : 'lg:order-2 lg:justify-self-end'
+                  }`}
+                >
+                  <img
+                    src={h.image}
+                    alt={h.imageAlt}
+                    width={h.imageWidth}
+                    height={h.imageHeight}
+                    loading="lazy"
+                    className="h-auto w-full object-cover"
+                  />
+                </div>
               </div>
-              <p className="text-sm leading-relaxed text-white/75">{h.description}</p>
-            </div>
-          ))}
+            ) : (
+              <div
+                key={h.role}
+                className="grid gap-4 py-8 lg:grid-cols-[260px_1fr] lg:items-start"
+              >
+                <div>
+                  <h3 className="text-lg font-bold text-white">{h.role}</h3>
+                  <p className="mt-1 text-xs text-amber-200/70">{h.scope}</p>
+                </div>
+                <p className="text-sm leading-relaxed text-white/75">{h.description}</p>
+              </div>
+            )
+          )}
         </div>
       </section>
 
@@ -571,9 +733,6 @@ export default function CdrpPage() {
             <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Correctional Office (CO)
             </h2>
-            <p className="mt-2 text-xs text-amber-300/75">
-              Correctional Officer Handbook · File Code CDRP-271103/1
-            </p>
           </div>
           <p className="text-sm leading-relaxed text-white/75">
             The Correctional Office (CO) manages custody, welfare, behavioural standards, and daily
@@ -583,19 +742,80 @@ export default function CdrpPage() {
           </p>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-3">
-          {CO_SUBUNITS.map((sub) => (
-            <div key={sub.code} className="border-l-2 border-amber-500/50 pl-5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-extrabold tracking-widest text-amber-400">
-                  {sub.code}
-                </span>
-                <span className="text-xs font-semibold text-white/60 tabular-nums">{sub.hp}</span>
+        {/* Full-Width Correctional Office Showcase Banner (AMI Style) */}
+        <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#14100a]">
+          <img
+            src="/images/cdrp-co-banner.jpg"
+            alt="Correctional Office Officers and CDRP Executive Lineup"
+            width={1024}
+            height={283}
+            loading="lazy"
+            className="w-full object-cover"
+          />
+        </div>
+
+        {/* Staggered Correctional Office Subunits */}
+        <div className="divide-y divide-white/10">
+          {CO_SUBUNITS.map((sub, idx) =>
+            sub.image ? (
+              <div
+                key={sub.code}
+                className={`grid items-center gap-8 py-10 lg:gap-12 ${
+                  idx % 2 === 1 ? 'md:grid-cols-[1fr_240px]' : 'md:grid-cols-[240px_1fr]'
+                }`}
+              >
+                <div
+                  className={`w-full max-w-[240px] overflow-hidden rounded-2xl border border-white/10 bg-[#14100a] ${
+                    idx % 2 === 1 ? 'md:order-2 md:justify-self-end' : 'md:order-1'
+                  }`}
+                >
+                  <img
+                    src={sub.image}
+                    alt={sub.imageAlt}
+                    width={sub.imageWidth}
+                    height={sub.imageHeight}
+                    loading="lazy"
+                    className="h-auto w-full object-cover"
+                  />
+                </div>
+                <div
+                  className={`border-l-2 border-amber-500/50 pl-5 ${
+                    idx % 2 === 1 ? 'md:order-1' : 'md:order-2'
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs font-extrabold tracking-widest text-amber-400">
+                      {sub.code}
+                    </span>
+                    <span className="text-xs font-semibold text-white/60 tabular-nums">
+                      {sub.hp}
+                    </span>
+                  </div>
+                  <h3 className="mt-1 text-2xl font-bold text-white">{sub.name}</h3>
+                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/75">
+                    {sub.description}
+                  </p>
+                </div>
               </div>
-              <h3 className="mt-1 text-lg font-bold text-white">{sub.name}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-white/70">{sub.description}</p>
-            </div>
-          ))}
+            ) : (
+              <div key={sub.code} className="py-10">
+                <div className="border-l-2 border-amber-500/50 pl-5">
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs font-extrabold tracking-widest text-amber-400">
+                      {sub.code}
+                    </span>
+                    <span className="text-xs font-semibold text-white/60 tabular-nums">
+                      {sub.hp}
+                    </span>
+                  </div>
+                  <h3 className="mt-1 text-2xl font-bold text-white">{sub.name}</h3>
+                  <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/75">
+                    {sub.description}
+                  </p>
+                </div>
+              </div>
+            )
+          )}
         </div>
 
         <div>
@@ -613,6 +833,127 @@ export default function CdrpPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* CLASS-D GANGS */}
+      <section
+        id="cdrp-gangs"
+        className="mx-auto max-w-[1400px] space-y-10 border-t border-amber-200/10 px-6 py-20 sm:px-12"
+      >
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-start">
+          <div>
+            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Class-D Gangs
+            </h2>
+          </div>
+          <p className="text-sm leading-relaxed text-white/75">
+            Organized Class-D syndicates and gangs operating within the Class-D Containment zone
+            tracked under CDRP Faction Designation records.
+          </p>
+        </div>
+
+        <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#14100a]">
+          <img
+            src="/images/cdrp-gangs-banner.jpg"
+            alt="Site-416 Class-D Gangs Lineup"
+            width={1024}
+            height={412}
+            loading="lazy"
+            className="w-full object-cover"
+          />
+        </div>
+
+        <div className="divide-y divide-white/10 border-y border-white/10">
+          <button
+            type="button"
+            onClick={() => flipTo('/cdrp/tsb')}
+            className="group grid w-full grid-cols-1 items-center gap-4 px-4 py-6 text-left transition-colors hover:bg-white/[0.03] focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none md:grid-cols-12 md:gap-8"
+          >
+            <div className="flex items-center gap-4 md:col-span-4">
+              <img
+                src="/images/tsb-logo.png"
+                alt=""
+                width={38}
+                height={38}
+                className="h-9.5 w-9.5 shrink-0 object-contain"
+              />
+              <span className="text-lg font-bold text-sky-300 group-hover:text-sky-200">
+                The Shark Biters
+              </span>
+            </div>
+            <p className="text-sm leading-relaxed text-white/70 md:col-span-7">
+              Born from a mass test with SCP-12955 and united under one creed: Balance. Patient,
+              tactical, and waiting for the moment to strike. “Everyone here is a shark; we’re the
+              ones willing to bite back at the hand that harms us.”
+            </p>
+            <div className="flex items-center justify-end pr-1.5 text-xs font-semibold text-sky-300 md:col-span-1">
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => flipTo('/cdrp/tbb')}
+            className="group grid w-full grid-cols-1 items-center gap-4 px-4 py-6 text-left transition-colors hover:bg-white/[0.03] focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none md:grid-cols-12 md:gap-8"
+          >
+            <div className="flex items-center gap-4 md:col-span-4">
+              <img
+                src="/images/tbb-logo.png"
+                alt=""
+                width={38}
+                height={38}
+                className="h-9.5 w-9.5 shrink-0 object-contain"
+              />
+              <span className="text-lg font-bold text-amber-300 group-hover:text-amber-200">
+                The Black Bargain
+              </span>
+            </div>
+            <p className="text-sm leading-relaxed text-white/70 md:col-span-7">
+              Built in the cells around The Trader so no inmate has to die in silence. Words before
+              violence, bargains before bloodshed, and Class-D protecting their own. “No Chains. No
+              Masters. Only Bargains.”
+            </p>
+            <div className="flex items-center justify-end pr-1.5 text-xs font-semibold text-amber-300 md:col-span-1">
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => flipTo('/cdrp/tpr')}
+            className="group grid w-full grid-cols-1 items-center gap-4 px-4 py-6 text-left transition-colors hover:bg-white/[0.03] focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none md:grid-cols-12 md:gap-8"
+          >
+            <div className="flex items-center gap-4 md:col-span-4">
+              <img
+                src="/images/tpr-logo.png"
+                alt=""
+                width={38}
+                height={38}
+                className="h-9.5 w-9.5 shrink-0 object-contain"
+              />
+              <span className="text-lg font-bold text-rose-200 group-hover:text-white">
+                The Pale Rose
+              </span>
+            </div>
+            <p className="text-sm leading-relaxed text-white/70 md:col-span-7">
+              Not a revolution of fire and noise, but one of silent, concealed change. Planted by
+              The Gardener to expose what the Foundation hides and bring it down from the inside
+              out. Crescite et Vincite.
+            </p>
+            <div className="flex items-center justify-end pr-1.5 text-xs font-semibold text-rose-200 md:col-span-1">
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </div>
+          </button>
         </div>
       </section>
 
@@ -755,9 +1096,9 @@ export default function CdrpPage() {
             <thead className="border-b border-white/10 text-[11px] text-white/45 uppercase">
               <tr>
                 <th className="py-3 pr-4">User</th>
+                {regTab === 'faction' ? <th className="py-3 pr-4">Faction</th> : null}
                 <th className="py-3 pr-4">TYPE</th>
                 <th className="py-3 pr-4">Designation</th>
-                <th className="py-3 pr-4">Date</th>
                 <th className="py-3 pr-4">Changes</th>
                 <th className="py-3">Notes</th>
               </tr>
@@ -768,25 +1109,15 @@ export default function CdrpPage() {
                   <td translate="no" className="py-3 pr-4 font-medium text-white">
                     {highlightAmber(r.user || 'N/A', query)}
                   </td>
-                  <td className="py-3 pr-4">
-                    <span
-                      className={
-                        r.type === 'TYPE I'
-                          ? 'font-semibold text-emerald-400'
-                          : r.type === 'TYPE II'
-                            ? 'font-semibold text-sky-400'
-                            : r.type === 'TYPE IV' || r.type === 'TYPE X'
-                              ? 'font-semibold text-red-400'
-                              : 'font-semibold text-amber-300'
-                      }
-                    >
-                      {r.type || 'N/A'}
-                    </span>
-                  </td>
+                  {regTab === 'faction' ? (
+                    <td className="py-3 pr-4 text-white/80">
+                      {highlightAmber(r.faction || 'N/A', query)}
+                    </td>
+                  ) : null}
+                  <td className="py-3 pr-4 whitespace-nowrap">{renderTypeTokens(r.type)}</td>
                   <td translate="no" className="py-3 pr-4 tabular-nums text-amber-200">
                     {highlightAmber(r.designation || 'N/A', query)}
                   </td>
-                  <td className="py-3 pr-4 tabular-nums text-white/55">{r.date || 'N/A'}</td>
                   <td className="max-w-xs truncate py-3 pr-4 text-white/70" title={r.changes}>
                     {highlightAmber(r.changes || '-', query)}
                   </td>

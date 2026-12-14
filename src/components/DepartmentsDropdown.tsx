@@ -10,14 +10,14 @@ export interface DepartmentNavItem {
 }
 
 export const CORE_DEPARTMENTS: DepartmentNavItem[] = [
-  { path: '/ec', label: 'Ethics Committee', logo: './images/ec-logo.png' },
-  { path: '/ica', label: 'Internal Compliance Authority', logo: './images/ica-logo.png' },
-  { path: '/cdrp', label: 'Class-D Reform Programme', logo: './images/cdrp-logo.png' },
-  { path: '/dri', label: 'Develon Research Institute', logo: './images/dri-logo.png' },
-  { path: '/ami', label: 'Archangel Medical Institute', logo: './images/ami-logo.png' },
-  { path: '/raisa', label: 'RAISA', logo: './images/raisa-logo.png' },
-  { path: '/ipb', label: 'Internal Press Bureau', logo: './images/ipb-logo.png' },
-  { path: '/ettra', label: 'ETTRA', logo: './images/ettra-logo.png' },
+  { path: '/ec', label: 'Ethics Committee', logo: '/images/ec-logo.png' },
+  { path: '/ica', label: 'Internal Compliance Authority', logo: '/images/ica-logo.png' },
+  { path: '/cdrp', label: 'Class-D Reform Programme', logo: '/images/cdrp-logo.png' },
+  { path: '/dri', label: 'Develon Research Institute', logo: '/images/dri-logo.png' },
+  { path: '/ami', label: 'Archangel Medical Institute', logo: '/images/ami-logo.png' },
+  { path: '/raisa', label: 'RAISA', logo: '/images/raisa-logo.png' },
+  { path: '/ipb', label: 'Internal Press Bureau', logo: '/images/ipb-logo.png' },
+  { path: '/ettra', label: 'ETTRA', logo: '/images/ettra-logo.png' },
 ];
 
 interface DepartmentsDropdownProps {

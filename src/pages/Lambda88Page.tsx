@@ -51,7 +51,7 @@ export default function Lambda88Page() {
     window.scrollTo({ top: 0, behavior: 'auto' });
     document.title = 'λ-88 “The Bulwark” | Site-416';
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    if (icon) icon.href = './images/l88-logo.png';
+    if (icon) icon.href = '/images/l88-logo.png';
   }, []);
 
   useEffect(() => {
@@ -103,7 +103,7 @@ export default function Lambda88Page() {
       <section className="relative h-screen min-h-[680px] w-full bg-[#090a0c]">
         <div className="absolute inset-0 overflow-hidden">
           <img
-            src="./images/l88-hero.jpg"
+            src="/images/l88-hero.jpg"
             alt="MTF Lambda-88 The Bulwark holding the Sector 3 security checkpoint"
             width={588}
             height={250}
@@ -136,7 +136,7 @@ export default function Lambda88Page() {
             className="flex w-fit items-center gap-2.5 rounded-full focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
           >
             <img
-              src="./images/l88-logo.png"
+              src="/images/l88-logo.png"
               alt="Lambda-88 The Bulwark Emblem"
               width={34}
               height={34}
@@ -325,16 +325,20 @@ export default function Lambda88Page() {
               Discord
               <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
             </a>
-            <div className="hidden items-center gap-2 rounded-full border border-amber-300/15 bg-[#12110e]/70 px-3.5 py-1.5 text-[13px] font-medium text-white/90 backdrop-blur-md sm:flex">
+            <button
+              type="button"
+              onClick={() => flipTo('/')}
+              className="hidden items-center gap-2 rounded-full border border-amber-300/15 bg-[#12110e]/70 px-3.5 py-1.5 text-[13px] font-medium text-white/90 backdrop-blur-md sm:flex transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none cursor-pointer"
+            >
               <img
-                src="./images/ec-official-seal.png"
+                src="/images/ec-official-seal.png"
                 alt="Site-416 Seal"
                 width={20}
                 height={20}
                 className="h-5 w-5 object-contain"
               />
               <span>Site-416</span>
-            </div>
+            </button>
           </div>
         </header>
 
@@ -378,7 +382,7 @@ export default function Lambda88Page() {
 
           <div className="flex justify-center lg:col-span-4">
             <img
-              src="./images/l88-logo.png"
+              src="/images/l88-logo.png"
               alt="MTF Lambda-88 The Bulwark Official Winged Shield Emblem"
               width={260}
               height={260}
@@ -535,7 +539,7 @@ export default function Lambda88Page() {
           <figure>
             <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0d0e11]">
               <img
-                src="./images/l88-gala.jpg"
+                src="/images/l88-gala.jpg"
                 alt="Lambda-88 The Bulwark Officers in Formal Dress"
                 width={1024}
                 height={539}
@@ -551,7 +555,7 @@ export default function Lambda88Page() {
           <figure>
             <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0d0e11]">
               <img
-                src="./images/l88-pizza.jpg"
+                src="/images/l88-pizza.jpg"
                 alt="Lambda-88 Lieutenants off-duty sharing pizza at Table 6"
                 width={1024}
                 height={576}

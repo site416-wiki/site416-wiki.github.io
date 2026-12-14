@@ -77,17 +77,17 @@ const TRIBUNAL_STEPS = [
 
 const GALLERY = [
   {
-    img: './images/ica-hero-clean.jpg',
+    img: '/images/ica-hero-clean.jpg',
     title: 'Internal Security Enforcement',
     meta: 'ICA Mainforce operatives stationed inside Site-416',
   },
   {
-    img: './images/ica-agents.jpg',
+    img: '/images/ica-agents.jpg',
     title: 'CoTA & ICA Personnel',
     meta: 'Prosecution Agents and Auxiliary Inspectors coordinating case files',
   },
   {
-    img: './images/ica-beta1.jpg',
+    img: '/images/ica-beta1.jpg',
     title: 'Beta-1 “Cauterizers” Squad',
     meta: 'Combative counter-intelligence and high-power tactical support unit',
   },
@@ -171,7 +171,7 @@ export default function IcaPage() {
   useEffect(() => {
     document.title = 'Internal Compliance Authority | Site-416';
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    if (icon) icon.href = './images/ica-logo.png';
+    if (icon) icon.href = '/images/ica-logo.png';
     window.scrollTo(0, 0);
   }, []);
 
@@ -230,7 +230,7 @@ export default function IcaPage() {
       {/* FULL-BLEED CRIMSON FORENSIC HERO */}
       <section className="relative h-screen min-h-[700px] w-full overflow-hidden">
         <img
-          src="./images/ica-hero-clean.jpg"
+          src="/images/ica-hero-clean.jpg"
           alt="Internal Compliance Authority Operatives"
           width={1024}
           height={674}
@@ -254,7 +254,7 @@ export default function IcaPage() {
 
         {/* Layer 3: Foreground ICA Operatives Rising IN FRONT OF Display Title */}
         <img
-          src="./images/ica-foreground.png"
+          src="/images/ica-foreground.png"
           alt=""
           width={1024}
           height={674}
@@ -290,7 +290,7 @@ export default function IcaPage() {
             className="flex w-fit items-center gap-2.5 rounded-full focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
           >
             <img
-              src="./images/ica-logo.png"
+              src="/images/ica-logo.png"
               alt="Internal Compliance Authority Official Logo"
               width={34}
               height={34}
@@ -485,7 +485,7 @@ export default function IcaPage() {
               className="flex items-center gap-2 rounded-full border border-red-200/15 bg-[#241215]/60 py-1.5 pr-4 pl-2 backdrop-blur-md transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
             >
               <img
-                src="./images/ec-official-seal.png"
+                src="/images/ec-official-seal.png"
                 alt="Site-416 Official Logo"
                 width={26}
                 height={26}
@@ -568,7 +568,7 @@ export default function IcaPage() {
           {/* ICA Mainforce */}
           <div className="grid gap-6 py-8 lg:grid-cols-[110px_280px_1fr] lg:items-center">
             <img
-              src="./images/ica-logo.png"
+              src="/images/ica-logo.png"
               alt="Internal Compliance Authority Mainforce Logo"
               width={76}
               height={76}
@@ -594,7 +594,7 @@ export default function IcaPage() {
           {/* Beta-1 "Cauterizers" */}
           <div className="grid gap-6 py-8 lg:grid-cols-[110px_280px_1fr] lg:items-center">
             <img
-              src="./images/beta1-logo.png"
+              src="/images/beta1-logo.png"
               alt="Beta-1 Cauterizers Official Logo"
               width={76}
               height={76}
@@ -665,7 +665,7 @@ export default function IcaPage() {
         <div className="grid gap-10 lg:grid-cols-[200px_1fr] lg:items-start">
           <div className="flex flex-col items-start gap-4">
             <img
-              src="./images/cota-logo.png"
+              src="/images/cota-logo.png"
               alt="Council of Tribunal Affairs Official Seal"
               width={128}
               height={128}

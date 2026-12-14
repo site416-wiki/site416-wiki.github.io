@@ -202,7 +202,7 @@ export default function RaisaPage() {
   useEffect(() => {
     document.title = 'RAISA | Site-416';
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    if (icon) icon.href = './images/raisa-logo.png';
+    if (icon) icon.href = '/images/raisa-logo.png';
     window.scrollTo(0, 0);
   }, []);
 
@@ -213,7 +213,7 @@ export default function RaisaPage() {
       {/* FULL-BLEED ANONYMOUS ARCHIVAL VAULT HERO */}
       <section className="relative h-screen min-h-[700px] w-full overflow-hidden">
         <img
-          src="./images/raisa-office-clean.jpg"
+          src="/images/raisa-office-clean.jpg"
           alt="RAISA Department Office"
           width={1024}
           height={457}
@@ -263,7 +263,7 @@ export default function RaisaPage() {
             className="flex w-fit items-center gap-2.5 rounded-full focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
           >
             <img
-              src="./images/raisa-logo.png"
+              src="/images/raisa-logo.png"
               alt="RAISA Official Logo"
               width={34}
               height={34}
@@ -453,7 +453,7 @@ export default function RaisaPage() {
               className="flex items-center gap-2 rounded-full border border-[#e8e4d5]/15 bg-[#15171b]/65 py-1.5 pr-4 pl-2 backdrop-blur-md transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
             >
               <img
-                src="./images/ec-official-seal.png"
+                src="/images/ec-official-seal.png"
                 alt="Site-416 Official Logo"
                 width={26}
                 height={26}
@@ -576,7 +576,7 @@ export default function RaisaPage() {
           <article className="group">
             <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0d0f13]">
               <img
-                src="./images/raisa-office-clean.jpg"
+                src="/images/raisa-office-clean.jpg"
                 alt="RAISA Department Office"
                 width={1024}
                 height={457}
@@ -593,7 +593,7 @@ export default function RaisaPage() {
           <article className="group">
             <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0d0f13]">
               <img
-                src="./images/raisa-field.jpg"
+                src="/images/raisa-field.jpg"
                 alt="RAISA Classified Field Liaison"
                 width={944}
                 height={492}
@@ -630,7 +630,7 @@ export default function RaisaPage() {
       <footer className="mx-auto max-w-[1400px] border-t border-white/10 px-6 py-16 sm:px-12">
         <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-6 sm:flex-row">
           <img
-            src="./images/raisa-logo.png"
+            src="/images/raisa-logo.png"
             alt="R.A.I.S.A. Official Seal"
             width={84}
             height={84}
@@ -648,7 +648,7 @@ export default function RaisaPage() {
             </p>
           </div>
           <img
-            src="./images/raisa-logo.png"
+            src="/images/raisa-logo.png"
             alt=""
             aria-hidden="true"
             width={84}

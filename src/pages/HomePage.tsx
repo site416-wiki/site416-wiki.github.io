@@ -1,6 +1,41 @@
-import { useEffect, useState } from 'react';
-import { ArrowRight, ChevronDown, ExternalLink } from 'lucide-react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRight, ChevronDown, ChevronRight, ExternalLink, Search } from 'lucide-react';
 import { usePageFlip } from '../components/DiagonalTransition';
+import { SubfactionsMenu } from '../components/SubfactionsMenu';
+import mopData from '../data/manual-of-operations.json';
+
+interface MopSubsection {
+  id: string;
+  heading: string;
+  entries: string[];
+}
+
+interface DocSection {
+  id: string;
+  roman?: string;
+  shortTitle: string;
+  title: string;
+  subsections: MopSubsection[];
+}
+
+const MOP_SECTIONS = mopData as DocSection[];
+
+function highlightQuery(text: string, query: string) {
+  const q = query.trim();
+  if (!q) return text;
+  const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const parts = text.split(new RegExp(`(${escaped})`, 'gi'));
+  if (parts.length === 1) return text;
+  return parts.map((part, i) =>
+    i % 2 === 1 ? (
+      <mark key={i} className="rounded bg-white/25 px-0.5 text-white">
+        {part}
+      </mark>
+    ) : (
+      <Fragment key={i}>{part}</Fragment>
+    )
+  );
+}
 
 interface DirectoryEntry {
   path: string;
@@ -22,35 +57,35 @@ const DIRECTORY_GROUPS: DirectoryGroup[] = [
       {
         path: '/ec',
         name: 'Ethics Committee',
-        logo: './images/ec-logo.png',
+        logo: '/images/ec-logo.png',
         accent: 'text-white',
         summary: 'Absolute authority on ethical oversight, accountability, MTF Omega-1, and the Foreign Affairs Division.',
       },
       {
         path: '/ica',
         name: 'Internal Compliance Authority',
-        logo: './images/ica-logo.png',
+        logo: '/images/ica-logo.png',
         accent: 'text-red-300',
         summary: 'Primary law enforcement and judicial affairs body enforcing the Code of Law alongside CoTA and Beta-1.',
       },
       {
         path: '/nrc',
         name: 'Nordic Regional Command',
-        logo: './images/nrc-logo.png',
+        logo: '/images/nrc-logo.png',
         accent: 'text-[#8cd8c7]',
         summary: 'Primary executive administrative body overseeing Svalbard and Site-416 across AEED, FID, HRD, and SOD.',
       },
       {
         path: '/oota',
         name: 'Office of The Administrator',
-        logo: './images/tf416-logo.png',
+        logo: '/images/tf416-logo.png',
         accent: 'text-white/90',
         summary: 'Apex Foundation governance protected by Task Force 416. Heavily redacted public dossier.',
       },
       {
         path: '/raisa',
         name: 'RAISA',
-        logo: './images/raisa-logo.png',
+        logo: '/images/raisa-logo.png',
         accent: 'text-[#e8e4d5]',
         summary: 'Recordkeeping and Information Security Administration safeguarding Foundation databases and L0 to L5 keycards.',
       },
@@ -62,28 +97,28 @@ const DIRECTORY_GROUPS: DirectoryGroup[] = [
       {
         path: '/ssf',
         name: 'Site Security Force',
-        logo: './images/ssf-logo.png',
+        logo: '/images/ssf-logo.png',
         accent: 'text-blue-300',
         summary: 'Frontline defense force guarding the CDC, LCZ patrols, escorts, CM, HS, BCD, EGD, and Military Police.',
       },
       {
         path: '/ettra',
         name: 'ETTRA',
-        logo: './images/ettra-logo.png',
+        logo: '/images/ettra-logo.png',
         accent: 'text-orange-300',
         summary: 'Station 42 “Anchor-5” tactical response authority dissolving major threats across four platoons and five divisions.',
       },
       {
         path: '/mtf/lambda-88',
         name: 'λ-88 “The Bulwark”',
-        logo: './images/l88-logo.png',
+        logo: '/images/l88-logo.png',
         accent: 'text-amber-300',
         summary: 'Mobile Task Force dedicated to Sector 3 checkpoint security and Heavy Containment Zone order.',
       },
       {
         path: '/mtf/zulu-9',
         name: 'Zulu-9 “Pax Praetoriana”',
-        logo: './images/zulu9-logo.png',
+        logo: '/images/zulu9-logo.png',
         accent: 'text-[#d4c5a9]',
         summary: 'Personal protective detail of the Site Directorate safeguarding VIPs, continuity, and cabinet operations.',
       },
@@ -95,63 +130,183 @@ const DIRECTORY_GROUPS: DirectoryGroup[] = [
       {
         path: '/dri',
         name: 'Develon Research Institute',
-        logo: './images/dri-logo.png',
+        logo: '/images/dri-logo.png',
         accent: 'text-emerald-300',
         summary: 'Anomalous study, experimentation, and documentation supported by EIR and the Develon Security Division.',
       },
       {
         path: '/ami',
         name: 'Archangel Medical Institute',
-        logo: './images/ami-logo.png',
+        logo: '/images/ami-logo.png',
         accent: 'text-violet-300',
         summary: 'Site-416 medical authority across General Practice, Surgery, Psychiatry, and combative Sentinels / C.A.S.T.',
       },
       {
         path: '/cdrp',
         name: 'Class-D Reform Programme',
-        logo: './images/cdrp-logo.png',
+        logo: '/images/cdrp-logo.png',
         accent: 'text-amber-300',
         summary: 'Class-D rehabilitation, TYPE-I through TYPE-IV classification, Correctional Office, and Designation Registry.',
       },
       {
         path: '/et',
         name: 'Engineering & Technical Department',
-        logo: './images/et-logo.png',
+        logo: '/images/et-logo.png',
         accent: 'text-yellow-300',
         summary: 'In-roleplay facility maintenance, generator repair, containment inspections, and OORP Site-416 map development.',
       },
       {
         path: '/ipb',
         name: 'Internal Press Bureau',
-        logo: './images/ipb-logo.png',
+        logo: '/images/ipb-logo.png',
         accent: 'text-[#e85d42]',
         summary: 'Weekly Site-416 newsletter, interviews, event photojournalism, and broadcast coverage.',
       },
     ],
   },
+  {
+    heading: 'Subfactions',
+    items: [
+      {
+        path: '/subfactions/iota-4',
+        name: 'Iota-4 “Veilrunners”',
+        logo: '/images/iota4-logo.png',
+        accent: 'text-violet-300',
+        summary: '416-Exclusive special operations cult suppression unit hunting para-esoteric threats across the Veil.',
+      },
+      {
+        path: '/subfactions/ungoc',
+        name: 'UN Global Occult Coalition',
+        logo: '/images/ungoc-logo.png',
+        accent: 'text-blue-300',
+        summary: 'Council of 108 Coalition operating PHYSICS, PSYCHE, and PTOLEMY from Ganzir Sector-09 to shield humanity.',
+      },
+    ],
+  },
 ];
+
+const MOP_TAB_LABELS: Record<string, string> = {
+  'section-i': 'I. Intro',
+  'section-ii': 'II. Community',
+  'section-iii': 'III. In-Game',
+  'section-iv': 'IV. Moderation',
+  'section-v': 'V. Resources',
+  'section-vi': 'VI. Servers',
+  'section-vii': 'VII. Management',
+  'section-viii': 'VIII. Conclusion',
+};
 
 const QUICK_ARCHIVES = [
   { label: 'Code of Ethics', meta: '9 Articles · 119 Subarticles', path: '/ec' },
   { label: 'Code of Law', meta: '13 Acts · 30 Statutes', path: '/ica' },
   { label: 'Keycard Clearances (L0 to L5)', meta: 'CTR Tab 7 · Anti-Theft Rules', path: '/raisa' },
-  { label: 'Class-D Designation Registry', meta: '2,032 Searchable Records', path: '/cdrp' },
+  { label: 'Class-D Designation Registry', meta: '1,747 Searchable Records', path: '/cdrp' },
   { label: 'SSF Handbooks & Commands', meta: '5 Manuals · 17-Slide Drills', path: '/ssf' },
   { label: 'Foreign Affairs Division (FAD)', meta: '14-GoI Public Affairs Database', path: '/ec/fad' },
-  { label: 'Military Police (MP)', meta: 'Internal SSF Law Enforcement', path: '/ssf/mp' },
   { label: 'NRC Divisional Handbooks', meta: '5-Tab Executive Reference', path: '/nrc' },
 ];
 
 export default function HomePage() {
   const { flipTo } = usePageFlip();
   const [openMenu, setOpenMenu] = useState<'departments' | null>(null);
+  const deptMenuRef = useRef<HTMLDivElement>(null);
+  const [activeDoc, setActiveDoc] = useState<'mop' | 'ctr'>('mop');
+  const [ctrSections, setCtrSections] = useState<DocSection[]>([]);
+  const [activeSecIdx, setActiveSecIdx] = useState(0);
+  const [swipeDir, setSwipeDir] = useState<'left' | 'right'>('left');
+  const [mopQuery, setMopQuery] = useState('');
+  const [expandedSubs, setExpandedSubs] = useState<Record<string, boolean>>({});
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [pillStyle, setPillStyle] = useState<{ left: number; width: number }>({
+    left: 0,
+    width: 0,
+  });
+
+  useEffect(() => {
+    const onPointerDown = (e: MouseEvent) => {
+      if (deptMenuRef.current && !deptMenuRef.current.contains(e.target as Node)) {
+        setOpenMenu(null);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpenMenu(null);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, []);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
     document.title = 'Site-416 · Operations & Governance Wiki';
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    if (icon) icon.href = './images/ec-official-seal.png';
+    if (icon) icon.href = '/images/ec-official-seal.png';
+
+    let mounted = true;
+    import('../data/custom-team-regulations.json').then((mod) => {
+      if (mounted) {
+        const all = mod.default as DocSection[];
+        setCtrSections(all.slice(0, 9));
+      }
+    });
+    return () => {
+      mounted = false;
+    };
   }, []);
+
+  const currentSections = activeDoc === 'mop' ? MOP_SECTIONS : ctrSections;
+
+  useLayoutEffect(() => {
+    const updatePill = () => {
+      const btn = tabRefs.current[activeSecIdx];
+      if (btn) {
+        setPillStyle({ left: btn.offsetLeft, width: btn.offsetWidth });
+      }
+    };
+    updatePill();
+    window.addEventListener('resize', updatePill);
+    return () => window.removeEventListener('resize', updatePill);
+  }, [activeSecIdx, activeDoc, ctrSections.length]);
+
+  const handleSwitchDoc = (nextDoc: 'mop' | 'ctr') => {
+    if (nextDoc === activeDoc) return;
+    setActiveDoc(nextDoc);
+    setActiveSecIdx(0);
+    setMopQuery('');
+    setExpandedSubs({});
+  };
+
+  const handleSelectSection = (nextIdx: number) => {
+    if (nextIdx === activeSecIdx) return;
+    setSwipeDir(nextIdx > activeSecIdx ? 'left' : 'right');
+    setActiveSecIdx(nextIdx);
+  };
+
+  const toggleSub = (id: string) => {
+    setExpandedSubs((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const mopSearchResults = useMemo(() => {
+    const q = mopQuery.trim().toLowerCase();
+    if (!q) return null;
+    const matches: { sectionTitle: string; sub: MopSubsection }[] = [];
+    for (const sec of currentSections) {
+      for (const sub of sec.subsections) {
+        if (
+          sub.heading.toLowerCase().includes(q) ||
+          sub.entries.some((e) => e.toLowerCase().includes(q))
+        ) {
+          matches.push({ sectionTitle: sec.shortTitle, sub });
+        }
+      }
+    }
+    return matches;
+  }, [mopQuery, currentSections]);
+
+  const activeSection = currentSections[activeSecIdx] ?? currentSections[0];
 
   return (
     <div
@@ -164,7 +319,7 @@ export default function HomePage() {
       <section className="relative h-screen min-h-[680px] w-full bg-[#08090c]">
         <div className="absolute inset-0 overflow-hidden">
           <img
-            src="./images/ec-sector.jpg"
+            src="/images/ec-sector.jpg"
             alt="Site-416 Subterranean Facility Sector"
             width={1024}
             height={576}
@@ -197,7 +352,7 @@ export default function HomePage() {
             className="flex w-fit items-center gap-2.5 rounded-full focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
           >
             <img
-              src="./images/ec-official-seal.png"
+              src="/images/ec-official-seal.png"
               alt="Site-416 Official Seal"
               width={34}
               height={34}
@@ -210,41 +365,49 @@ export default function HomePage() {
             aria-label="Site-416 Navigation"
             className="relative hidden items-center gap-7 rounded-full border border-white/15 bg-[#12141a]/70 px-7 py-2.5 text-[13px] font-medium text-white/90 backdrop-blur-md md:flex"
           >
-            <button
-              type="button"
-              onClick={() => setOpenMenu(openMenu === 'departments' ? null : 'departments')}
-              className="inline-flex items-center gap-1 transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
-            >
-              Departments
-              <ChevronDown className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
-            </button>
+            <div ref={deptMenuRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setOpenMenu(openMenu === 'departments' ? null : 'departments')}
+                className="inline-flex items-center gap-1 transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+              >
+                Departments
+                <ChevronDown className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+              </button>
+
+              {openMenu === 'departments' ? (
+                <div className="absolute top-full left-1/2 mt-2.5 grid w-[440px] -translate-x-1/2 grid-cols-2 gap-1 rounded-2xl border border-white/15 bg-[#101218]/95 p-2.5 shadow-2xl backdrop-blur-xl">
+                  {DIRECTORY_GROUPS.filter((g) => g.heading !== 'Subfactions')
+                    .flatMap((g) => g.items)
+                    .map((dept) => (
+                      <button
+                        key={dept.path}
+                        type="button"
+                        onClick={() => {
+                          setOpenMenu(null);
+                          flipTo(dept.path);
+                        }}
+                        className={`block w-full rounded-xl px-3 py-2 text-left text-xs ${dept.accent} hover:bg-white/10 hover:text-white`}
+                      >
+                        {dept.name}
+                      </button>
+                    ))}
+                </div>
+              ) : null}
+            </div>
+            <SubfactionsMenu onOpen={() => setOpenMenu(null)} />
             <a href="#site-overview" className="transition-colors hover:text-white">
               Overview
             </a>
             <a href="#site-directory" className="transition-colors hover:text-white">
               Directory
             </a>
+            <a href="#site-manual" className="transition-colors hover:text-white">
+              Manual
+            </a>
             <a href="#site-archives" className="transition-colors hover:text-white">
               Archives
             </a>
-
-            {openMenu === 'departments' ? (
-              <div className="absolute top-full left-1/2 mt-2.5 grid w-[440px] -translate-x-1/2 grid-cols-2 gap-1 rounded-2xl border border-white/15 bg-[#101218]/95 p-2.5 shadow-2xl backdrop-blur-xl">
-                {DIRECTORY_GROUPS.flatMap((g) => g.items).map((dept) => (
-                  <button
-                    key={dept.path}
-                    type="button"
-                    onClick={() => {
-                      setOpenMenu(null);
-                      flipTo(dept.path);
-                    }}
-                    className={`block w-full rounded-xl px-3 py-2 text-left text-xs ${dept.accent} hover:bg-white/10 hover:text-white`}
-                  >
-                    {dept.name}
-                  </button>
-                ))}
-              </div>
-            ) : null}
           </nav>
 
           <div className="flex items-center justify-end gap-3">
@@ -281,23 +444,22 @@ export default function HomePage() {
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
-              Site-416 Facility Dossier
+              Site-416
             </h1>
-            <p className="mt-3 text-sm text-white/55">
-              Svalbard, Northern Europe · Nordic Regional Command Jurisdiction
-            </p>
           </div>
           <div className="space-y-4 text-[15px] leading-relaxed text-white/78 lg:col-span-7">
             <p>
-              Welcome to the official operations and governance index for{' '}
-              <strong className="text-white">Site-416</strong>. Situated on Svalbard under the
-              regional administration of the Nordic Regional Command, Site-416 coordinates fourteen
-              active Foundation departments, specialized mobile task forces, research institutes,
-              and oversight bodies.
+              Whether you are joining <strong className="text-white">Site-416</strong> for the first
+              time or are a long-standing member of the community, this hub brings together the
+              departments, handbooks, and operational standards that keep the server organized,
+              fair, secure, and enjoyable for everyone.
             </p>
             <p>
-              Select any department below to inspect its mandate, internal divisions, leadership,
-              and searchable official handbooks.
+              Founded upon <strong className="text-white">Respect</strong>,{' '}
+              <strong className="text-white">Integrity</strong>, and{' '}
+              <strong className="text-white">Cooperation</strong>, Site-416 spans fourteen active
+              Foundation departments, specialized task forces, research institutes, and oversight
+              bodies. Browse any department below or search the Manual of Operations.
             </p>
           </div>
         </div>
@@ -323,7 +485,7 @@ export default function HomePage() {
                     key={dept.path}
                     type="button"
                     onClick={() => flipTo(dept.path)}
-                    className="group grid w-full grid-cols-1 items-center gap-4 py-6 text-left transition-colors hover:bg-white/[0.03] focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none md:grid-cols-12 md:gap-8"
+                    className="group grid w-full grid-cols-1 items-center gap-4 px-4 py-6 text-left transition-colors hover:bg-white/[0.03] focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none md:grid-cols-12 md:gap-8"
                   >
                     <div className="flex items-center gap-4 md:col-span-4">
                       <img
@@ -342,7 +504,7 @@ export default function HomePage() {
                       {dept.summary}
                     </p>
 
-                    <div className="flex justify-end md:col-span-1">
+                    <div className="flex justify-end pr-1.5 md:col-span-1">
                       <ArrowRight
                         className="h-4 w-4 text-white/40 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-white"
                         aria-hidden="true"
@@ -357,14 +519,177 @@ export default function HomePage() {
       </section>
 
       {/* =================================================================
-          SECTION 3: CORE CHARTERS, HANDBOOKS & SUBPAGES
+          SECTION 3: MANUAL OF OPERATIONS & CUSTOM TEAM REGULATIONS
+      ================================================================== */}
+      <section
+        id="site-manual"
+        className="mx-auto max-w-[1280px] scroll-mt-24 border-t border-white/10 px-6 py-24 sm:px-12 md:py-28"
+      >
+        <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end">
+          <div className="space-y-4">
+            <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+              {activeDoc === 'mop' ? 'Manual of Operations' : 'Custom Team Regulations'}
+            </h2>
+            <div className="inline-flex rounded-full border border-white/15 bg-white/[0.03] p-1">
+              <button
+                type="button"
+                onClick={() => handleSwitchDoc('mop')}
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  activeDoc === 'mop'
+                    ? 'bg-white text-[#0a0b0e]'
+                    : 'text-white/65 hover:text-white'
+                }`}
+              >
+                Manual of Operations
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSwitchDoc('ctr')}
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  activeDoc === 'ctr'
+                    ? 'bg-white text-[#0a0b0e]'
+                    : 'text-white/65 hover:text-white'
+                }`}
+              >
+                Custom Team Regulations
+              </button>
+            </div>
+          </div>
+
+          <div className="relative w-full lg:w-72">
+            <Search
+              className="pointer-events-none absolute top-1/2 left-3.5 h-3.5 w-3.5 -translate-y-1/2 text-white/45"
+              aria-hidden="true"
+            />
+            <label htmlFor="mop-search" className="sr-only">
+              Search {activeDoc === 'mop' ? 'Manual of Operations' : 'Custom Team Regulations'}
+            </label>
+            <input
+              id="mop-search"
+              type="search"
+              autoComplete="off"
+              spellCheck={false}
+              value={mopQuery}
+              onChange={(e) => setMopQuery(e.target.value)}
+              placeholder={
+                activeDoc === 'mop'
+                  ? 'Search rules, appeals, staff…'
+                  : 'Search CTR, raids, gangs, keycards…'
+              }
+              className="w-full rounded-full border border-white/15 bg-white/[0.04] py-2 pr-4 pl-9 text-xs text-white placeholder:text-white/40 focus:border-white/40 focus:outline-none"
+            />
+          </div>
+        </div>
+
+        {mopSearchResults ? (
+          <div className="mt-8">
+            <p className="mb-4 text-xs text-white/50 tabular-nums">
+              {mopSearchResults.length} matching {mopSearchResults.length === 1 ? 'section' : 'sections'}
+            </p>
+            <div className="divide-y divide-white/10 border-y border-white/10">
+              {mopSearchResults.map(({ sectionTitle, sub }) => (
+                <div key={`${sectionTitle}-${sub.id}`} className="py-6">
+                  <div className="text-[11px] font-medium tracking-wider text-white/45 uppercase">
+                    {sectionTitle}
+                  </div>
+                  <h3 className="mt-1 text-lg font-semibold text-white">
+                    {highlightQuery(sub.heading, mopQuery)}
+                  </h3>
+                  <div className="mt-3 space-y-2 text-sm leading-relaxed text-white/75">
+                    {sub.entries.map((entry, i) => (
+                      <p key={i}>{highlightQuery(entry, mopQuery)}</p>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              {mopSearchResults.length === 0 ? (
+                <p className="py-10 text-center text-sm text-white/50">
+                  No matching entries found.
+                </p>
+              ) : null}
+            </div>
+          </div>
+        ) : activeSection ? (
+          <div className="mt-8">
+            {/* Sliding Highlight Pill Tab Strip */}
+            <div className="max-w-full overflow-x-auto pb-2">
+              <div className="relative inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1 bottom-1 rounded-full bg-white transition-all duration-300 ease-out"
+                  style={{ left: pillStyle.left, width: pillStyle.width }}
+                />
+                {currentSections.map((sec, idx) => (
+                  <button
+                    key={sec.id}
+                    ref={(el) => {
+                      tabRefs.current[idx] = el;
+                    }}
+                    type="button"
+                    onClick={() => handleSelectSection(idx)}
+                    className={`relative z-10 shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                      activeSecIdx === idx ? 'text-[#0a0b0e]' : 'text-white/65 hover:text-white'
+                    }`}
+                  >
+                    {activeDoc === 'mop' ? (MOP_TAB_LABELS[sec.id] ?? sec.shortTitle) : sec.shortTitle}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Active Section Content with Directional Swipe + Collapsible Subsections */}
+            <div
+              key={`${activeDoc}-${activeSection.id}`}
+              className={`mt-8 ${
+                swipeDir === 'left' ? 'animate-swipe-left' : 'animate-swipe-right'
+              }`}
+            >
+              <div className="divide-y divide-white/10 border-y border-white/10">
+                {activeSection.subsections.map((sub) => {
+                  const isOpen = !!expandedSubs[sub.id];
+                  return (
+                    <div key={sub.id}>
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => toggleSub(sub.id)}
+                        className="flex w-full items-center justify-between gap-4 py-5 text-left transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+                      >
+                        <span className="text-base font-semibold text-white">{sub.heading}</span>
+                        <ChevronRight
+                          className={`h-4 w-4 shrink-0 text-white/50 transition-transform duration-200 ${
+                            isOpen ? 'rotate-90 text-white' : ''
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                      {isOpen ? (
+                        <div className="space-y-2.5 border-l-2 border-white/20 pb-6 pl-4 text-sm leading-relaxed text-white/75">
+                          {sub.entries.map((entry, i) => (
+                            <p key={i}>{entry}</p>
+                          ))}
+                        </div>
+                      ) : null}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <p className="mt-8 text-sm text-white/50">Loading document…</p>
+        )}
+      </section>
+
+      {/* =================================================================
+          SECTION 4: KEY DOCUMENTATION
       ================================================================== */}
       <section
         id="site-archives"
-        className="mx-auto max-w-[1280px] scroll-mt-24 px-6 py-24 sm:px-12 md:py-28"
+        className="mx-auto max-w-[1280px] scroll-mt-24 border-t border-white/10 px-6 py-24 sm:px-12 md:py-28"
       >
         <h2 className="mb-12 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-          Charters, Registries &amp; Subpages
+          Key Documentation
         </h2>
 
         <div className="grid grid-cols-1 gap-x-12 gap-y-2 md:grid-cols-2">
@@ -373,7 +698,7 @@ export default function HomePage() {
               key={item.label}
               type="button"
               onClick={() => flipTo(item.path)}
-              className="group flex items-center justify-between gap-4 border-b border-white/10 py-5 text-left transition-colors hover:border-white/30 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+              className="group flex items-center justify-between gap-4 border-b border-white/10 px-3 py-5 text-left transition-colors hover:border-white/30 hover:bg-white/[0.02] focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
             >
               <div>
                 <div className="text-[15px] font-semibold text-white group-hover:text-white">
@@ -382,7 +707,7 @@ export default function HomePage() {
                 <div className="mt-0.5 text-xs text-white/50">{item.meta}</div>
               </div>
               <ArrowRight
-                className="h-4 w-4 shrink-0 text-white/35 transition-transform group-hover:translate-x-1 group-hover:text-white"
+                className="mr-1 h-4 w-4 shrink-0 text-white/35 transition-transform group-hover:translate-x-1 group-hover:text-white"
                 aria-hidden="true"
               />
             </button>
@@ -395,7 +720,7 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center sm:px-12">
           <div className="flex items-center gap-3">
             <img
-              src="./images/ec-official-seal.png"
+              src="/images/ec-official-seal.png"
               alt=""
               width={24}
               height={24}

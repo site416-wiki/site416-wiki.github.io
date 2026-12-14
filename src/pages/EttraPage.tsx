@@ -349,7 +349,7 @@ export default function EttraPage() {
     window.scrollTo({ top: 0, behavior: 'auto' });
     document.title = 'ETTRA | Site-416';
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    if (icon) icon.href = './images/ettra-logo.png';
+    if (icon) icon.href = '/images/ettra-logo.png';
   }, []);
 
   useEffect(() => {
@@ -398,7 +398,7 @@ export default function EttraPage() {
       <section className="relative h-screen min-h-[680px] w-full bg-[#0b0a09]">
         <div className="absolute inset-0 overflow-hidden">
           <img
-            src="./images/ettra-hero-clean.jpg"
+            src="/images/ettra-hero-clean.jpg"
             alt="ETTRA Station 42 Anchor-5 Tactical Lineup"
             width={881}
             height={467}
@@ -431,7 +431,7 @@ export default function EttraPage() {
             className="flex w-fit items-center gap-2.5 rounded-full focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
           >
             <img
-              src="./images/ettra-logo.png"
+              src="/images/ettra-logo.png"
               alt="ETTRA Official Emblem"
               width={34}
               height={34}
@@ -618,16 +618,20 @@ export default function EttraPage() {
               Discord
               <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
             </a>
-            <div className="hidden items-center gap-2 rounded-full border border-orange-300/15 bg-[#14110e]/65 px-3.5 py-1.5 text-[13px] font-medium text-white/90 backdrop-blur-md sm:flex">
+            <button
+              type="button"
+              onClick={() => flipTo('/')}
+              className="hidden items-center gap-2 rounded-full border border-orange-300/15 bg-[#14110e]/65 px-3.5 py-1.5 text-[13px] font-medium text-white/90 backdrop-blur-md sm:flex transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none cursor-pointer"
+            >
               <img
-                src="./images/ec-official-seal.png"
+                src="/images/ec-official-seal.png"
                 alt="Site-416 Seal"
                 width={20}
                 height={20}
                 className="h-5 w-5 object-contain"
               />
               <span>Site-416</span>
-            </div>
+            </button>
           </div>
         </header>
 
@@ -707,7 +711,7 @@ export default function EttraPage() {
             <figure>
               <div className="overflow-hidden rounded-xl border border-white/10 bg-[#14110e]">
                 <img
-                  src="./images/ettra-briefing.jpg"
+                  src="/images/ettra-briefing.jpg"
                   alt="ETTRA Station 42 CBRN and OoOO Locker Room Briefing"
                   width={1024}
                   height={637}
@@ -723,7 +727,7 @@ export default function EttraPage() {
             <figure>
               <div className="overflow-hidden rounded-xl border border-white/10 bg-[#14110e]">
                 <img
-                  src="./images/ettra-stack.jpg"
+                  src="/images/ettra-stack.jpg"
                   alt="ETTRA Tactical Squad Stacked Outside SCP-999 Chamber"
                   width={1024}
                   height={551}

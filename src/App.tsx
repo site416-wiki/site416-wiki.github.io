@@ -1,10 +1,13 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ArrowRight, ChevronDown, ChevronRight, ExternalLink, Search } from 'lucide-react';
 import coeData from './data/coe-structured.json';
 import FadSubpage from './pages/FadSubpage';
 import IcaPage from './pages/IcaPage';
 import CdrpPage from './pages/CdrpPage';
+import TsbSubpage from './pages/TsbSubpage';
+import TbbSubpage from './pages/TbbSubpage';
+import TprSubpage from './pages/TprSubpage';
 import DriPage from './pages/DriPage';
 import AmiPage from './pages/AmiPage';
 import RaisaPage from './pages/RaisaPage';
@@ -17,6 +20,8 @@ import SsfMpSubpage from './pages/SsfMpSubpage';
 import Lambda88Page from './pages/Lambda88Page';
 import Zulu9Page from './pages/Zulu9Page';
 import EtPage from './pages/EtPage';
+import Iota4Page from './pages/Iota4Page';
+import UngocPage from './pages/UngocPage';
 import HomePage from './pages/HomePage';
 import { DiagonalTransitionProvider, usePageFlip } from './components/DiagonalTransition';
 
@@ -64,17 +69,17 @@ const COUNCIL_SEATS = [
 
 const GALLERY_ITEMS = [
   {
-    img: './images/ec-hero-escort.jpg',
+    img: '/images/ec-hero-escort.jpg',
     title: 'Omega-1 “Law’s Left Hand” Escort',
     meta: 'Close protection detail flanking Ethics Committee personnel on Site-416',
   },
   {
-    img: './images/ec-briefing-clean.jpg',
+    img: '/images/ec-briefing-clean.jpg',
     title: 'Tribunal & Briefing Chamber',
     meta: 'Independent inquiries, ethical reviews & high-ranking personnel audits',
   },
   {
-    img: './images/ec-sector.jpg',
+    img: '/images/ec-sector.jpg',
     title: 'Subterranean Sector Oversight',
     meta: 'Unannounced site-wide observation authority under Subarticle I-E.2',
   },
@@ -127,7 +132,7 @@ function EthicsCommitteeHome() {
   useEffect(() => {
     document.title = 'Ethics Committee | Site-416';
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    if (icon) icon.href = './images/ec-logo.png';
+    if (icon) icon.href = '/images/ec-logo.png';
   }, []);
 
   // Sliding pill highlight measurement
@@ -189,7 +194,7 @@ function EthicsCommitteeHome() {
       {/* FULL-BLEED CINEMATIC HERO */}
       <section className="relative h-screen min-h-[700px] w-full overflow-hidden">
         <img
-          src="./images/ec-briefing-clean.jpg"
+          src="/images/ec-briefing-clean.jpg"
           alt="Site-416 Ethics Committee Briefing Chamber"
           width={1024}
           height={489}
@@ -220,7 +225,7 @@ function EthicsCommitteeHome() {
             className="flex w-fit items-center gap-2.5 rounded-full focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
           >
             <img
-              src="./images/ec-logo.png"
+              src="/images/ec-logo.png"
               alt="Ethics Committee Emblem"
               width={32}
               height={32}
@@ -444,16 +449,20 @@ function EthicsCommitteeHome() {
               Discord
               <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
             </a>
-            <div className="hidden items-center gap-2 rounded-full border border-white/15 bg-[#262a30]/55 px-3.5 py-1.5 text-[13px] font-medium text-white/90 backdrop-blur-md sm:flex">
+            <button
+              type="button"
+              onClick={() => flipTo('/')}
+              className="hidden items-center gap-2 rounded-full border border-white/15 bg-[#262a30]/55 px-3.5 py-1.5 text-[13px] font-medium text-white/90 backdrop-blur-md sm:flex transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none cursor-pointer"
+            >
               <img
-                src="./images/ec-official-seal.png"
+                src="/images/ec-official-seal.png"
                 alt="Site-416 Seal"
                 width={20}
                 height={20}
                 className="h-5 w-5 object-contain"
               />
               <span>Site-416</span>
-            </div>
+            </button>
           </div>
         </header>
       </section>
@@ -521,7 +530,7 @@ function EthicsCommitteeHome() {
         >
           <div className="flex flex-col items-start gap-4">
             <img
-              src="./images/o1-logo.png"
+              src="/images/o1-logo.png"
               alt="Mobile Task Force Omega-1 Law's Left Hand Logo"
               width={128}
               height={128}
@@ -564,7 +573,7 @@ function EthicsCommitteeHome() {
         <div id="fad" className="grid gap-10 lg:grid-cols-[240px_1fr] lg:items-center">
           <div className="flex flex-col items-start gap-4">
             <img
-              src="./images/fad-logo.png"
+              src="/images/fad-logo.png"
               alt="Foreign Affairs Division Official Emblem"
               width={128}
               height={128}
@@ -930,7 +939,7 @@ function EthicsCommitteeHome() {
 
 export function App() {
   return (
-    <HashRouter>
+    <BrowserRouter>
       <DiagonalTransitionProvider>
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -938,6 +947,9 @@ export function App() {
           <Route path="/ec/fad" element={<FadSubpage />} />
           <Route path="/ica" element={<IcaPage />} />
           <Route path="/cdrp" element={<CdrpPage />} />
+          <Route path="/cdrp/tsb" element={<TsbSubpage />} />
+          <Route path="/cdrp/tbb" element={<TbbSubpage />} />
+          <Route path="/cdrp/tpr" element={<TprSubpage />} />
           <Route path="/dri" element={<DriPage />} />
           <Route path="/ami" element={<AmiPage />} />
           <Route path="/raisa" element={<RaisaPage />} />
@@ -950,10 +962,12 @@ export function App() {
           <Route path="/mtf/lambda-88" element={<Lambda88Page />} />
           <Route path="/mtf/zulu-9" element={<Zulu9Page />} />
           <Route path="/et" element={<EtPage />} />
+          <Route path="/subfactions/iota-4" element={<Iota4Page />} />
+          <Route path="/subfactions/ungoc" element={<UngocPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </DiagonalTransitionProvider>
-    </HashRouter>
+    </BrowserRouter>
   );
 }
 

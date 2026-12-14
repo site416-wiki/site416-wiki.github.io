@@ -2,9 +2,9 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-export default defineConfig(({ command }) => ({
+export default defineConfig({
   plugins: [react(), tailwindcss()],
-  base: command === 'build' ? './' : '/',
+  base: '/',
   server: {
     allowedHosts: true,
   },
@@ -12,4 +12,4 @@ export default defineConfig(({ command }) => ({
     outDir: 'dist',
     sourcemap: false,
   },
-}));
+});

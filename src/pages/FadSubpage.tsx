@@ -36,7 +36,7 @@ export default function FadSubpage() {
   useEffect(() => {
     document.title = 'Foreign Affairs Division | Ethics Committee';
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    if (icon) icon.href = './images/fad-logo.png';
+    if (icon) icon.href = '/images/fad-logo.png';
     window.scrollTo(0, 0);
   }, []);
 
@@ -56,7 +56,7 @@ export default function FadSubpage() {
       {/* FULL-BLEED TEAL / SLATE FAD HERO */}
       <section className="relative h-[86vh] min-h-[620px] w-full overflow-hidden">
         <img
-          src="./images/ec-sector.jpg"
+          src="/images/ec-sector.jpg"
           alt="Site-416 Foreign Affairs Sector"
           width={429}
           height={379}
@@ -76,7 +76,7 @@ export default function FadSubpage() {
         <header className="relative z-30 mx-auto grid w-full max-w-[1400px] grid-cols-[1fr_auto] items-center gap-4 px-6 pt-6 sm:px-12 md:grid-cols-[1fr_auto_1fr]">
           <div className="flex w-fit items-center gap-3">
             <img
-              src="./images/fad-logo.png"
+              src="/images/fad-logo.png"
               alt="Foreign Affairs Division Emblem"
               width={34}
               height={34}
@@ -122,11 +122,11 @@ export default function FadSubpage() {
             </a>
             <button
               type="button"
-              onClick={() => flipTo('/ec')}
+              onClick={() => flipTo('/')}
               className="flex items-center gap-2 rounded-full border border-white/15 bg-[#102127]/60 py-1.5 pr-4 pl-2 backdrop-blur-md hover:bg-white/15"
             >
               <img
-                src="./images/ec-official-seal.png"
+                src="/images/ec-official-seal.png"
                 alt="Site-416 Official Logo"
                 width={26}
                 height={26}
@@ -142,7 +142,7 @@ export default function FadSubpage() {
         {/* Centered Monumental Typography + Official FAD Emblem */}
         <div className="relative z-10 flex h-[calc(100%-88px)] flex-col items-center justify-center px-4 text-center">
           <img
-            src="./images/fad-logo.png"
+            src="/images/fad-logo.png"
             alt="Official Seal of the Foreign Affairs Division"
             width={150}
             height={150}

@@ -1,0 +1,231 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const DIST = path.resolve(process.cwd(), 'dist');
+const BASE_URL = 'https://site416-wiki.github.io';
+
+const ROUTES = [
+  {
+    route: 'ec',
+    title: 'Ethics Committee · Site-416',
+    description:
+      'Internal governing body maintaining ethical integrity across Site-416, backed by MTF Omega-1 and the Foreign Affairs Division.',
+    og: 'og-ec.jpg',
+    favicon: '/images/ec-logo.png',
+    color: '#0b0c10',
+  },
+  {
+    route: 'ec/fad',
+    title: 'Foreign Affairs Division · Site-416',
+    description:
+      'Disciplina et aequitas. Ethics Committee division managing Groups of Interest, keycard clearances, and public affairs.',
+    og: 'og-fad.jpg',
+    favicon: '/images/fad-logo.png',
+    color: '#071115',
+  },
+  {
+    route: 'ica',
+    title: 'Internal Compliance Authority · Site-416',
+    description:
+      'Audacibus annue coeptis. Primary law enforcement and judicial affairs body alongside CoTA and Beta-1 Cauterizers.',
+    og: 'og-ica.jpg',
+    favicon: '/images/ica-logo.png',
+    color: '#140709',
+  },
+  {
+    route: 'cdrp',
+    title: 'Class-D Reform Programme · Site-416',
+    description:
+      'Class-D rehabilitation, TYPE-I through TYPE-IV classification, Correctional Office, and searchable Designation Registry.',
+    og: 'og-cdrp.jpg',
+    favicon: '/images/cdrp-logo.png',
+    color: '#140f06',
+  },
+  {
+    route: 'cdrp/tsb',
+    title: 'The Shark Biters · Class-D Gangs · Site-416',
+    description:
+      'Everyone here is a shark; we are the ones willing to bite back at the hand that harms us. Class-D syndicate across Bite Force, Hammerhead, and Shark Eyes.',
+    og: 'og-tsb.jpg',
+    favicon: '/images/tsb-logo.png',
+    color: '#060a10',
+  },
+  {
+    route: 'cdrp/tbb',
+    title: 'The Black Bargain · Class-D Gangs · Site-416',
+    description:
+      'No Chains. No Masters. Only Bargains. Revolutionary Class-D syndicate built around The Trader across Mainforce, TBB-C, and TBB-I.',
+    og: 'og-tbb.jpg',
+    favicon: '/images/tbb-logo.png',
+    color: '#0a0806',
+  },
+  {
+    route: 'cdrp/tpr',
+    title: 'The Pale Rose · Class-D Gangs · Site-416',
+    description:
+      'Crescite et Vincite. Revolutionary Class-D faction across Iron Bloom, The Pale Bar, Combative Division, and The Hollow Oak.',
+    og: 'og-tpr.jpg',
+    favicon: '/images/tpr-logo.png',
+    color: '#09090b',
+  },
+  {
+    route: 'dri',
+    title: 'Develon Research Institute · Site-416',
+    description:
+      'Research is the spark that ignites progress. Anomalous study, EIR, Develon Security Division, and official handbook.',
+    og: 'og-dri.jpg',
+    favicon: '/images/dri-logo.png',
+    color: '#06120a',
+  },
+  {
+    route: 'ami',
+    title: 'Archangel Medical Institute · Site-416',
+    description:
+      'Official medical department of Site-416 across General Practice, Surgery, Psychiatry, and combative Sentinels / C.A.S.T.',
+    og: 'og-ami.jpg',
+    favicon: '/images/ami-logo.png',
+    color: '#0d0a16',
+  },
+  {
+    route: 'raisa',
+    title: 'RAISA · Site-416',
+    description:
+      'Recordkeeping and Information Security Administration safeguarding Foundation databases and Level 0 to Level 5 keycard protocols.',
+    og: 'og-raisa.jpg',
+    favicon: '/images/raisa-logo.png',
+    color: '#0c0c0a',
+  },
+  {
+    route: 'ipb',
+    title: 'Internal Press Bureau · Site-416',
+    description:
+      'Weekly Site-416 newsletter, interviews, event photojournalism, and broadcast coverage.',
+    og: 'og-ipb.jpg',
+    favicon: '/images/ipb-logo.png',
+    color: '#120d0a',
+  },
+  {
+    route: 'ettra',
+    title: 'ETTRA · Site-416',
+    description:
+      'Emergent Threat Tactical Response Authority Station 42 Anchor-5 across four platoons and five specialized divisions.',
+    og: 'og-ettra.jpg',
+    favicon: '/images/ettra-logo.png',
+    color: '#140b05',
+  },
+  {
+    route: 'nrc',
+    title: 'Nordic Regional Command · Site-416',
+    description:
+      'Primary executive administrative body overseeing Svalbard and Site-416 across AEED, FID, HRD, and SOD.',
+    og: 'og-nrc.jpg',
+    favicon: '/images/nrc-logo.png',
+    color: '#081211',
+  },
+  {
+    route: 'oota',
+    title: 'Office of The Administrator & TF416 · Site-416',
+    description:
+      'Loyalty Above All. Apex Foundation governance protected by Task Force 416.',
+    og: 'og-oota.jpg',
+    favicon: '/images/tf416-logo.png',
+    color: '#050506',
+  },
+  {
+    route: 'ssf',
+    title: 'Site Security Force · Site-416',
+    description:
+      'Frontline defense force guarding the CDC, LCZ patrols, escorts, Heavy Specialists, Combat Medics, BCD, EGD, and Military Police.',
+    og: 'og-ssf.jpg',
+    favicon: '/images/ssf-logo.png',
+    color: '#080d16',
+  },
+  {
+    route: 'ssf/mp',
+    title: 'Military Police · Site Security Force · Site-416',
+    description:
+      'Internal law enforcement, emergency authority, and bodycam audit subdivision of the Site Security Force.',
+    og: 'og-ssf-mp.jpg',
+    favicon: '/images/ssf-logo.png',
+    color: '#0d0c09',
+  },
+  {
+    route: 'mtf/lambda-88',
+    title: 'MTF λ-88 “The Bulwark” · Site-416',
+    description:
+      'Mobile Task Force dedicated to Sector 3 checkpoint security and Heavy Containment Zone order on Site-416.',
+    og: 'og-lambda-88.jpg',
+    favicon: '/images/l88-logo.png',
+    color: '#100c08',
+  },
+  {
+    route: 'mtf/zulu-9',
+    title: 'Zulu-9 “Pax Praetoriana” · Site-416',
+    description:
+      'Personal protective detail of the Site Directorate safeguarding VIPs, continuity, and cabinet operations.',
+    og: 'og-zulu-9.jpg',
+    favicon: '/images/zulu9-logo.png',
+    color: '#09090b',
+  },
+  {
+    route: 'et',
+    title: 'Engineering & Technical Department · Site-416',
+    description:
+      'In-roleplay facility maintenance, generator repair, containment inspections, and OORP Site-416 map development.',
+    og: 'og-et.jpg',
+    favicon: '/images/et-logo.png',
+    color: '#0c0c0a',
+  },
+  {
+    route: 'subfactions/iota-4',
+    title: 'Iota-4 “Veilrunners” · Site-416',
+    description:
+      'If you want to matter, step into the Veil. Special Operations Cult Suppression Unit hunting para-esoteric threats across Site-416.',
+    og: 'og-iota-4.jpg',
+    favicon: '/images/iota4-logo.png',
+    color: '#07050c',
+  },
+  {
+    route: 'subfactions/ungoc',
+    title: 'UN Global Occult Coalition · Site-416',
+    description:
+      'United Against the Paranormal. Council of 108 Coalition operating PHYSICS, PSYCHE, and PTOLEMY from Ganzir Sector-09.',
+    og: 'og-ungoc.jpg',
+    favicon: '/images/ungoc-logo.png',
+    color: '#060a12',
+  },
+];
+
+const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
+
+function escapeHtml(str) {
+  return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+}
+
+for (const item of ROUTES) {
+  const fullUrl = `${BASE_URL}/${item.route}`;
+  const imageUrl = `${BASE_URL}/og/${item.og}`;
+  const t = escapeHtml(item.title);
+  const d = escapeHtml(item.description);
+
+  let html = template
+    .replace(/<meta name="theme-color" content="[^"]*"\s*\/>/, `<meta name="theme-color" content="${item.color}" />`)
+    .replace(/<link rel="icon" type="image\/png" href="[^"]*"\s*\/>/, `<link rel="icon" type="image/png" href="${item.favicon}" />`)
+    .replace(/<title>[^<]*<\/title>/, `<title>${t}</title>`)
+    .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/>/s, `<meta name="description" content="${d}" />`)
+    .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${t}" />`)
+    .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/s, `<meta property="og:description" content="${d}" />`)
+    .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${fullUrl}" />`)
+    .replace(/<meta property="og:image" content="[^"]*"\s*\/>/, `<meta property="og:image" content="${imageUrl}" />`)
+    .replace(/<meta name="twitter:title" content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${t}" />`)
+    .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/s, `<meta name="twitter:description" content="${d}" />`)
+    .replace(/<meta name="twitter:image" content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${imageUrl}" />`);
+
+  const dir = path.join(DIST, ...item.route.split('/'));
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8');
+}
+
+// GitHub Pages SPA fallback
+fs.writeFileSync(path.join(DIST, '404.html'), template, 'utf8');
+console.log(`Generated ${ROUTES.length} clean-URL OG route pages + 404.html in dist/.`);

@@ -39,7 +39,7 @@ export default function AmiPage() {
   useEffect(() => {
     document.title = 'Archangel Medical Institute | Site-416';
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    if (icon) icon.href = './images/ami-logo.png';
+    if (icon) icon.href = '/images/ami-logo.png';
     window.scrollTo(0, 0);
   }, []);
 
@@ -49,7 +49,7 @@ export default function AmiPage() {
       <section className="relative h-screen min-h-[700px] w-full overflow-hidden">
         {/* Natural Brightness AMI Team Lineup (Usernames Intact, Roblox UI Cropped) */}
         <img
-          src="./images/ami-hero-clean.jpg"
+          src="/images/ami-hero-clean.jpg"
           alt="Archangel Medical Institute Personnel"
           width={1024}
           height={527}
@@ -104,7 +104,7 @@ export default function AmiPage() {
             className="flex w-fit items-center gap-2.5 rounded-full focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
           >
             <img
-              src="./images/ami-logo.png"
+              src="/images/ami-logo.png"
               alt="Archangel Medical Institute Official Logo"
               width={34}
               height={34}
@@ -296,7 +296,7 @@ export default function AmiPage() {
               className="flex items-center gap-2 rounded-full border border-violet-200/15 bg-[#191526]/65 py-1.5 pr-4 pl-2 backdrop-blur-md transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
             >
               <img
-                src="./images/ec-official-seal.png"
+                src="/images/ec-official-seal.png"
                 alt="Site-416 Official Logo"
                 width={26}
                 height={26}
@@ -340,7 +340,7 @@ export default function AmiPage() {
         {/* Full-Width Auditorium Showcase */}
         <div className="mt-12 overflow-hidden rounded-2xl border border-white/10 bg-[#100d18]">
           <img
-            src="./images/ami-auditorium.jpg"
+            src="/images/ami-auditorium.jpg"
             alt="Archangel Medical Institute Briefing Auditorium"
             width={1024}
             height={422}
@@ -427,7 +427,7 @@ export default function AmiPage() {
           {/* Official Sentinels Recruitment Poster */}
           <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0d0c16] shadow-2xl">
             <img
-              src="./images/ami-sentinels-poster.jpg"
+              src="/images/ami-sentinels-poster.jpg"
               alt="Archangel Medical Institute Sentinels Poster"
               width={724}
               height={1024}

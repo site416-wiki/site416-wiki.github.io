@@ -69,7 +69,7 @@ export default function Zulu9Page() {
     window.scrollTo({ top: 0, behavior: 'auto' });
     document.title = 'Zulu-9 “Pax Praetoriana” | Site-416';
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    if (icon) icon.href = './images/zulu9-logo.png';
+    if (icon) icon.href = '/images/zulu9-logo.png';
   }, []);
 
   return (
@@ -83,7 +83,7 @@ export default function Zulu9Page() {
       <section className="relative h-screen min-h-[680px] w-full bg-[#09090b]">
         <div className="absolute inset-0 overflow-hidden">
           <img
-            src="./images/zulu9-hero.jpg"
+            src="/images/zulu9-hero.jpg"
             alt="Zulu-9 Pax Praetoriana selection trials inside subterranean cavern"
             width={1024}
             height={576}
@@ -106,7 +106,7 @@ export default function Zulu9Page() {
             className="flex w-fit items-center gap-2.5 rounded-full focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
           >
             <img
-              src="./images/zulu9-logo.png"
+              src="/images/zulu9-logo.png"
               alt="Zulu-9 Pax Praetoriana Emblem"
               width={34}
               height={34}
@@ -286,16 +286,20 @@ export default function Zulu9Page() {
           </nav>
 
           <div className="flex items-center justify-end gap-3">
-            <div className="hidden items-center gap-2 rounded-full border border-[#d4c5a9]/15 bg-[#121114]/70 px-3.5 py-1.5 text-[13px] font-medium text-white/90 backdrop-blur-md sm:flex">
+            <button
+              type="button"
+              onClick={() => flipTo('/')}
+              className="hidden items-center gap-2 rounded-full border border-[#d4c5a9]/15 bg-[#121114]/70 px-3.5 py-1.5 text-[13px] font-medium text-white/90 backdrop-blur-md sm:flex transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none cursor-pointer"
+            >
               <img
-                src="./images/ec-official-seal.png"
+                src="/images/ec-official-seal.png"
                 alt="Site-416 Seal"
                 width={20}
                 height={20}
                 className="h-5 w-5 object-contain"
               />
               <span>Site-416</span>
-            </div>
+            </button>
           </div>
         </header>
       </section>
@@ -329,7 +333,7 @@ export default function Zulu9Page() {
 
           <div className="flex justify-center lg:col-span-4">
             <img
-              src="./images/zulu9-logo.png"
+              src="/images/zulu9-logo.png"
               alt="Zulu-9 Pax Praetoriana Official Laurel and Shield Seal"
               width={260}
               height={260}
