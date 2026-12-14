@@ -17,6 +17,7 @@ import SsfMpSubpage from './pages/SsfMpSubpage';
 import Lambda88Page from './pages/Lambda88Page';
 import Zulu9Page from './pages/Zulu9Page';
 import EtPage from './pages/EtPage';
+import HomePage from './pages/HomePage';
 import { DiagonalTransitionProvider, usePageFlip } from './components/DiagonalTransition';
 
 function highlightMatch(text: string, query: string) {
@@ -932,6 +933,7 @@ export function App() {
     <HashRouter>
       <DiagonalTransitionProvider>
         <Routes>
+          <Route path="/" element={<HomePage />} />
           <Route path="/ec" element={<EthicsCommitteeHome />} />
           <Route path="/ec/fad" element={<FadSubpage />} />
           <Route path="/ica" element={<IcaPage />} />
@@ -948,7 +950,7 @@ export function App() {
           <Route path="/mtf/lambda-88" element={<Lambda88Page />} />
           <Route path="/mtf/zulu-9" element={<Zulu9Page />} />
           <Route path="/et" element={<EtPage />} />
-          <Route path="*" element={<Navigate to="/ec" replace />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </DiagonalTransitionProvider>
     </HashRouter>
