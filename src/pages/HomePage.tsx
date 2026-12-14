@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown, ExternalLink } from 'lucide-react';
 import { usePageFlip } from '../components/DiagonalTransition';
 
 interface DirectoryEntry {
@@ -248,6 +248,15 @@ export default function HomePage() {
           </nav>
 
           <div className="flex items-center justify-end gap-3">
+            <a
+              href="https://discord.gg/site416"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#12141a]/70 px-4 py-2 text-[13px] font-medium text-white/90 backdrop-blur-md transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+            >
+              Discord
+              <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+            </a>
             <div className="hidden items-center gap-2 rounded-full border border-white/15 bg-[#12141a]/70 px-3.5 py-1.5 text-[13px] font-medium text-white/90 backdrop-blur-md sm:flex">
               <img
                 src="./images/ec-official-seal.png"
@@ -392,8 +401,8 @@ export default function HomePage() {
       </section>
 
       {/* FOOTER */}
-      <footer className="border-t border-white/10 py-12">
-        <div className="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-4 px-6 text-xs text-white/45 sm:flex-row sm:px-12">
+      <footer className="border-t border-white/10 py-14">
+        <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center sm:px-12">
           <div className="flex items-center gap-3">
             <img
               src="./images/ec-official-seal.png"
@@ -402,9 +411,20 @@ export default function HomePage() {
               height={24}
               className="h-6 w-6 object-contain opacity-85"
             />
-            <span>Site-416 Operations &amp; Governance Wiki</span>
+            <span className="text-xs text-white/55">
+              Site-416 Operations &amp; Governance Wiki · 14 Active Departments · 2 Dedicated
+              Subpages
+            </span>
           </div>
-          <span>14 Active Departments · 2 Dedicated Subpages</span>
+          <a
+            href="https://discord.gg/site416"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-xs font-semibold text-[#111111] transition-colors hover:bg-neutral-200 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+          >
+            Join Site-416 Discord
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
         </div>
       </footer>
     </div>
