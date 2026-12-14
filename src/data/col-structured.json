@@ -1,0 +1,717 @@
+[
+  {
+    "id": "1",
+    "title": "Code of Law Intentions Act (1)",
+    "shortTitle": "Code of Law Intentions Act",
+    "statutes": [
+      {
+        "id": "act-1-s1",
+        "heading": "Statute 1 - Intention",
+        "paragraphs": [
+          "P. 1",
+          "This document intends to provide legal groundwork for areas under the governing of the SCP Foundation in order to govern internal conduct, operations and the distribution of justice. This is to provide consistent rulings and sentencing for those deemed accountable for committing a crime, of which is outlined within this document."
+        ]
+      },
+      {
+        "id": "act-1-s2",
+        "heading": "Statute 2 - Denotation of Key Ideas",
+        "paragraphs": [
+          "P. 1",
+          "This statute details the key terms required to fully understand the Code of Law. The following list details terms regarding Foundation-specific terms.",
+          "- Foundation Personnel - Personnel employed by the SCP Foundation, acting under its authority.",
+          "- Class- D - Designated individuals whose purpose is to be used for testing upon anomalies, but are protected by the Code of Ethics.",
+          "- Authorised Personnel - Personnel with the required clearance to access an area or information.",
+          "- Unauthorised Personnel - Personnel without the required clearance to access an area or information.",
+          "- Restricted Area - An area within Foundation property that requires a certain clearance level to be accessed.",
+          "- Classified Information - Information that requires a certain clearance level to be accessed.",
+          "- Group of Interest (GoI) - An external group that acts separately to the Foundation. They are treated as Foundation personnel.",
+          "- Hostile Group of Interest (HGoI) - An external group that acts separately and with hostility to the Foundation.",
+          "- Foundation Property - An area that is under Foundation jurisdiction and ownership.",
+          "- Operational Security (OPSEC) - Measures taken to mitigate the chances of unauthorised personnel gaining access to information with the incorrect clearance level.",
+          "- Anomaly - Assets that are designated by the Foundation due to breaking known laws of physics.",
+          "P. 2",
+          "The following list details terms regarding judicial proceedings.",
+          "- Principal Authority - An individual or group who are the main authority over a part of the overall tribunal process.",
+          "- Tribunal Process - The overall process of finding if an individual is guilty of a crime that has been committed. The process is as such:",
+          "- Report of a crime → Formal Investigation → Detainment of suspects → Interrogation → Trial Request → Trial Proceeding → Sentencing.",
+          "- Probable Cause - Evidence found that supports the belief that a crime has been committed.",
+          "- Suspect - An individual or GoI who is believed to be guilty of committing a crime according to the CoL.",
+          "- Interview - A structured talk which has one party asks questions and another party answers. An interview requires consent.",
+          "- Interrogation - A lawful and non optional conversation where one party asks questions and the other party answers.",
+          "P. 3",
+          "The following list details terms regarding criminal intent.",
+          "- Party to an Offence - The party legally responsible for a committed offence.",
+          "- Intention - Consciously performing an action on purpose.",
+          "- General Intent - The offending party only had the intent to commit an offence.",
+          "- Specific Intent - There is evidence that the offending party has committed an offence.",
+          "- Knowing - Performing an action with knowledge of the situation.",
+          "- Willful - Consciously and voluntarily performing an action.",
+          "- Coercion - Forcing an individual to perform an action against their will.",
+          "- Conspiracy - The secret planning to do something illegal intentionally.",
+          "- Recklessness - Performing an action with the knowledge that the action can pose a risk towards individuals, GoI’s or anomalies.",
+          "- Negligence - Performing an action without knowing that the action can pose a risk towards individuals, GoI’s or anomalies.",
+          "- Gross Negligence - A more severe version of negligence where the foresight of risk towards other entities is obvious but the lack of care is substantial.",
+          "- Malice - Consciously performing an action that deliberately disregards a statute.",
+          "- Good Faith - An action done without malice and to create a better situation for others.",
+          "- Bad Faith - An action done with malice in order to create a worse situation for others.",
+          "P. 4",
+          "The following list details terms regarding the result of criminal actions.",
+          "- Mental Harm - The result of an action where the victim has sustained mental damage.",
+          "- Serious Mental Harm - A more severe version of mental harm which has resulted in the victim being unable to perform specific actions that are commonplace for them or required for survival without help.",
+          "- Bodily Harm - The result of an action where the victim has sustained physical damage.",
+          "- Serious Bodily Harm - A more severe version of physical harm which has resulted in the victim being unable to perform specific actions that are commonplace for them or required for survival without help.",
+          "- Deadly Force - An action that has been committed with force that can result in the death of the victim.",
+          "- Harm to Property - Property owned by a victim has been damaged due to the actions of the perpetrator.",
+          "- Harm to Intangible Assets - An intangible asset to a victim (e.g. their reputation or quality of life) has been harmed due to the actions of the perpetrator.",
+          "P. 5",
+          "The following details terms that are used to provide a scale of how severe a crime is.",
+          "- Infraction 🞛",
+          "- A minor crime, which by itself does not warrant a formal investigation or trial. The presiding officer can write an infraction report, which is put on the record for the individual.",
+          "- Minimum sentencing can include, but is not limited to: a fine of 5% of your income, up to 3 days of suspension from privileges, a written warning and / or up to 1 year in prison.",
+          "- Offense 🞊",
+          "- A crime more serious than an infraction, and usually warrants a formal investigation and trial. Once the sentencing is carried out, an infraction report is written and put on the individual’s record.",
+          "- Minimum sentencing can include, but is not limited to: a fine of 10% of your income, up to 7 days of suspension from privileges, reduction in clearance, being barred from certain restricted areas and / or up to 5 years in prison.",
+          "- Capital Crime 🞕",
+          "- The most serious crime possible. This will warrant a formal investigation and trial. Once sentencing is carried out, an infraction report is written and put on the individual’s record.",
+          "- Minimum sentencing can include, but is not limited to: a fine of 50% of your income, permanent removal of privileges, life time imprisonment, and / or the death penalty.",
+          "Judges have full discretion to increase or decrease the sentencing of an individual depending on the circumstances of the situation."
+        ]
+      },
+      {
+        "id": "act-1-s3",
+        "heading": "Statute 3 - Scope of Authority",
+        "paragraphs": [
+          "P. 1",
+          "The Code of Law is enforced over all Foundation property, however it is not enforced outside of Foundation property. The following paragraphs of this statute denote the purpose and authority of the roles present during a tribunal process.",
+          "P. 2",
+          "The Internal Compliance Authority is the principal authority for the enforcement of the Code of Law. They hold the ability to investigate, detain and interrogate Foundation Personnel and Class-D without the need of a warrant if probable cause is found. Detainment regarding CoL may also be conducted as long as the subject/s are given to the Internal Compliance Authority.",
+          "P. 3",
+          "The Tribunal Legislator is the principal authority over judicial proceedings that occur after the Internal Compliance Authority has concluded their part in the overall process. They are the only personnel responsible for the enforcement of the CoL. R.A.I.S.A retains full authority over enforcement regarding information and its contents.",
+          "P. 4",
+          "Judges are the principal authority over trial proceedings and organisation. Their job consists of gathering all available evidence into a case packet, which should detail the entire tribunal process, and organising a trial so that all members detailed in a Trial Request Form are present for a trial.",
+          "P. 5",
+          "Foundation Prosecution are individuals who represent the prosecution during a trial. Furthermore, agents of the Internal Compliance Authority are seen as foundation prosecution in the tribunal process up until a trial proceeding.",
+          "P. 6",
+          "Private Attorneys are individuals who have received official licences from the Tribunal and are granted the following perks:",
+          "Given first choice over public attorneys, upon request by suspect.",
+          "Will be published in a public list for individuals and GoI’s to choose from.",
+          "Publicly recognised as an attorney with the expected skillset.",
+          "P. 7",
+          "Public Attorneys are individuals who are not formally recognised by the Tribunal as attorneys with the expected skill set, but are recognised as viable defence for individuals. However, they are not made publicly known by the Tribunal and will not have priority over private attorneys."
+        ]
+      },
+      {
+        "id": "act-1-s4",
+        "heading": "Statute 4 - Rights of the Individual",
+        "paragraphs": [
+          "P.1 Right to Remain Silent",
+          "Every individual has the right to stay silent when a testament is requested, and the silence is not recognised as a sign of guilt. This only applies during interrogations and formal interviews.",
+          "P.2 Right to a Fair Trial",
+          "Every accused individual due for a trial will have a fair trial. If malpractice is found to have taken place in a trial, the individual will be entitled to a retrial.",
+          "P.3 Right to communicate",
+          "Every individual has the right to communicate with one another, and their ability to do so cannot be taken away. However, there are exceptions to this. They are, but not limited to, harassment, leaking classified information and threatening an individual.",
+          "P.4 Right to Report",
+          "Every individual has the right to report other personnel for breaking laws set out by the CoL.",
+          "P.5 Right to Legal Representation",
+          "Every individual has the right to legal representation during the Tribunal Process. Legal representation are either independent attorneys, Ross&Co Attorneys or CoTA appointed attorneys.",
+          "P.6 Innocent Until Proven Guilty",
+          "An individual who is suspected of a crime is considered to be innocent until it is proven otherwise."
+        ]
+      },
+      {
+        "id": "act-1-s5",
+        "heading": "Statute 5 - Regulation Conflicts",
+        "paragraphs": [
+          "P. 1",
+          "In situations where the Code of Law conflicts with other regulations, the relevant authorities will work with Tribunal Legislators to work out a solution so that conflict between regulations do not occur.",
+          "P. 2",
+          "In joint-operation situations, the Code of Law will be the primary standard. If the Ethics Committee is present, then the Code of Ethics will be used regarding all ethical rulings."
+        ]
+      },
+      {
+        "id": "act-1-s6",
+        "heading": "Statute 6 - Citation Formats",
+        "paragraphs": [
+          "P. 1",
+          "When referencing the Code of Law, you must use the following formats - otherwise the reference will be considered invalid.",
+          "- Standard Citation:",
+          "- Act \\[No.\\], Statute \\[No.\\], Paragraph \\[No.\\]",
+          "- Example: Act 1, Statute 2, Paragraph 5",
+          "- Shortened Citation:",
+          "- Act \\[No.\\], S \\[No.\\].\\[Paragraph No.\\]",
+          "- Example: Act 1, S2.1",
+          "- Listed Citation",
+          "- Act \\[No.\\], S \\[No.\\].\\[Paragraph No.\\]; Act \\[No.\\], S \\[No.\\].\\[Paragraph No.\\]",
+          "- Example: Act 2, S3.1; Act 3, S1.2",
+          "In situations where regulations conflict and there is some ambiguity between which document you are referencing, add the full name or abbreviated name after a comma at the end of your citation.",
+          "- Example: Act 1, S2.1, CoL",
+          "- Example: Title IV, B1.1, CoE",
+          "\\[This page has been left blank on purpose\\]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2",
+    "title": "Security Across the Site Act (2)",
+    "shortTitle": "Security Across the Site Act",
+    "statutes": [
+      {
+        "id": "act-2-s1",
+        "heading": "Statute 1 - Keycards",
+        "paragraphs": [
+          "P. 1",
+          "Keycards are the premier system used by the Foundation in order to restrict areas and information to prevent personnel entering areas they are not meant to be in and to prevent the disclosure of classified information.",
+          "P.2",
+          "Foundation keycards are created with the following traits written and digitised onto them.",
+          "- Personnel Portrait",
+          "- Personnel Name",
+          "- Personnel Rank & Role",
+          "- Personnel Unique Serial Number",
+          "- This is a non-alterable feature and stored in Foundation servers.",
+          "- Fingerprint biometric",
+          "- This is a non-alterable feature and stored in Foundation servers.",
+          "- Colour shifting holographic seal",
+          "- This is a non-alterable feature, with the Foundation being the only entity capable of making valid seals.",
+          "These features are required on a keycard in order for it to be considered a valid keycard.",
+          "P.3",
+          "There are three types of information keycard:",
+          "- Restricted",
+          "- Only information related to the holder’s responsibilities and operations is accessible. For example, if they have access to L4 Ethics Committee documents, they do not have access to any other L4 documents.",
+          "- Conditional",
+          "- The holder is able to request information at their access level and below from full level keycard holders. However, they do not have automatic access to the information. For example, if the holder has a conditional L4 keycard, they must request someone with a Full L4 keycard to share L4 information with them.",
+          "- Full",
+          "- The holder has full access to any information relevant to their level and below.",
+          "Keycards used to access certain areas on site do not feature the above and are designated by their level.",
+          "P.4",
+          "When an individual is given a keycard, this is seen as a legally binding contract where the individual recognises that they are not to access areas or information higher than their keycard access level."
+        ]
+      },
+      {
+        "id": "act-2-s2",
+        "heading": "Statute 2 - Keycard Information",
+        "paragraphs": [
+          "P.1 - Unauthorised Access of Information",
+          "The access of information that is normally inaccessible by an individual’s clearance level is strictly forbidden, unless the individual’s access to the information was approved by the governing body of the information. Charges regarding unauthorised access of information is situation dependent, and an outline is detailed below:",
+          "- Level 1 - 🞛",
+          "- Level 2 - 🞊",
+          "- Level 3 - 🞊",
+          "- Level 4 - 🞕",
+          "- Level 5 - 🞕",
+          "P.2 - Unauthorised Access of Restricted Areas",
+          "The access of restricted areas that is normally inaccessible by an individual’s clearance level is strictly forbidden, unless the individual’s access to the area was approved by the governing body of the area. Charges regarding unauthorised access of restricted areas is situation dependent, and an outline is detailed below:",
+          "- Level 1 - 🞛",
+          "- Level 2 - 🞊",
+          "- Level 3 - 🞊",
+          "- Level 4 - 🞕",
+          "- Level 5 - 🞕",
+          "P.3 - Malicious use of Clearance 🞊",
+          "Allowing personnel without the proper clearance to access restricted areas or information willfully in bad faith. The following details the two different offences of malicious use of clearance:",
+          "- Assisting unauthorised individuals 🞛",
+          "- Using your keycard to assist unauthorised individuals.",
+          "- Improperly granting clearance to unauthorised clearance 🞊",
+          "- Giving unauthorised individuals keycards."
+        ]
+      },
+      {
+        "id": "act-2-s3",
+        "heading": "Statute 3 - Offences Involving Keycards",
+        "paragraphs": [
+          "P.1 Falsification of Keycards",
+          "Falsifying keycards, despite intent or knowledge, is strictly forbidden. The following list depicts the base severity of falsifying different levels of keycards:",
+          "- Level 0 - 🞛",
+          "- Level 1 - 🞛",
+          "- Level 2 - 🞊",
+          "- Level 3 - 🞊",
+          "- Level 4 - 🞕",
+          "- Level 5 - 🞕",
+          "P.2 Destruction of Keycards 🞊",
+          "Destroying keycards without the proper authority remains strictly forbidden. The severity of the offence is the same regardless of what level of keycard is destroyed.",
+          "\\[This page has been left blank on purpose\\]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3",
+    "title": "General Conduct Act (3)",
+    "shortTitle": "General Conduct Act",
+    "statutes": [
+      {
+        "id": "act-3-s1",
+        "heading": "Statute 1 - Homicide",
+        "paragraphs": [
+          "P.1 Murder in the First Degree 🞕",
+          "The intentionally premeditated act of killing an individual with willfulness and knowing.",
+          "P.2 Murder in the Second Degree 🞊",
+          "The willful and knowing act of killing an individual without premeditation.",
+          "P.3 Murder in the Third Degree 🞊",
+          "The act of killing a person as a result of severe recklessness which demonstrates a disregard of human life.",
+          "P.4 Voluntary Manslaughter 🞊",
+          "The act of willfully, knowingly and intentional killing of an individual during a moment that caused the offending party to commit the offence.",
+          "P.5 Involuntary Manslaughter 🞊",
+          "The killing of an individual as a result of recklessness or negligence and without the intent to kill.",
+          "P.6 Attempted Murder 🞊",
+          "The unsuccessful attempt to kill an individual. This is charged in the 1st, 2nd or 3rd degree, depending on the intention of the act."
+        ]
+      },
+      {
+        "id": "act-3-s2",
+        "heading": "Statute 2 - Harm against Individuals",
+        "paragraphs": [
+          "P.1 Aggravated Assault 🞊",
+          "Aggravented assault is the physical contact upon another person without a weapon, where the offending party intends to cause harm towards the victim. This is categorised into two sections: bodily harm and grievous bodily harm. Bodily harm by assault is when the harm caused to the victim is able to be healed over time. Grievous bodily harm by assault is when the harm caused to the victim results in permanent disfiguration of the victim.",
+          "P.2 Aggravated Battery 🞊",
+          "Aggravated battery is the physical contact upon another person with a weapon, where the offending party intends to cause harm towards the victim. This is categorised into two sections: bodily harm and grievous bodily harm. Bodily harm by battery is when the harm caused to the victim is able to be healed over time. Grievous bodily harm by battery is when the harm caused to the victim results in permanent disfiguration of the victim.",
+          "P.3 Assault 🞛🞊",
+          "The act of an individual making physical contact with the intent to harm the opposing party. However, this does not necessarily cause severe bodily harm to the victim. This may range from an infraction to an offense, depending on the level of harm caused and the level of intent to cause said harm.",
+          "P.4 Battery 🞛🞊",
+          "The act of an individual making physical contact with the intent to harm the opposing party using a weapon. However, this does not cause severe bodily harm to the victim. This may range from an infraction to an offense, depending on the level of harm caused and the level of intent to cause said harm."
+        ]
+      },
+      {
+        "id": "act-3-s3",
+        "heading": "Statute 3 - Arrest and Imprisonment",
+        "paragraphs": [
+          "P.1 Resisting Arrest 🞊",
+          "The act of an individual purposefully preventing an officer of the law from detaining them.",
+          "P.2 Evading Arrest 🞊",
+          "The act of avoiding arrest from law enforcement. This includes, but not limited to: hiding, using tools to avoid arrest, moving offsite or being protected by armed personnel.",
+          "P.3 False Imprisonment 🞊",
+          "Being held by a party who are intentionally restricting the victim’s movement in an area without the proper legal authority or the victim’s permission."
+        ]
+      },
+      {
+        "id": "act-3-s4",
+        "heading": "Statute 4 - Offences Against Individuals",
+        "paragraphs": [
+          "P.1 Stalking 🞊",
+          "The repeated pattern of unwanted attention and harassment that would make a reasonable individual fear for their safety.",
+          "P.2 Harassment 🞛",
+          "Harassment is the repeated behaviour towards a person that causes them to feel disturbed, upset or threatened.",
+          "P.3 Intimidation 🞛",
+          "Intimidation is the threatening behaviour towards another person that causes them to fear that the threat will be carried out. This threat would have to be in violation with an existing Statute in the CoL.",
+          "P.4 Kidnapping 🞊",
+          "The transference of an individual against their will and / or without proper authorisation without lethal force.",
+          "P.5 Blackmail 🞊",
+          "The knowing and intentful act of using information against an individual and/or group to force them to comply with demands.",
+          "P.6 Abuse of Authority 🞊",
+          "The act of using one's authority to pursue personal actions not aligned with their directives or missions."
+        ]
+      },
+      {
+        "id": "act-3-s5",
+        "heading": "Statute 5 - Offences against Property",
+        "paragraphs": [
+          "P.1 Theft of Foundation Property 🞊",
+          "The act of taking items or assets belong to The Foundation or its respective departments.",
+          "P.2 Destruction of Foundation Property 🞊",
+          "The act of general destruction of property owned by The Foundation.",
+          "P.3 Theft of Personal Property 🞛",
+          "The act of stealing or taking one’s possessions without permission.",
+          "P.4 Destruction of Personal Property 🞊",
+          "The act of destroying or breaking one’s personal possessions.",
+          "P.5 Arson 🞊",
+          "The willful and knowing act of setting property on fire."
+        ]
+      },
+      {
+        "id": "act-3-s6",
+        "heading": "Statute 6 - Daily Operations",
+        "paragraphs": [
+          "P.1 Failure to Report a Crime 🞛",
+          "All individuals within Foundation Property have a legal obligation to report any crimes they have witnessed.",
+          "P.2 Obstruction of Site Operations 🞊",
+          "When an individual’s or group's actions prevent other individuals or groups from carrying out their duties.",
+          "P.3 Unauthorised Possession of Restricted Equipment 🞛🞊",
+          "Having non-authorised items, tools, and / or materials in your or your group's possession.",
+          "P.4 Smuggling Contraband onto Foundation Property. 🞊",
+          "The act of concealing, bringing and / or receiving contraband onto Foundation property in any way shape or form.",
+          "P.5 Conspiracy to Breach Foundation Law 🞊",
+          "The conspiracy to breach a law within the CoL.",
+          "P.6 Negligence 🞊",
+          "The failure to take due care in regards to one's duties, resulting in harm, destruction or damage of foundation operations and/or property.",
+          "P.7 Gross Negligence 🞕",
+          "The severe failure to take due care in regards to one’s duties, resulting in harm, destruction or damage of foundation property and/or personnel.",
+          "P.8 Purposefully Wasting Time 🞊",
+          "To willfully and knowingly distract an individual from their duties and responsibilities without a justified reason to do so.",
+          "P.9 Forgery 🞊🞕",
+          "The act of making documents imitating official documents.",
+          "P.10 Distribution of Forged Documents 🞊🞕",
+          "The intentional act of, including but not limited to, selling, sharing or giving forged documents to others of any scale.",
+          "P.11 Operation Outside of One's Scope of Authority 🞊",
+          "By no means should a Foundation Staff member operate in a jurisdiction that is not within their authorized scope. This scope includes, but is not limited to, their department's expected duties, clearance level, and jurisdictional authority.",
+          "\\[This page has been left blank on purpose\\]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "4",
+    "title": "Medical Conduct Act (4)",
+    "shortTitle": "Medical Conduct Act",
+    "statutes": [
+      {
+        "id": "act-4-s1",
+        "heading": "Statute 1 - Duties of Medical Personnel",
+        "paragraphs": [
+          "P.1 Medical Negligence 🞊",
+          "The act of knowingly denying or failing to provide medical care to a patient in clear and immediate need of such care. However, care may be delayed or withheld when triage protocols require treatment for other patients who have a higher priority. Care may also be delayed or withheld when the area is unsafe for medical personnel to provide treatment.",
+          "P.2 Patient Abandonment 🞊",
+          "The act of patient abandonment is committed when the patient is found to be in an unstable condition or when the patient is left unattended for a prolonged period of time. However, this does not apply to patients who are marked for termination under confirmation of an anomalous disease or when the patient is causing physical or mental harm towards medical physicians.",
+          "P.3 Refusal of Care 🞊",
+          "The complete refusal of a medical personnel to give a patient medical care. However, this does not apply when:",
+          "- Triage protocols call for other patients in more critical conditions to be treated first.",
+          "- The situation is too dangerous for care to be provided.",
+          "- The medical personnel requested to treat the patient are not in the state of ability to properly perform medical care.",
+          "P.4 Unfair Treatment Standards 🞊",
+          "The knowing act of not treating a patient’s condition to the fullest extent. This includes, but not limited to, when the medical personnel delays the treatment of the patient without proper cause or reasoning or if the overall standard of the patient’s treatment is lower than that of other patients. However, a difference in treatment does not constitute a violation of this section if it is based on legitimate medical judgment of a patient’s condition. This includes, but is not limited to, triage and recourse availability affecting the situation.",
+          "P.5 Operating Outside of One’s Scope of Authority 🞊",
+          "No medical personnel should perform any medical work outside of their duties set out by their division, rank or personnel with authorised situational authority."
+        ]
+      },
+      {
+        "id": "act-4-s2",
+        "heading": "Statute 2 - Patient Security",
+        "paragraphs": [
+          "P.1 Undue Harm during Medical Operations 🞊",
+          "The knowing act of causing harm towards a patient by a medical personnel that should not have happened otherwise during medical care. The act of harm can’t have any major positive impact on the patient’s condition and cannot be justified by the medical physician.",
+          "P.2 Conducting Medical Practice Under the Influence 🞊🞕",
+          "No licensed medical personnel can perform any medical procedure with mental or physical impairment. This includes, but is not limited to, acute mental or psychological conditions that could impair the ability to make decisions and any condition that could affect mental function.",
+          "P.3 Conducting Medical Activity Without a License 🞊🞕",
+          "Conducting medical activity without a proper licence is strictly forbidden. However, this is exempted when an individual with authorised situational authority gives explicit permission for an individual without a proper license to conduct medical activity.",
+          "P.4 Medical Homicide 🞊🞕",
+          "The act of killing a patient, charged in the 1st, 2nd or 3rd degrees depending on the intention of the act. However, this is exempt from death which has resulted from accepted medical conditions where the physicians used proper procedures or in decisions of good faith in emergency conditions.",
+          "P.5 Unlawful Harvesting of Organs or Tissue 🞕",
+          "Harvesting, gathering, or extracting any organs or tissue that may be alive without proper consent or proper authorization is strictly forbidden.",
+          "P.6 Inappropriately Prescribing or Providing Controlled Substances 🞊",
+          "The improper providing or prescribing of controlled substances or without the proper authorisation."
+        ]
+      },
+      {
+        "id": "act-4-s3",
+        "heading": "Statute 3 - Medical Equipment",
+        "paragraphs": [
+          "P.1 Intentional Misuse of Medical Equipment 🞊",
+          "The negligent misuse of medical instrument(s).",
+          "P.2 Unintentional Misuse of Medical Equipment 🞛",
+          "The reckless misuse of medical instrument(s).",
+          "P.3 Intentional Misuse of Controlled Substances 🞊",
+          "The knowing and willful act of misusing substances controlled by the medical department.",
+          "P.4 Unintentional Misuse of Controlled Substances 🞛",
+          "The reckless misuse of medical substance(s).",
+          "P.5 Falsification of Medical Records 🞊",
+          "The work of falsely recording a medical procedure or alteration of any medical file. This includes but is not limited to, alteration of data, removal or modification of patient identity, and removal of involvement from a third party.",
+          "P.6 Unauthorised use of Medical Equipment 🞊",
+          "All usage of medical equipment should only be permitted by licensed medical personnel and the use of medical equipment by an individual without license is prohibited. Exclusions apply when directly asked by medical personnel. This does not include non medical equipment. Medical personnel are unable to allow the individual without a license to use certain instruments at all. This includes but is not limited to, the use of sharp objects, surgical instruments, or syringes.",
+          "P.7 Destruction of Medical Equipment 🞊",
+          "The willing and knowing act of removing or destroying any equipment used for medical procedures. This equipment includes, but is not limited to medical files, stretchers, AEDs, and medkits."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "5",
+    "title": "Financial Conduct Act (5)",
+    "shortTitle": "Financial Conduct Act",
+    "statutes": [
+      {
+        "id": "act-5-s1",
+        "heading": "Statute 1 - Financial Misconduct",
+        "paragraphs": [
+          "P.1 Embezzlement 🞊",
+          "The theft or misappropriation of funds placed in one's trust or belonging to one's employer.",
+          "P.2 Misappropriation of Funds 🞊",
+          "The unauthorised or misuse of assets or funds.",
+          "P.3 Fraud 🞊🞕",
+          "The act of knowingly lying, misleading, or misrepresenting information to gain assets, funds, or any other financial benefit illegally.",
+          "P.4 Falsification of Financial Accounts 🞊",
+          "The act of altering and falsifying financial accounts."
+        ]
+      },
+      {
+        "id": "act-5-s2",
+        "heading": "Statute 2 - Personal Financial Gain",
+        "paragraphs": [
+          "P.1 Bribery 🞊",
+          "The act of offering something of value to someone for personal gain.",
+          "P.2 Personal Monetary Gain Through Unlawful Means 🞊",
+          "The act of breaking any law in the CoL for financial gain, even if it isn’t for personal gain.",
+          "P.3 Sale of Confidential Information 🞊🞕",
+          "The selling of any confidential information for any purpose of financial gain.",
+          "P.4 Accepting Sale of Confidential Information 🞊🞕",
+          "The act of paying or exchanging goods in receipt of confidential information.",
+          "\\[This page has been intentionally left blank\\]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "6",
+    "title": "Press Offences Act (6)",
+    "shortTitle": "Press Offences Act",
+    "statutes": [
+      {
+        "id": "act-6-s1",
+        "heading": "Statute 1 - Press Regulation",
+        "paragraphs": [
+          "P.1 Slander 🞊",
+          "Publishing, stating or sharing documents that discredit the reputation of a group and / or individual.",
+          "P.2 Public Release of Classified Information and / or Documents 🞊 🞕",
+          "The act of publishing classified information and documents in a newsletter or openly accessible source.",
+          "P.3 Spreading False, Misleading, Fear Mongering Information 🞊",
+          "The act of publishing or stating things that are not true or misleading.",
+          "P.4 Filmography in Public Spaces 🞛",
+          "Individuals in the foreground of a picture must give permission to have their picture taken. This does not apply to people in the background of a photo.",
+          "P.5 Unauthorised Filmography 🞊",
+          "Filmography is forbidden within areas under restricted access and / or areas that restrict usage of cameras.",
+          "\\[This page has been intentionally left blank\\]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "7",
+    "title": "Memetic Agents Act (7)",
+    "shortTitle": "Memetic Agents Act",
+    "statutes": [
+      {
+        "id": "act-7-s1",
+        "heading": "Statute 1 - Memetic Agents",
+        "paragraphs": [
+          "P.1 Unlawful Administration of Memetic Agents 🞊",
+          "The act of administrating memetic agents without due process and the use of alternative methods before application.",
+          "P.2 Negligence in Application of Memetic Agents 🞊",
+          "Failing to ensure that procedures are met in the application of memetic agents in any form.",
+          "P.3 Negligence in Post Application of Memetic Agents 🞊",
+          "Failing to ensure that the subject of the memetic agent receives proper post application care such as an antidote or proper medical attention.",
+          "P.4 Transference or Ownership of Memetic Agents 🞕",
+          "The possession or ownership of memetic agents without proper clearance and / or authorisation.",
+          "P.5 Disclosure of Memetic Agents 🞊🞕",
+          "The act of disclosing or sharing any information regarding memetic agents without proper clearance and / or authorisation.",
+          "\\[This page has been intentionally left blank\\]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "8",
+    "title": "Entity Containment and Management (8)",
+    "shortTitle": "Entity Containment and Management",
+    "statutes": [
+      {
+        "id": "act-8-s1",
+        "heading": "Statute 1 - Anomalous and Thaumaturgic Asset Handling",
+        "paragraphs": [
+          "P.1 Breaching or the Attempted Breach of an Anomalous Asset 🞊🞕",
+          "The act of attempting or completely breaching an anomalous asset.",
+          "P.2 Unauthorised Disclosure of Information in any Form Relating to an Anomalous Asset 🞊🞕",
+          "The act of sharing or disclosing any form of information regarding an Anomalous Asset without proper clearance and / or authorisation.",
+          "P.3 Damage to a Containment Chamber and / or its Integrity 🞊🞕",
+          "The act of damaging or attempting to damage a containment chamber’s integrity.",
+          "P.4 Unpermitted Transfer of Items or Tools to an Anomalous Asset🞊🞕",
+          "The act of giving, or leaving in possession of, tools and / or items of an anomalous asset.",
+          "P.5 Endangering Personnel with an Anomalous Asset 🞊🞕",
+          "The act of making one fear for their own life and / or safety using an Anomalous Asset. This does not include Class-D personnel during tests.",
+          "P.6 Violating (Re-)Containment Procedures / Policies 🞊🞕",
+          "The act of hindering or stopping the (re-)containment of anomalous assets.",
+          "P.7 Using Anomalous or Thaumaturgic Assets Without Authorisation 🞊🞕",
+          "The act of using anomalous or thaumaturgic assets or abilities without proper authorisation.",
+          "P.8 The Theft of an Anomalous or Thaumaturgic Asset 🞕",
+          "The act of stealing or taking anomalous or a thaumaturgic asset without permission.",
+          "P.9 The Mishandling of Anomalous or Thaumaturgic Asset 🞊",
+          "Using anomalous or thaumaturgic assets for its non intended purpose. Excluding permitted testing.",
+          "P.10 The Selling or Procurement of Anomalous or Thaumaturgic Assets 🞊🞕",
+          "The act of selling, transferring, or bringing anomalous and / or thaumaturgic assets on Site without proper authorisation and / or clearance."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "9",
+    "title": "Group of Interest Related Laws (9)",
+    "shortTitle": "Group of Interest Related Laws",
+    "statutes": [
+      {
+        "id": "act-9-s1",
+        "heading": "Statute 1 - Interaction with GoI’s",
+        "paragraphs": [
+          "P.1 Aggravating Aligned or Neutral Groups of Interest 🞊",
+          "It is forbidden to purposefully seek out conflict with non-hostile groups of interest.",
+          "P.2 Forcing, or Attempting to Force a Group Interest Break Their Contract 🞊",
+          "Any act deemed to force a group of interest to break their contract is strictly prohibited. This is decided by members of the Ethics Committee Foreign Affairs Division and Internal Compliance Authority personnel.",
+          "\\[This page has been intentionally left blank\\]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "title": "High Crimes Act (10)",
+    "shortTitle": "High Crimes Act",
+    "statutes": [
+      {
+        "id": "act-10-s1",
+        "heading": "Statute 1 - Offences Against the Foundation",
+        "paragraphs": [
+          "P.1 Treason 🞕",
+          "The act of conducting activity that directly goes against the Foundation's interests or compromises its integrity.",
+          "P.2 Assassination of High-Value Personnel 🞕",
+          "The unauthorised murder of Foundation senior personnel. To be classified as senior personnel they must hold a minimum of restricted level-4 informational clearance or higher.",
+          "P.3 Attempted Assassination of High-Value Personnel 🞕",
+          "The attempted ordering or execution of Foundation senior personnel.",
+          "P.4 Gross-Intelligence Leakage 🞕",
+          "The act of releasing information at a large scale that can cause serious harm to Foundation operations and / or integrity. This includes but is not limited to global security, Foundation operations and anomalous secrecy.",
+          "P.5 Actively Participating or Helping in a Rebellion or Coup 🞕",
+          "The act of actively participating or helping, either directly or indirectly, with a rebellion or coup. This includes but is not limited to, arming rebellious personnel, sharing information that helps rebellious personnel, and allowing them passage to aid in their goals.",
+          "P.6 Espionage 🞕",
+          "The act or attempted act of collection of information on behalf of foreign bodies. This includes but is not limited to sharing, collecting, selling, and / or giving in any way shape or form of information or materials to foreign bodies.",
+          "P.7 Betraying a Comrade in Arms 🞕",
+          "The act of betraying a comrade in arms by either harming them or their ability to conduct their combat operations. This includes but is not limited to shooting a fellow operative with no due cause, selling a comrade to foreign bodies and purposefully failing mission objectives to aid a foreign body.",
+          "P.8 Damaging the Veil 🞕",
+          "The intentional or unintentional act that attempts to or completes the objective of harming the Foundation secrecy veil.",
+          "P.9 Chemical, Biohazardous, Explosive and Radioactive Weapons 🞕",
+          "The use of chemical, radioactive, explosive or biohazardous material as weapons. This includes, but is not limited to, use of refined materials as weapons such as nerve agents, sleeping gas, bombs and kill agents.",
+          "P.10 Sabotage 🞕",
+          "Sabotage includes, but not limited to, breaking or rendering unusable or destroying systems to achieve goals prohibited by any enforcement guidelines.",
+          "P.11 Collective Punishment 🞕",
+          "The act of punishing a group for an individual's mistake including but not limited to restrictions and termination.",
+          "P.12 Hostage Taking 🞕",
+          "The unlawful seizure or detention of an individual(s), combined with the threat to kill, injure or harm until a demand is met.",
+          "P.13 Grand Larceny 🞕",
+          "The act of stealing foundation property which has a value greater than £1,000,000.",
+          "\\[This page has been intentionally left blank\\]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "title": "Intelligence Gathering Act (11)",
+    "shortTitle": "Intelligence Gathering Act",
+    "statutes": [
+      {
+        "id": "act-11-s1",
+        "heading": "Statute 1 - Information Laws",
+        "paragraphs": [
+          "P.1 Unauthorised Disclosure of Classified Information 🞊🞕",
+          "The act of speaking, showing and or illustrating information that others do not have clearance to know and / or see.",
+          "P.2 Destruction of Classified Information 🞊🞕",
+          "The act of removing Information deemed as classified from databases without proper authorisation and / or clearance.",
+          "P.3 Unauthorised Surveillance of Personnel 🞊🞕",
+          "The act of spying and or watching a group or individual to gain information without proper clearance and / or authorisation.",
+          "P.4 Impersonation of Site Personnel 🞊🞕",
+          "Impersonation of site personnel is defined by the act of attempting to identify as site personnel to imply authority, or commit acts in their name. Including the forgery of signatures or other identifying measures.",
+          "P.5 Possession of Stolen Documents 🞊🞕",
+          "The possession of having stolen documents in your ownership.",
+          "P.6 Unauthorised Tampering of Official Records 🞊🞕",
+          "The act, or attempted act, of changing official records without authorisation and/or clearance.",
+          "P.7 Unauthorised Tampering of Hardware and Software 🞊🞕",
+          "The act, or attempted act, of changing hardware or software without authorisation and/or clearance.",
+          "P.8 Unlawful use of Foundation Networks 🞊🞕",
+          "The act of accessing Foundation networks without authorisation and/or clearance.",
+          "P.9 Unauthorised Collection of Intelligence 🞊🞕",
+          "The act of collecting Intelligence outside of one’s scope and/or authority."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "title": "The Tribunal Procedure Act (12)",
+    "shortTitle": "The Tribunal Procedure Act",
+    "statutes": [
+      {
+        "id": "act-12-s1",
+        "heading": "Statute 1 - Tribunal Procedure",
+        "paragraphs": [
+          "P.1 Initial Reports",
+          "The tribunal procedure begins with the report of a crime. This is done by using the report system within the Internal Compliance Authority or witnessing during onsite operations. \\[OoRP: The ICA Discord server.\\]",
+          "P.2 Investigation",
+          "Once this report is acknowledged, ICA will launch a formal investigation and collect evidence relevant to the crime reported. During the investigation, ICA will have full authority over the area they are investigating. This includes, but is not limited to, locking down areas, denying personnel entry, seizure of assets and control over bodycam footage.",
+          "P.3 Detainment and Interrogation",
+          "After the relevant evidence is collected, any suspects of the crime committed will be detained and ICA will carry out a formal interrogation. A formal interrogation must include the reading of rights and a lawyer being present, should the subject request one. This does not apply for those marked as Hostile Group of Interest members or infiltrators.",
+          "P.4 Request of a Trial",
+          "Once all the evidence is gathered and interrogations have been conducted, a trial request form will be submitted to CoTA. If the trial is greenlit, CoTA will become the prosecution for the case. However, if the trial is denied, a reason will be attached. If it is possible to amend the trial request form in accordance with the reason for its initial denial. A trial request form cannot be submitted more than 2 times.",
+          "\\[This page has been intentionally left blank\\]",
+          "P.5 Trial Process",
+          "The trial will begin with all relevant personnel being in their correct places within the court room. The judge will command “All rise”, then give a preliminary statement regarding the case, then they will give the command “This trial is now in session, you may now all be seated.” and the trial will begin. The judge will call for the defendant to either plead “guilty” or “innocent”. After this, the judge will call for the prosecution to give their initial argument, and then the same with the defendant. The relevant evidence will be displayed by the prosecution, along with their arguments. The defendant will then have to present counter arguments. Once the evidence has been covered, both parties will give their closing arguments and the judge (or jury if the case is high profile) will make the decision whether the defendant is guilty or innocent. If deemed guilty, the judge will determine the sentencing of the defendant.",
+          "P.6 Differences in trials",
+          "There are two types of cases: high profile cases and low profile cases. High profile cases will be designated as such by the presiding officer, otherwise they remain low profile. If the case is high profile, the trial process will see the inclusion of multiple eyewitnesses, eyewitness cross-examination and a jury - who are selected from departments and hold a rank of MR+. These features of a high profile case will be absent from a low profile case.",
+          "P.7 Discretion Regarding Investigations",
+          "The Internal Compliance Authority retains full authority to keep disclosure of internal operations at its discretion. Personnel are able to request information but are not entitled to receive it. All disclosure of internal operations are at the discretion of ICA High Command. This includes, but is not limited to, status of arrest warrants, investigations and internal decision making.",
+          "\\[This page has been intentionally left blank\\]"
+        ]
+      },
+      {
+        "id": "act-12-s2",
+        "heading": "Statute 2 - Judicial Operations",
+        "paragraphs": [
+          "P.1 Contempt of the Court 🞕",
+          "Any willful action taken during a trial that causes a disruption to the order of the trial or undermines the authority of any personnel taking part in the trial.",
+          "P.2 Aiding 🞛🞊🞕",
+          "The active aiding of an individual in order to break a law or to aid an individual who has committed an offence.",
+          "P.3 Abetting 🞛🞊",
+          "The act of encouraging an individual to break a law within the CoL.",
+          "P.4 Failure to Allow Legal Counsel 🞊",
+          "The prevention of a legal counsel’s ability to represent an individual in a judicial setting.",
+          "P.5 Unnecessary Use of Force 🞊",
+          "The use of force greater than necessary to subdue a threat.",
+          "P.6 Perjury 🞊",
+          "The willful telling of untruth or making a misrepresentation under oath.",
+          "P.7 Evidence Tampering 🞕",
+          "The alteration of evidence relating to a committed crime.",
+          "P.8 Destruction of Evidence 🞕",
+          "The destruction of evidence relating to a committed crime.",
+          "P.9 Desecration of a corpse 🞊",
+          "A corpse of an individual relating to an investigation cannot be altered in any way until the tribunal process has concluded and permission has been granted by the presiding judge.",
+          "P.10 Failure to Comply with Investigation Orders 🞛🞊",
+          "The knowing act of disobeying orders given by ICA personnel.",
+          "P.11 Escape from Lawful Custody 🞕",
+          "The escape from lawful detainment."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "13",
+    "title": "Special Provisions Act (13)",
+    "shortTitle": "Special Provisions Act",
+    "statutes": [
+      {
+        "id": "act-13-s1",
+        "heading": "Statute 1 - Special Provisions",
+        "paragraphs": [
+          "P.1 Emergency Measures",
+          "Emergency measures can be enacted by the following personnel. High command of the Internal Compliance Authority, Administrative Department Command and in one capacity the Site Director. These are listed as follows:",
+          "(1.a) Enacting Emergency Laws - ICA HC, ADC",
+          "(1.b) Enacting Martial Law - ICA HC, ADC, SiD",
+          "(1.c) Suspension of Rights in its Entirety or Individually - ICA HC, ADC",
+          "(1.d) Halting of Prosecution - ICA HC, ADC",
+          "P.2 Immunity to Prosecution",
+          "Members of Administrative Department Command and Administrative Department Command Enforcement Wing are exempt from prosecution unless the ADC Secretariat decides to waive the person or groups immunity. They are not exempt from investigation. However, investigations are only permitted to begin with Internal Compliance Authority High Command approval and supervision.",
+          "P.3 The Site Directorate immunity to Infractions",
+          "The Site Director and Cabinet Members under the Site Directorate are granted immunity to infractions during the service of their terms if it's ruled by Administrative Department Command to have been under the umbrella of their duties. This is not extended to the rest of the Site Directorate. Should the above members exempt from infractions commit one, the sentence for the infractions in question will be held until the end of their term.",
+          "P.4 Hostile Groups of Interests Special Provisions",
+          "Individuals identified to be in a hostile group of interest are not protected by the rights awarded to Site personnel under Code of Law.",
+          "P.5 Internal Security",
+          "ICA Agents may skip the judicial procedures when a matter is of an Internal Security concern. This includes but is not limited to, Treason, and Espionage as well as non-descript matters relating to internal security that require a swift hand. These operations have to be approved by an ICA HR+.",
+          "\\[This page has been intentionally left blank\\]"
+        ]
+      },
+      {
+        "id": "act-13-s2",
+        "heading": "Statute 2 - Amendment Policies",
+        "paragraphs": [
+          "P.1",
+          "ICA, CoTA, EC and ADC are the only entities within the foundation who are capable of officially proposing amendments to the CoL.",
+          "P.2",
+          "Only the Tribunal Legislator is authorised to write amendments into the CoL and make revisions to the existing CoL.",
+          "P.3",
+          "Amendments and/or revisions will only go into effect once an official statement has been put out by the Tribunal Legislator.",
+          "\\[This page has been intentionally left blank\\]"
+        ]
+      }
+    ]
+  }
+]

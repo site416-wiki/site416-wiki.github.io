@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "manual-of-operations",
+    "file": "manual-of-operations.md",
+    "title": "Manual of Operations",
+    "code": "S416-MOO",
+    "clearance": "L0 — Public",
+    "category": "Governance",
+    "summary": "Primary community standards, Discord & in-game regulations, moderation, appeals, external server directory, and management roster.",
+    "lineCount": 607,
+    "wordCount": 5373,
+    "headingCount": 30
+  },
+  {
+    "slug": "code-of-law",
+    "file": "code-of-law.md",
+    "title": "Code of Law (CoTA)",
+    "code": "S416-COL",
+    "clearance": "L1 — Personnel",
+    "category": "Legal",
+    "summary": "13 Acts governing site security, general & medical conduct, press offences, memetics, GoIs, high crimes, and tribunal procedure.",
+    "lineCount": 1179,
+    "wordCount": 7108,
+    "headingCount": 45
+  },
+  {
+    "slug": "code-of-ethics",
+    "file": "code-of-ethics.md",
+    "title": "Code of Ethics",
+    "code": "S416-COE",
+    "clearance": "L1 — Personnel",
+    "category": "Ethics",
+    "summary": "Articles I–IX covering ethical violations, conduct, scientific/medical escort requirements, Class-D rights, GoI relations, and anomaly rights.",
+    "lineCount": 924,
+    "wordCount": 8211,
+    "headingCount": 55
+  },
+  {
+    "slug": "custom-team-regulations",
+    "file": "custom-team-regulations.md",
+    "title": "Custom Team Regulations (V3)",
+    "code": "S416-CTR-V3",
+    "clearance": "L1 — Personnel",
+    "category": "Factions",
+    "summary": "12-tab master regulation packet covering in-game conduct, entry/recruitment, hostile GoIs & raids, Class-D gangs, specialized units, L0–L5 keycards, and memetics.",
+    "lineCount": 2852,
+    "wordCount": 28654,
+    "headingCount": 115
+  },
+  {
+    "slug": "site-directorate-bylaws",
+    "file": "site-directorate-bylaws.md",
+    "title": "Site Directorate Bylaws Packet",
+    "code": "S416-OSiD",
+    "clearance": "L4 — Command",
+    "category": "Governance",
+    "summary": "Election Bylaws, Site Directorate Jurisdiction, Cabinet Powers, Line of Succession, Nuclear Launch Protocols, and 21-term Glossary.",
+    "lineCount": 833,
+    "wordCount": 9606,
+    "headingCount": 8
+  },
+  {
+    "slug": "cdrp-handbook",
+    "file": "cdrp-handbook.md",
+    "title": "CDRP Operating Manual",
+    "code": "CDRP-OM-01",
+    "clearance": "L1 — Personnel",
+    "category": "CDRP",
+    "summary": "Class-D Reform Programme classification (TYPE I–IV), assessment criteria, Foundation Assessor System, and ICA punishment agreement.",
+    "lineCount": 260,
+    "wordCount": 3375,
+    "headingCount": 10
+  },
+  {
+    "slug": "correctional-officer-handbook",
+    "file": "correctional-officer-handbook.md",
+    "title": "Correctional Officer Handbook",
+    "code": "CDRP-271103/1",
+    "clearance": "L1 — Personnel",
+    "category": "CDRP",
+    "summary": "Correctional Office (COG) purpose, AST/SET/MET subunits, equipment, escort duties, body camera policy, and restraint protocols.",
+    "lineCount": 318,
+    "wordCount": 3170,
+    "headingCount": 1
+  },
+  {
+    "slug": "ssf-commands-handbook",
+    "file": "ssf-commands-handbook.md",
+    "title": "SSF Commands Handbook",
+    "code": "SSF-L2-CMD",
+    "clearance": "L2 — Security",
+    "category": "Security",
+    "summary": "17-slide Site Security Force drill manual covering Faces, Gun commands, and 12 tactical formations (Wedge, Box, Diamond, DFL, SFL, Devil Breaching).",
+    "lineCount": 178,
+    "wordCount": 1210,
+    "headingCount": 18
+  }
+]

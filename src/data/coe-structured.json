@@ -1,0 +1,1300 @@
+[
+  {
+    "id": "I",
+    "title": "Article I: INTRODUCTION AND GENERAL INFORMATION",
+    "shortTitle": "Introduction And General Information",
+    "subarticles": [
+      {
+        "id": "I-1",
+        "level": 3,
+        "heading": "SUBARTICLE I-A - INTRODUCTION",
+        "strike": null,
+        "paragraphs": [
+          "This Code of Ethics serves as the foundation for establishing and maintaining ethical standards within the Foundation. It provides the framework, authority and operational parameters of the Code of Ethics as well as the definitions of the document’s scope of governance regarding Foundation operations, personnel conduct, and ethical protection protocols.",
+          "This section outlines the hierarchical enforcement amendment procedures, and exemption criteria while establishing the graduated disciplinary system that underpins all ethical violations. Therefore, serving as the constitutional basis for all subsequent ethical regulations and determining how the Code interfaces with existing Foundation command structures."
+        ]
+      },
+      {
+        "id": "I-2",
+        "level": 3,
+        "heading": "SUBARTICLE I-B - PURPOSE",
+        "strike": null,
+        "paragraphs": [
+          "The Code of Ethics serves as a primary governing document for all Foundation operations, establishing binding standards for personnel conduct, operational procedures, and rights protections. It provides a framework for ethical decision-making, and defines acceptable standards of conduct while protecting the rights of Foundation Personnel, Class-D Subjects, anomalous entities and Groups of Interest personnel."
+        ]
+      },
+      {
+        "id": "I-3",
+        "level": 3,
+        "heading": "SUBARTICLE I-C - MAINTENANCE",
+        "strike": null,
+        "paragraphs": [
+          "The Code of Ethics shall be maintained and reviewed periodically to ensure it remains effective and consistent with Foundation policies. Amendments to this Code of Ethics shall be subjected to a two-stage approval process. The first stage requires review and approval by the Ethics Council to ensure alignment with the Foundation procedures and standards. Upon successful approval, the amendment shall proceed to the second stage, requiring final approval from the [Chairpersonship]OORP before being implemented.",
+          "Continental amendments may be temporarily introduced with approval from the [Chairpersonship]OORP, pending subsequent ratification by the Ethics Council, in a crisis’ occurrence."
+        ]
+      },
+      {
+        "id": "I-4",
+        "level": 3,
+        "heading": "SUBARTICLE I-D - ETHICAL JUSTIFICATION",
+        "strike": null,
+        "paragraphs": [
+          "All departments, factions, and personnel operating under Site-416 jurisdiction are expected to comply with these ethical standards unless an exception or authorisation has been granted by the Ethics Council."
+        ]
+      },
+      {
+        "id": "I-5",
+        "level": 3,
+        "heading": "SUBARTICLE I-E - ETHICS COMMITTEE AUTHORITY",
+        "strike": null,
+        "paragraphs": [
+          "The Ethics Committee is the primary oversight body responsible for interpreting, applying and revising the Code of Ethics. The members must act without bias, maintain confidentiality and ensure all investigations and consequences are conducted in accordance with established foundation procedures.",
+          "The Foreign Affairs Division (FAD) is a subdivision of the Ethics Committee tasked primarily with overseeing Groups of Interest operations within Foundation grounds. Its primary objectives are to serve as intermediates between the Foundation and Groups of Interest, assuring they abide by their contracts. It also works closely with Groups of Interest to support their authorized visit to the Foundation ground and reduce any unnecessary conflicts or operational issues."
+        ]
+      },
+      {
+        "id": "I-6",
+        "level": 4,
+        "heading": "I-E.1 - Investigation",
+        "strike": null,
+        "paragraphs": [
+          "The Ethics Committee reserves the right to conduct its activities, investigations, and enforcement of ethical standards independently and without interference from outside parties. Any attempt to interfere with the decisions, punishments, or operations of the Ethics Committee may result in disciplinary action."
+        ]
+      },
+      {
+        "id": "I-7",
+        "level": 5,
+        "heading": "I-E.1.1 - Authorised involvement",
+        "strike": null,
+        "paragraphs": [
+          "All personnel may participate in, or assist with investigations and operations where such involvement has been explicitly authorized by the Ethics Committee."
+        ]
+      },
+      {
+        "id": "I-8",
+        "level": 5,
+        "heading": "I-E.1.2 - High Ranking Personnel Review",
+        "strike": null,
+        "paragraphs": [
+          "Any ethical concerns involving Administrative Department Command, the Site Directorate, or departmental high ranks shall be reviewed by the Ethics Council, who shall determine and approve any consequences. It requires strong and sufficient evidence to be provided before any action is taken. However, the decisions may be adjusted by the [Chairpersonship.]OORP"
+        ]
+      },
+      {
+        "id": "I-9",
+        "level": 4,
+        "heading": "I-E.2 - Observation and Oversight Authority",
+        "strike": null,
+        "paragraphs": [
+          "The Ethics Committee reserves the right to observe any activity conducted on Foundation property without authorisation from the personnel involved. This authority exists to ensure compliance with the Code of Ethics and guarantees the Ethics Committee can address ethical concerns that may arise.",
+          "Ethics Committee may not enter or access restricted areas beyond their clearance unless explicit authorization has been granted by the high ranking personnel. Additionally, the Ethics Committee may not enter, observe or intervene in ICA interviews, interrogations, or investigations without permission or a legitimate justification.",
+          "[OoRP Notice: The Committee will avoid interfering with ongoing events, including lore events and mass-testing events, unless there is a valid ethical concern or a situation that requires Committee involvement.]"
+        ]
+      },
+      {
+        "id": "I-10",
+        "level": 4,
+        "heading": "I-E.3 - Review and Denial Authority",
+        "strike": null,
+        "paragraphs": [
+          "The Ethics Committee has the authority to examine and reject any exemption proposal, scientific operation or procedures if it believes they are unnecessary or could cause serious harm, suffering or ethical concerns. The decision of the Ethics Committee in any situation is final, only overturned by the Lower Ethics Council or above."
+        ]
+      },
+      {
+        "id": "I-11",
+        "level": 3,
+        "heading": "SUBARTICLE I-F - ENFORCEMENT",
+        "strike": null,
+        "paragraphs": [
+          "The Ethics Committee is responsible for enforcing the Code of Ethics through investigations of alleged ethical violations. All alleged violations shall be reviewed fairly and based on sufficient evidence before enforcement action is taken.",
+          "All enforcement actions must be documented with case numbers, evidence logs, and rationale statements. Personnel subject to Ethics Committee investigation retain the right to legal representation and appeal through the Ethics Council.",
+          "Where a violation falls under both the Code of Law and the Code of Ethics, the Ethics Committee (EC) and Internal Compliance Authority (ICA) may initiate a joint investigation, with each department retaining authority over matters within its respective jurisdiction. The EC shall address ethical violations, while the ICA shall address violations of the Code of Law. Both departments shall cooperate in sharing relevant findings and coordinating any subsequent disciplinary or enforcement actions."
+        ]
+      },
+      {
+        "id": "I-12",
+        "level": 4,
+        "heading": "I-F.1 - Enforcement Warrants and Action",
+        "strike": null,
+        "paragraphs": [
+          "The Ethics Committee has the authority to issue warrants and enforcement actions against Foundation personnel or Groups of Interest found to be in violation of the Code of Ethics. Actions may include, but are not limited to, watchlisting, investigation, interrogation, termination or other actions deemed appropriate based on the severity of the violations. Any extension of an individual's authorised detainment period shall require approval from the Ethics Council",
+          "The Committee’s decision to issue a warrant is final and approved from the Ethics Council, only overturned by the Ethics Council."
+        ]
+      },
+      {
+        "id": "I-13",
+        "level": 5,
+        "heading": "I-F.1.1 - Group of Interest Actions",
+        "strike": null,
+        "paragraphs": [
+          "Should Groups of Interest (GoI) be found to be in violation of the Code of Ethics, the Foreign Affairs Division (FAD) may impose sanctions, including designation Kill of Sight (KoS), interrogation warrant, or investigation where necessary. Any such action must be supported by sufficient evidence and approved by the FAD Secretary or above."
+        ]
+      },
+      {
+        "id": "I-14",
+        "level": 5,
+        "heading": "I-F.1.2 - Off-site communication",
+        "strike": null,
+        "paragraphs": [
+          "Personnel may submit violation reports through off-site communications [Discord] using designated Ethics Committee channels. Reports require timestamps, involved parties, and evidence when available. Anonymous reporting is permitted, with investigations proceeding within 24-48 hours of submission."
+        ]
+      },
+      {
+        "id": "I-15",
+        "level": 4,
+        "heading": "I-F.2 - Detainment and Questioning",
+        "strike": null,
+        "paragraphs": [
+          "The Ethics Committee has the authority to detain and question personnel who are found or suspected of violating the Code of Ethics. Detainment may not exceed seventy two (72) hours unless circumstances may require an extended detainment by the Ethics Committee.",
+          "All cases shall proceed through the Ethics Committee trial process. Personnel under investigation have the right to request legal representation, and any appeals shall be reviewed and processed through the Ethics Council."
+        ]
+      },
+      {
+        "id": "I-16",
+        "level": 3,
+        "heading": "SUBARTICLE I-G - PUNISHMENT SYSTEM",
+        "strike": null,
+        "paragraphs": [
+          "The Ethics Committee shall decide on appropriate disciplinary measures based on the severity of the violations and the circumstances of each violation of the Code of Ethics.",
+          "Violations are generally divided into four levels of severity: Minor, Moderate, Severe and Irreparable. However, the level of disciplinary action may be adjusted depending on prior violations, harm caused and the overall impact on Foundation procedures.",
+          "I - STRIKE 1. MINOR VIOLATIONS.",
+          "These are minor infractions that do not pose serious risks to facility operations or personnel safety. Punishments focus on correction rather than severe consequences.",
+          "POSSIBLE PUNISHMENTS:",
+          "- Formal warning on Personnel record",
+          "- Written reprimand to Department leadership.",
+          "- Temporary monitoring by Department leadership.",
+          "- Temporary restrictions from specific privileges.",
+          "II - STRIKE 2. MODERATE VIOLATIONS.",
+          "These violations show a disregard for protocols or repeated minor infractions. Punishments include temporary restrictions to prevent further issues.",
+          "POSSIBLE PUNISHMENTS:",
+          "- Temporary restriction from conducting tests",
+          "- Temporary restriction from any section or area access",
+          "- Temporary prohibition from anomaly interactions",
+          "- Temporary suspension from field deployments",
+          "- Temporary suspension from rank privileges",
+          "- Demotion – may be overruled by Department leadership",
+          "- Temporary jail time for repeated violations or cases",
+          "III - STRIKE 3. SEVERE VIOLATIONS.",
+          "These are serious breaches that compromise facility security, personnel safety, or ethical standards. Punishments may result in permanent consequences.",
+          "POSSIBLE PUNISHMENTS:",
+          "- Permanent testing privileges revocation",
+          "- Excluding from the Departments/Factions",
+          "- Permanent restriction from any section or area access",
+          "- Permanent revocation of certain clearances and access privileges",
+          "IIIX - STRIKE 3X. IRREPARABLE VIOLATIONS",
+          "These are the most serious breaches that compromise facility security, personnel safety or ethical standards. Strike 3X should only be issued in exceptional cases where lesser disciplinary measures are not enough. Punishments may result in permanent consequences. It cannot request adjustment or appeal from the Ethics Council.",
+          "POSSIBLE PUNISHMENTS:",
+          "- Ethical termination",
+          "- Designation as a Kill on Sight (KOS) target",
+          "[ REST OF PAGE INTENTIONALLY BLANK ]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "II",
+    "title": "Article II: GENERAL ETHICAL VIOLATIONS",
+    "shortTitle": "General Ethical Violations",
+    "subarticles": [
+      {
+        "id": "II-1",
+        "level": 3,
+        "heading": "SUBARTICLE II-A - LOOPHOLE ABUSE",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "Foundation personnel must report any discovered loopholes to the Ethics Committee instead of exploiting them. Abusing loopholes may result in disciplinary action based on severity and frequency of abuse."
+        ]
+      },
+      {
+        "id": "II-2",
+        "level": 3,
+        "heading": "SUBARTICLE II-B - REPEATED VIOLATIONS",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "When any code violation occurs multiple times, the punishment increases by one strike level above the original violation's classification, depending on the severity and circumstances of the offence."
+        ]
+      },
+      {
+        "id": "II-3",
+        "level": 3,
+        "heading": "SUBARTICLE II-C - UNAUTHORIZED ETHICS ENFORCEMENT",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "Only the Ethics Committee and Omega-1 personnel may formally enforce the Code of Ethics. Other personnel must document violations and report them to the Ethics Committee rather than taking direct action. Personnel cannot perform \"civil ethical arrests\"."
+        ]
+      },
+      {
+        "id": "II-4",
+        "level": 3,
+        "heading": "SUBARTICLE II-D - GENERAL CONDUCT STANDARDS",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "All personnel must maintain ethical conduct and adhere to the Code of Ethics and Foundation regulations under Foundation jurisdiction."
+        ]
+      },
+      {
+        "id": "II-5",
+        "level": 3,
+        "heading": "SUBARTICLE II-E - FAILURE TO REPORT ETHICAL VIOLATIONS",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "Personnel who witness a violation or breach of the Code of Ethics, and fail to report it to the appropriate authority may be subject to consequence. Exceptions may be considered acceptable when reasonable circumstances prevent immediate submission such as reporting channels being unavailable, reports not being reviewed or the situation preventing communication."
+        ]
+      },
+      {
+        "id": "II-6",
+        "level": 3,
+        "heading": "SUBARTICLE II-F - INTERFERENCE WITH INVESTIGATION",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "Personnel may not obstruct, manipulate, interrupt or otherwise interfere with ongoing Ethics Committee investigations. This includes (but is not limited to), destroying evidence, framing witnesses, collecting information, intimidating witnesses, tampering with records or attempting to improperly influence the outcome of an investigation. Personnel must cooperate with authorized investigators and not interfere with investigative proceedings.",
+          "Omega-1 involvement: Omega-1 may participate in or assist with an investigation where an alleged violation of the Code of Ethics has occurred, subject to the circumstances and applicable authorisation. Where the Ethics Committee (EC) is unavailable, Omega-1 may assist with the investigation until the EC becomes available."
+        ]
+      },
+      {
+        "id": "II-7",
+        "level": 3,
+        "heading": "SUBARTICLE II-G - DISHONESTY",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All personnel are required to provide truthful and honest information when reporting, investigating, or addressing matters concerning ethical conduct and alleged violations of the Code of Ethics.",
+          "Personnel shall not provide false statements, conceal information, falsify evidence, or mislead the Ethics Committee in connection with an ethical investigation.",
+          "Honestly intended to conceal ethical misconduct, obstruct an Ethics Committee investigation, or evade accountability for violations of the Code of Ethics may constitute an ethical violation."
+        ]
+      },
+      {
+        "id": "II-8",
+        "level": 3,
+        "heading": "SUBARTICLE II-H - REQUESTS FOR ETHICS COMMITTEE",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "All personnel have the right to request assistance or intervention from the Ethics Committee when they believe an ethical concern or violation has occurred. Unnecessary calls, wasting of their time, or false calls will result in punishment."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "III",
+    "title": "Article III: GENERAL STANDARD OF CONDUCT",
+    "shortTitle": "General Standard Of Conduct",
+    "subarticles": [
+      {
+        "id": "III-1",
+        "level": 3,
+        "heading": "SUBARTICLE III-A - FAIR TREATMENT OF PERSONNEL",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All personnel must treat others with respect and honesty during activities. Personnel shall not engage in harassment, bullying, intimidation, mocking, stalking, discrimination or any other form of abusive behaviour.",
+          "[OoRP: This subarticle applies to in-roleplay conduct only. Any out-of-roleplay harassment, discrimination, or abusive behaviour will result in moderation.]"
+        ]
+      },
+      {
+        "id": "III-2",
+        "level": 3,
+        "heading": "SUBARTICLE III-B - CONFLICT SEEKING PROHIBITION",
+        "strike": "STRIKE 2/3",
+        "paragraphs": [
+          "Personnel shall not intentionally seek, provoke or escalate dangerous situations without a valid reason. This includes deliberately entering crossfire, intentionally aiming firearms at Foundation personnel without justification, entering dangerous situations (e.g. breached SCPs, escaped Class-Ds), forming alliances with hostile factions, or intentionally creating situations that threaten personnel safety or facility operations."
+        ]
+      },
+      {
+        "id": "III-3",
+        "level": 3,
+        "heading": "SUBARTICLE III-C - COMMAND STRUCTURE COMPLIANCE",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All Personnel shall comply with lawful and ethical orders issued by Executive/Enforcement personnel within their jurisdiction, or when circumstances require it. However, personnel may not obstruct or disregard Foundation regulations without valid justification."
+        ]
+      },
+      {
+        "id": "III-4",
+        "level": 3,
+        "heading": "SUBARTICLE III-D - POLITICAL AND RELIGIOUS TOPIC RESTRICTION",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "All personnel shall not express discriminatory hostility, harassment or derogatory remarks towards religious groups, political affiliations, or factions.",
+          "[OoRP, this subarticle is intended solely only for mild IRP scenarios. Any non-fictional references or real-world basis will result in moderation interference.]"
+        ]
+      },
+      {
+        "id": "III-5",
+        "level": 3,
+        "heading": "SUBARTICLE III-E - MISUSE OF AUTHORITY",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All personnel shall not misuse their authority or exceed their assigned roles and duties. All personnel are to remain in bounds of their authority and duties. Disrupting operations while misusing authority for personal gain, or applying it without reasonable plausibility may result in serious consequences."
+        ]
+      },
+      {
+        "id": "III-6",
+        "level": 3,
+        "heading": "SUBARTICLE III-F - EXCESSIVE USE OF FORCE",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All personnel are expected to use force responsibly and only when necessary to protect personnel, maintain security or resolve a situation that requires the use of said force. The Ethics Committee may review incidents involving unjustified use of force to determine whether the actions are consistent with ethical standards. Exception may apply in situations including, but not limited to:",
+          "- Dangerous situations where immediate action is necessary to protect personnel",
+          "- Situations involving armed resistance or refusal to obey after multiple warnings [2+]",
+          "- Protecting civilians or high rankings personnel from an immediate threat to their safety"
+        ]
+      },
+      {
+        "id": "III-7",
+        "level": 3,
+        "heading": "SUBARTICLE III-G - EVASION OF ETHICAL DETAINMENT",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "Personnel who are detained by the Ethics Committee or Omega-1 for suspected violations of the Code of Ethics must cooperate with the investigation process. Personnel shall not deliberately evade, resist, or obstruct authorised detainment, nor attempt to escape custody without proper authorisation. Failure to comply may result in further action, including the issuance of an enforcement warrant."
+        ]
+      },
+      {
+        "id": "III-8",
+        "level": 3,
+        "heading": "SUBARTICLE III-H - ETHICAL JUDGEMENT",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All personnel are expected to have common sense and judgement while operating under Foundation jurisdiction or participating in Foundation related activities. Actions that are not specifically prohibited from the Code of Ethics may be deemed unethical depending on the circumstance.",
+          "Personnel may request guidance or advice from the Ethics Committee when uncertain whether an action complies with ethical standards."
+        ]
+      },
+      {
+        "id": "III-9",
+        "level": 3,
+        "heading": "SUBARTICLE III-I - PROFESSIONAL COMPETENCE AND AUTHORISED PRACTICE",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All personnel shall perform duties, procedures, tests and treatments only within the scope of their training, qualifications, professional competence and authority.",
+          "Personnel shall not undertake procedures or activities for which they lack the necessary training, qualifications, authorisation or professional competence. This includes the misuse of specialised equipment, conducting unauthorised tests, and performing medical procedures beyond one's authorised medical responsibilities.",
+          "For examples:",
+          "- Administrative Department (AD) personnel shall not conduct unauthorized testing involving Class-D subjects or anomalous entities.",
+          "- Medical personnel shall not perform treatments or medical procedures beyond their qualifications, training, or assigned authority.",
+          "[ REST OF PAGE INTENTIONALLY BLANK ]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "IV",
+    "title": "Article IV: SCIENTIFIC & MEDICAL OPERATIONS",
+    "shortTitle": "Scientific & Medical Operations",
+    "subarticles": [
+      {
+        "id": "IV-1",
+        "level": 3,
+        "heading": "SUBARTICLE IV-A - OVERSIGHT OF SCIENTIFIC AND MEDICAL OPERATION",
+        "strike": null,
+        "paragraphs": []
+      },
+      {
+        "id": "IV-2",
+        "level": 4,
+        "heading": "IV-A.1 - Ethics Committee Intervention Authority",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "The Ethics Committee reserves the right to intervene and force personnel to cease any research or medical operation it deems as unethical. Compliance with such a decision is mandatory.",
+          "Ethics Committee members shall not interrupt, suspend or interfere with ongoing medical procedures or surgeries until the procedure has been completed."
+        ]
+      },
+      {
+        "id": "IV-3",
+        "level": 4,
+        "heading": "IV-A.2 - Ethics Committee Observation Rights",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "The Ethics Committee reserves the right to observe any and all Scientific and Medical operations. The Committee is not obligated to ask for permission or provide a reason; observations may occur at random."
+        ]
+      },
+      {
+        "id": "IV-4",
+        "level": 4,
+        "heading": "IV-A.3 - Suspension of Scientific/Medical Operation",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "Ethics Committee may temporarily suspend testing or medical procedures when there are reasonable concerns regarding ethical violations, personnel safety, or other related issues. Suspended activities may only resume after receiving explicit approval from the Ethics Committee."
+        ]
+      },
+      {
+        "id": "IV-5",
+        "level": 3,
+        "heading": "SUBARTICLE IV-B - SCIENTIFIC TESTING",
+        "strike": null,
+        "paragraphs": []
+      },
+      {
+        "id": "IV-6",
+        "level": 4,
+        "heading": "IV-B.1 - Ethical Testing Requirements",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "Every scientific test shall have a legitimate scientific, medical, or operational purpose. Tests conducted without sufficient ethical justification or solely for personal interest are prohibited. Exemptions apply when the Ethics Committee or Executive Scientific Authorities approve the testing under their authority, or during mass testing events. Researchers have the right to be provided with the needed resources (such as equipment, amenities and all else that is required) that enables them to do their job."
+        ]
+      },
+      {
+        "id": "IV-7",
+        "level": 5,
+        "heading": "IV-B.1.1 - Unnecessary Suffering",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "Scientific and Medical operations may not cause harm to a test subject beyond the minimum amount required. Acts that cause unnecessary harm or suffering are strictly prohibited. However, anything that cannot be cured may be ethically terminated to prevent any risk to the Foundation."
+        ]
+      },
+      {
+        "id": "IV-8",
+        "level": 4,
+        "heading": "IV-B.2 - Standard testing Requirement",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "All scientific personnel must not conduct testing under the following circumstances:",
+          "- Testing group in excess of four (4) Class-D subjects, with addition restriction of a maximum of two (2) Class-D subjects for the Biohazard Zone",
+          "- A previous test hypothesis has been rejected at Sector-3",
+          "- Another party or test is occupying the test chamber",
+          "- Escorting security personnel leave the test party",
+          "- The test requires Class-D to harm Foundation personnel",
+          "- The anomaly being tested is considered too unstable or dangerous without security personnel or during the time of which the test aims to take place",
+          "- Test continues after the Ethics Committee has ordered a suspension or review"
+        ]
+      },
+      {
+        "id": "IV-9",
+        "level": 5,
+        "heading": "IV-B.2.1 - Emergency Testing Restrictions",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "All Scientific personnel tests must not be conducted and shall be immediately halted under any of the following circumstances:",
+          "- The security-to-Class-D ratio is insufficient to safely conduct the test",
+          "- An ongoing facility incident directly affects the testing area, personnel or containment conditions",
+          "- The testing area is deemed to be unsafe to operate in",
+          "- An emergency code or authorised lockdown explicitly prohibits testing in the affected sector or area.",
+          "- The anomaly becomes unstable or hostile",
+          "Restrictions and Emergency Severity",
+          "The suspension of testing should be depending on the severity and location of the emergency. An incident affecting one area of the facility does not automatically require the suspension of testing in unaffected areas.",
+          "- Code Green: No threat. Scientific testing may proceed under normal procedures.",
+          "- Code Yellow: Testing may continue where conditions remain safe. A general suspension of testing is not required unless circumstances require it.",
+          "- Code Orange: Testing in the specific area or sector must be suspended. Testing in unaffected areas may continue, provided that it doesn't interfere with emergency response operations.",
+          "- Code Red: All scientific testing must immediately halt until the emergency has been resolved.",
+          "- Code Purple: Scientific personnel may continue testing but must remain vigilant for potential threats, follow all security instructions and promptly report any suspicious activity.",
+          "- Code Black: All scientific testing must immediately cease, and all personnel and operatives must follow emergency evacuation, shelter or survival procedures as directed. E.g. nuclear detonation or Catastrophic emergency",
+          "The Ethics Committee and authorised operatives (who hold the authority to issue containment-related orders or emergency directives) may enforce additional testing restrictions where circumstances justify such intervention. The safety of personnel, containment integrity and facility security must always take precedence over ongoing research activities.",
+          "Emergency Response Protocol:",
+          "- Secure or contain the anomaly if it remains contained and safe to do so.",
+          "- Evacuate to designation safe areas or breach shelters when required.",
+          "- Class-D subjects involved in testing may be terminated during a raid or containment breach only when authorized and necessary to protect personnel safety or prevent a serious risk to facility security. Except for Type-I Class-D Personnel"
+        ]
+      },
+      {
+        "id": "IV-10",
+        "level": 5,
+        "heading": "IV-B.2.2 - Alteration of Approved Testing Procedures",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "All researchers shall not significantly alter an approved testing procedure without further authorization from the Executive Scientific Authorities and the Ethics Committee. Any changes to the test objectives, procedures or risks must be reviewed before implementation. Tests may not be changed in the HCZ after having been approved at the checkpoint."
+        ]
+      },
+      {
+        "id": "IV-11",
+        "level": 4,
+        "heading": "IV-B.3 - Subject Briefing",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "All researchers shall provide the Class-D subjects with a clear explanation of the proposed test. This includes its objectives, procedures and any reasonably foreseeable risks. Researchers must ensure the Class-D subject(s) understand the instructions and procedures before the testing begins. Intentional omission of any risks or aspects of the test will result in further punishment."
+        ]
+      },
+      {
+        "id": "IV-12",
+        "level": 4,
+        "heading": "IV-B.4 - Informed Consent",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "All scientific testing involving Class-D subjects shall not proceed before the subject has been provided with a proper briefing (see above) and has given voluntary consent to participate. Researchers must ensure the subject understands the test procedures and potential risks before consent is requested."
+        ]
+      },
+      {
+        "id": "IV-13",
+        "level": 4,
+        "heading": "IV-B.5 - Escort Requirements",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "All researchers shall be accompanied by Foundation Combative Personnel during scientific testing involving Class-D subjects. The minimum number of escorts shall be determined by the number of Class-D subjects involved and their type classification. All references can be found here: [CDRP Handbook](https://docs.google.com/document/d/1sJdVAtHAsc7cZzEcLXXIArEbV_D6MmYTnwBEegURkgM/edit?usp=sharing).",
+          "The following minimum escort requirements shall apply:",
+          "| Number of Class-D Subjects | Types classification | | | |",
+          "| | Type-I | Type-II | Type-III (Standard) | Type-IV |",
+          "| One Subject | 1 Escort | 1 Escort | 2 Escorts | 3 Escorts |",
+          "| Two Subjects | 2 Escorts | 3 Escorts | 3 Escorts | 5 Escorts |",
+          "| Three Subjects | 2 Escorts | 3 Escorts | 5 Escorts | |",
+          "| Four Subjects | | 4 Escorts | 6 Escorts | |",
+          "| Scientific testing involving five (5) or more Class-D subjects shall require prior approval from the Ethics Committee and Executive Scientific Authorities (except Mass Test events). | | | | |"
+        ]
+      },
+      {
+        "id": "IV-14",
+        "level": 5,
+        "heading": "IV-B.5.1 - Group of Interest Escort Requirements",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "All Group of Interest Researchers require Foundation Combatants to proceed with any form of scientific testing. This may be an exception if the Foreign Affairs Division has granted permission for no Foundation escort to be required, unless otherwise specified."
+        ]
+      },
+      {
+        "id": "IV-15",
+        "level": 4,
+        "heading": "IV-B.6 - Facility Safety during Testing",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "Scientific testing shall not pose serious threats or unreasonable risks to test observers, security personnel, researchers, Groups of Interest personnel or other Foundation personnel. Researchers are responsible for ensuring that proper safety is in place before and during testing procedures."
+        ]
+      },
+      {
+        "id": "IV-16",
+        "level": 4,
+        "heading": "IV-B.7 - Abandoned Experiment",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "All researchers may not abandon an active scientific experiment without ensuring that all Class-D subjects, anomalies and testing equipment are properly secured (excluding valid reasons OoRP). Any experiment that cannot be safely completed requires termination."
+        ]
+      },
+      {
+        "id": "IV-17",
+        "level": 4,
+        "heading": "IV-B.8 - Experimental Anomaly Test Procedures",
+        "strike": "STRIKE 2/3",
+        "paragraphs": [
+          "Scientific personnel shall not conduct experimental testing that poses a significant or unknown risk to Foundation personnel, the facility, or others. Experimental procedures involving elevated risks must be approved and ratified by the Executive Scientific Authorities and the Ethics Committee before they may be conducted."
+        ]
+      },
+      {
+        "id": "IV-18",
+        "level": 5,
+        "heading": "IV-B.8.1 - Cross-Testing Requirements",
+        "strike": "STRIKE 2/3/3X",
+        "paragraphs": [
+          "Cross-tests involving two or more anomalous entities shall not be conducted without prior authorization from the Executive Scientific Authorities and the Ethics Committee. Researchers must ensure documented risk assessment and testing hypothesis have been ratified and approved before the experiment begins."
+        ]
+      },
+      {
+        "id": "IV-19",
+        "level": 4,
+        "heading": "IV-B.9 - Target Anomaly Testing",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "All scientific personnel shall not enter any containment areas for the purpose of randomly selecting anomalies for testing. An exception may be made where the designated anomalies are unavailable for testing, provided that an alternative anomaly is permitted and the Class-D personnel involved are briefed again before testing commences."
+        ]
+      },
+      {
+        "id": "IV-20",
+        "level": 4,
+        "heading": "IV-B.10 - Foundation Personnel as Test Subject",
+        "strike": "STRIKE 3/3X",
+        "paragraphs": [
+          "Foundation personnel shall not be used as test subjects in place of Class-D personnel unless expressly authorized by the Ethics Committee or permitted under established emergency procedures. Any such exception must be justified by the circumstances and shall not be used to circumvent established testing protocols or ethical requirements."
+        ]
+      },
+      {
+        "id": "IV-21",
+        "level": 4,
+        "heading": "IV-B.11 - Scientific Equipment Misuse",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All scientific personnel may only use research equipment, tools and materials for an approved ethical basis. Misuse, unauthorized distribution of controlled substances, or improper handling of research materials of scientific value is prohibited."
+        ]
+      },
+      {
+        "id": "IV-22",
+        "level": 3,
+        "heading": "SUBARTICLE IV-C - MEDICAL OPERATION",
+        "strike": null,
+        "paragraphs": []
+      },
+      {
+        "id": "IV-23",
+        "level": 4,
+        "heading": "IV-C.1 - Patient Care Standards",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All medical personnel must act in the best interest of the patient and protect their health, safety and overall well-being. No pain, injury or suffering shall be caused unnecessarily by medical personnel other than for legitimate medical treatment that is reasonably necessary.",
+          "Medical personnel shall not participle in or authorize to:",
+          "- Inhumane treatment, or procedures intended to cause unnecessary suffering",
+          "- Discrimination against any individual when providing medical care.",
+          "- Misuse of medical authority, access or confidential information"
+        ]
+      },
+      {
+        "id": "IV-24",
+        "level": 5,
+        "heading": "IV-C.1.1 - Emergency Medical Treatment",
+        "strike": null,
+        "paragraphs": [
+          "Medical personnel may provide immediate emergency treatment when required to preserve life, in order to prevent serious injury or in order to stabilize a patient. Emergency actions must remain medically justified and reported when necessary."
+        ]
+      },
+      {
+        "id": "IV-25",
+        "level": 4,
+        "heading": "IV-C.2 - Class-D Medical Operations Requirements",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "All medical personnel shall not conduct medical operations involving more than two (2) Class-D subjects. The minimum number of escorts shall be determined by the number of Class-D subjects involved and the types classification. All references can be found here: [CDRP Handbook](https://docs.google.com/document/d/1sJdVAtHAsc7cZzEcLXXIArEbV_D6MmYTnwBEegURkgM/edit?usp=sharing).",
+          "| Number of Class-D Subjects | Types classification | | | |",
+          "| | Type-I | Type-II | Type-III (Standard) | Type-IV |",
+          "| One Subject | 1 Escort | 1 Escort | 2 Escorts | 3 Escorts |",
+          "| Two Subjects | 2 Escort | 2 Escorts | 3 Escorts | |"
+        ]
+      },
+      {
+        "id": "IV-26",
+        "level": 4,
+        "heading": "IV-C.2 - Medical Examination Consent",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "All medical personnel shall seek informed consent from patients before conducting non-emergency medical examinations or procedures. Patients must be provided with a reasonable explanation of the purpose, procedure and possible risks of the treatment before consent is requested.",
+          "However, emergency treatment may be given without consent if immediate medical action is necessary to preserve life/prevent serious harm."
+        ]
+      },
+      {
+        "id": "IV-27",
+        "level": 4,
+        "heading": "IV-C.3 - Patient Confidentiality",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "All medical personnel shall maintain the confidentiality of patient information, including medical records, conditions, and treatment details. Patient information shall not be shared to unauthorized personnel unless required by authorized personnel, or approved by the patient."
+        ]
+      },
+      {
+        "id": "IV-28",
+        "level": 4,
+        "heading": "IV-C.4 - Refusal to Provide Medical Assistance",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "All medical personnel shall not refuse or intentionally delay necessary medical assistance without justification. Medical personnel are required to provide care to injured or sick personnel."
+        ]
+      },
+      {
+        "id": "IV-29",
+        "level": 4,
+        "heading": "IV-C.5 - Anomaly Involvement in Medical Procedures",
+        "strike": "STRIKE 2/3",
+        "paragraphs": [
+          "Hostiles or dangerous anomalies shall not participate in medical examinations or procedures. Friendly or neutral anomalies may only take part with prior approval from the Ethics Committee, or only if their involvement does not jeopardise patient safety or Foundation operations.",
+          "[ REST OF PAGE INTENTIONALLY BLANK ]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "V",
+    "title": "Article V: CLASS-D RIGHTS AND PROTECTTION",
+    "shortTitle": "Class-D Rights And Protecttion",
+    "subarticles": [
+      {
+        "id": "V-1",
+        "level": 3,
+        "heading": "SUBARTICLE V-A - TERMINATION GUIDELINE",
+        "strike": null,
+        "paragraphs": []
+      },
+      {
+        "id": "V-2",
+        "level": 4,
+        "heading": "V-A.1 - AUTHORISED TERMINATION CIRCUMSTANCE",
+        "strike": null,
+        "paragraphs": [
+          "Class-D subjects may only be terminated if the use of lethal force is justified under Foundation procedures. These valid circumstances include, but not limited to:",
+          "Immediate threat situations:",
+          "- Class-D displays hostility toward Foundation personnel and/or Group of Interest without the purpose of self-defence",
+          "- Class-D possesses firearms or weapons",
+          "- Class-D refuses lawful orders after multiple warnings [2 only] and presents an active threat",
+          "- The Class-D participates in a riot or violent disturbance",
+          "- A hostile raid or similar emergency requires immediate action to protect personnel.",
+          "- The Class-D attempts to release or assist an anomaly",
+          "- The Class-D actively assists hostile Groups of Interest or rogue Foundation personnel whenever a viable opportunity arises",
+          "- The Class-D takes Foundation personnel or Groups of Interest personnel members hostage",
+          "- The Class-D breached a restricted area while posing an immediate threat to personnel or facility.",
+          "Restricted area violations",
+          "- Class-D crosses the designated termination line (red line), entering an area in which termination is authorised according to the Foundation procedures.",
+          "Escape Attempt:",
+          "- Line baiting (feigning escape attempts)",
+          "- The Class-D attempts to escape the CDC",
+          "- The Class-D crosses or bypass designated containment boundaries with the apparent intent to escape",
+          "- The Class-D steals or attempts to steal Foundation keycard or equipment to facilitate an escape",
+          "- The Class-D attempts to receive assistance from Hostile/Neutral Group of Interest personnel or outside individuals to escape",
+          "Post-Test circumstances:",
+          "- Class-D has been affected by an anomaly and poses a threat to personnel or containment",
+          "- Class-D experiences severe physical or mental torment making termination humane",
+          "- Class-D displays hostility before/after testing",
+          "- Class-D become hostile or attempts to escape following testing"
+        ]
+      },
+      {
+        "id": "V-3",
+        "level": 4,
+        "heading": "V-A.2 - PROHIBITED TERMINATION CIRCUMSTANCE",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All personnel shall not terminate Class-D subjects under circumstances if the use of lethal force is not justified.",
+          "The prohibited circumstances listed below shall not independently authorise termination. However, where the termination criteria have been fulfilled, and the use of lethal force is necessary.",
+          "Prohibited circumstances include, but are not limited to:",
+          "- Crossing the yellow line shall not be an immediate termination (excluding line baiting). All personnel must issue a warning or a countdown to allow the subject to return from the line. Failure to obey may authorize termination.",
+          "- Class-D is innocent and does not pose an immediate threat",
+          "- Class-D is restrained, detained or under control",
+          "- The Class-D subject clearly communicates or demonstrates an intention to surrender.",
+          "- Class-D cooperates with lawful orders",
+          "- Termination shall not be conducted for personal reasons, entertainment, punishment or any purpose related to Foundation procedures.",
+          "- Class-D is being escorted by the Foundation personnel",
+          "[ REST OF PAGE INTENTIONALLY BLANK ]"
+        ]
+      },
+      {
+        "id": "V-4",
+        "level": 3,
+        "heading": "SUBARTICLE V-B - CLASS-Ds RIGHTS",
+        "strike": null,
+        "paragraphs": []
+      },
+      {
+        "id": "V-5",
+        "level": 4,
+        "heading": "V-B.1 - Freedom Of Speech",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "All Class-D subjects shall have the right to express opinions, concerns or complaints without unjustified punishment. Foundation personnel cannot terminate Class-D for exercising free speech.",
+          "This protection does not cover credible threats or violence harassment, discriminatory conduct, deliberate assistance to hostile personnel, or speech that violates Foundation guidelines. Requests to leave the facility shall not, by themselves, constitute grounds for punishment or termination."
+        ]
+      },
+      {
+        "id": "V-6",
+        "level": 4,
+        "heading": "V-B.2 - Respectful Treatment Standards",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All personnel shall treat Class-D subjects with respectful and humane behaviour. Abuse, harassment, humiliation or mistreatment of Class-D subjects outside of Foundation procedures is prohibited.",
+          "Any action involving scientific testing or medical examination that is deemed unethical will be subject to punishment by the Ethics Committee."
+        ]
+      },
+      {
+        "id": "V-7",
+        "level": 4,
+        "heading": "V-B.3 - Medical and Ethical Access Rights",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All Class-D subjects may request medical assistance or Ethics Committee presence during normal Foundation operations. Such requests cannot be unreasonably denied where the requested personnel are available."
+        ]
+      },
+      {
+        "id": "V-8",
+        "level": 4,
+        "heading": "V-B.4 - Ethical Rejection Rights",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All Class-D subjects may refuse to participate in activities where Foundation policy or this Code requires their voluntary consent. All personnel must not coerce, threaten or force a Class-D subject to participate unless an authorized exception applies."
+        ]
+      },
+      {
+        "id": "V-9",
+        "level": 5,
+        "heading": "V-B.4.1 - Testing Rejection",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All Class-D subjects may refuse to participate in scientific testing at any time before the approved test begins. Once a test has commenced, they may not be able to withdraw where doing so would endanger personnel, containment breaches or create an operational hazard."
+        ]
+      },
+      {
+        "id": "V-10",
+        "level": 5,
+        "heading": "VB.4.2 - Medical Treatment Rejection",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "All Class-D subjects may refuse non-emergency medical examinations or treatments.",
+          "However, this does not apply if immediate medical intervention is necessary to preserve life, prevent serious injury or protect Foundation operations."
+        ]
+      },
+      {
+        "id": "V-11",
+        "level": 5,
+        "heading": "V.B.4.3 - Interview Rejection",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "All Class-D subjects may refuse voluntary interview for administrative, research or Ethics Committee purposes unless attendance is mandated by Foundation procedures or an authorized investigation."
+        ]
+      },
+      {
+        "id": "V-12",
+        "level": 4,
+        "heading": "V-B.5 - Conversation Privacy Protection",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "All personnel shall not unnecessarily interrupt or interfere with conversations between Class-D subjects during normal operations without a justification. This does not apply where intervention is necessary to maintain facility safety, investigative misconduct, prevent escape attempts or when hostile factions supply Class-D with lethal weapons."
+        ]
+      },
+      {
+        "id": "V-13",
+        "level": 4,
+        "heading": "V-B.6 - Containment Zone Protection Rights",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "All Class-D subjects shall not be unnecessarily disturbed, removed from their designated containment areas or subjected to activities without a justification or authorization. All Class-D subjects may move reasonably within authorized areas of the Class-D Containment Zone (CDC), unless restrictions are needed for security concerns, or emergency situations or an ethically warranted arrest."
+        ]
+      },
+      {
+        "id": "V-14",
+        "level": 4,
+        "heading": "V-B.7 - Class-D Detainment",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All Class-D subjects shall only be detained, restrained or relocated when there is a valid justification, such as security concerns, emergency situations, or protection of VIPs. Foundation personnel shall not detain, restrain or isolate Class-D subjects without reasonable justification or authorization."
+        ]
+      },
+      {
+        "id": "V-15",
+        "level": 4,
+        "heading": "V-B.8 - Class-D Supervision Requirements",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All personnel responsible for Class-D subjects shall ensure they are properly supervised, transferred or returned to the Class-D Containment Zone (CDC) following the completion, cancellation or suspension of testing, medical examination, interviews or other activities. All Class-D subjects shall not be abandoned, left unattended in unsafe areas without justification or authorization."
+        ]
+      },
+      {
+        "id": "V-16",
+        "level": 4,
+        "heading": "V-B.9 - Rights to Witness Review",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "All Class-D subjects may request the review of witness statements or relevant evidence relating to cases or incidents involving them. However, access to evidence or witness statements may be restricted, or withheld where disclosure could compromise classified information, ongoing investigations, witness safety or Foundation procedures.",
+          "[ REST OF PAGE INTENTIONALLY BLANK ]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "VI",
+    "title": "Article VI: FOUNDATION PERSONNEL AND OPERATIONAL STANDARD",
+    "shortTitle": "Foundation Personnel And Operational Standard",
+    "subarticles": [
+      {
+        "id": "VI-1",
+        "level": 3,
+        "heading": "SUBARTICLE VI-A - ENGAGEMENT WITH GROUP OF INTEREST",
+        "strike": null,
+        "paragraphs": []
+      },
+      {
+        "id": "VI-2",
+        "level": 4,
+        "heading": "VI-A.1 - Engagement with Neutral Group of Interest",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All Foundation personnel shall not engage, attack, stalk, harass, fire indiscriminately at, or randomly kill neutral Group of Interest (GoI) or their respective constituent units without valid justification. All Personnel shall respect neutral agreements and avoid any conflict.",
+          "Exceptions may apply where neutral Group of Interest violates Foundation protocols, enters restricted areas, threatens their neutrality."
+        ]
+      },
+      {
+        "id": "VI-3",
+        "level": 4,
+        "heading": "VI-A.2 - Engagement with Hostile Group of Interest",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All Foundation personnel shall engage hostile Groups of Interest where they have trespassing on Foundation property, such as raids, breaches or hostile incursions.",
+          "Exceptions may apply where the personnel may not spawn to kill hostile personnel, allowing hostile Groups of Interest to leave their base."
+        ]
+      },
+      {
+        "id": "VI-4",
+        "level": 4,
+        "heading": "VI-A.3 - Unauthorized Agreements with Groups of Interest",
+        "strike": "STRIKE 2/3",
+        "paragraphs": [
+          "All Foundation personnel shall not create, approve or enter agreements with Groups of Interest without authorization from Foreign Affairs Division."
+        ]
+      },
+      {
+        "id": "VI-5",
+        "level": 3,
+        "heading": "SUBARTICLE VI-B - LOITERING AND DISRUPTIVE BEHAVIOUR",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All Foundation personnel shall not waste time, loiter, or congregate in easily congested areas. All Foundation personnel occupying spaces without purpose are obligated to move upon request.",
+          "The following behaviours may be considered disruptive or loitering, but not limited to:",
+          "- Refusing to leave a containment chamber",
+          "- Entering a containment chamber when a test is occurring",
+          "- Entering an interrogation room whilst a meeting/interrogation is occurring",
+          "- Trespassing onto a deadzone [DZ]",
+          "- Occluding passage into narrow hallways (i.e Sector-3)",
+          "- Idling at checkpoints so as to make entrance difficult, or inconvenient",
+          "- Refusing to leave a restricted area upon request",
+          "- Random shooting or killing in a restricted area",
+          "- Random shooting or killing during a test",
+          "- Random shooting or killing during an event / active roleplay",
+          "- Refusing to leave restricted areas after being instructed by personnel",
+          "- Entering restricted areas without proper clearance or authorization",
+          "- Interfering with operations, tests, interrogations, medical, or meetings without a valid reason"
+        ]
+      },
+      {
+        "id": "VI-6",
+        "level": 3,
+        "heading": "SUBARTICLE VI-C - ANOMALY INTERACTIONS",
+        "strike": null,
+        "paragraphs": []
+      },
+      {
+        "id": "VI-7",
+        "level": 4,
+        "heading": "VI-C.1 - Authorized Anomaly Interaction",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All Foundation personnel may interact with cooperative or non-hostile anomalies where permitted by Foundation procedures and their duties. Personnel shall not unnecessarily provoke, interfere with or engage hostile or dangerous anomalies except where required for containment procedures or emergency situations."
+        ]
+      },
+      {
+        "id": "VI-8",
+        "level": 4,
+        "heading": "VI-C.2 - Unauthorized Release or Assistance",
+        "strike": "STRIKE 2/3",
+        "paragraphs": [
+          "All Foundation personnel shall not release, assist or facilitate the escape of any anomaly except where permitted by emergency procedures."
+        ]
+      },
+      {
+        "id": "VI-9",
+        "level": 3,
+        "heading": "SUBARTICLE VI-D - OPERATIONAL DISRUPTION UNDER FALSE PRETENSE",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All Foundation personnel shall not disrupt, delay or interfere with Foundation operations by proving false information, misrepresenting authority or using false justification."
+        ]
+      },
+      {
+        "id": "VI-10",
+        "level": 3,
+        "heading": "SUBARTICLE VI-E - UNJUSTIFIED VIOLENCE AGAINST PERSONNEL",
+        "strike": "STRIKE 3/3X",
+        "paragraphs": [
+          "All Foundation personnel are prohibited from unethically or unjustified termination of any Foundation personnel. Terminating personnel in the presence of their colleagues or associates to intimidate, provoke or threaten is prohibited. Personal disputes, retaliation, and disagreements shall not justify such conduct.",
+          "Exceptions may apply where authorized by Foundation procures or necessary to protect personnel, facility security or containment.",
+          "[ REST OF PAGE INTENTIONALLY BLANK ]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "VII",
+    "title": "Article VII: GROUP OF INTEREST RELATIONS AND RIGHTS",
+    "shortTitle": "Group Of Interest Relations And Rights",
+    "subarticles": [
+      {
+        "id": "VII-1",
+        "level": 3,
+        "heading": "SUBARTICLE VII-A - FOREIGN AFFAIRS DIVISION OVERSIGHT",
+        "strike": null,
+        "paragraphs": [
+          "Foreign Affairs Division (FAD) serves as a primary authority responsible for relations, agreements and contract documents between the Foundation and recognized Groups of Interest. All formal agreements, contracts, alliances or arrangements of documents shall be reviewed and overseen by the Foreign Affairs Division to ensure it follows Foundation procedures and the laws.",
+          "If any Group of Interest violates the Code of Law or Code of Ethics, the matter shall be reported to the Foreign Affairs Division, who will handle the situation accordingly."
+        ]
+      },
+      {
+        "id": "VII-2",
+        "level": 4,
+        "heading": "VII-A.1 - GoI Agreement Management",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "Any sort of negotiation or agreement between a Foundation and a Group of Interest must be done in a way that does not violate the Code of Ethics. Should said agreement ever cause ethical concerns, both parties will be held accountable under the discretion of Foreign Affairs Division."
+        ]
+      },
+      {
+        "id": "VII-3",
+        "level": 3,
+        "heading": "SUBARTICLE VII-B - ENGAGEMENT WITH GROUP OF INTEREST",
+        "strike": null,
+        "paragraphs": []
+      },
+      {
+        "id": "VII-4",
+        "level": 4,
+        "heading": "VII-B.1 - Engagement with Neutral Group of Interest",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All Groups Of Interest personnel shall not engage, attack, stalk, harass, fire indiscriminately at, or randomly kill neutral Group of Interest (GoI) or their respective constituent units without valid justification within the Facility. All Personnel shall respect neutral agreements and avoid any conflict.",
+          "Exceptions may apply if they are at an outpost within the neutral area."
+        ]
+      },
+      {
+        "id": "VII-5",
+        "level": 4,
+        "heading": "VII- B.2 - Engagement with Hostile Group of Interest",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All Groups of Interest personnel shall engage hostile Groups of Interest where they have trespassing on Foundation property, such as raids, breaches or hostile incursions.",
+          "Exceptions may apply where the personnel may not spawn to kill hostile personnel, allowing hostile Groups of Interest to leave their base."
+        ]
+      },
+      {
+        "id": "VII-6",
+        "level": 3,
+        "heading": "SUBARTICLE VII-C - MISREPRESENTATION OF FOUNDATION AUTHORITY",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All Groups of Interest personnel shall not falsely claim to represent the Foundation, its departments personnel, or any representatives within the Foundation.",
+          "This includes, but is not limited to:",
+          "- Claiming to have authority, clearance, or approval that they do not possess.",
+          "- Falsely presenting themselves as Foundation personnel or an affiliated representative.",
+          "- Using false Foundation affiliation to influence negotiations, operations, or personnel."
+        ]
+      },
+      {
+        "id": "VII-7",
+        "level": 3,
+        "heading": "SUBARTICLE VII-D - PROTECTION FROM UNNECESSARY FORCE",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All Groups of Interest shall not be subjected to unnecessary or unjustified use of force by Foundation personnel. Force shall only be used when required to protect personnel, maintain facility safely or enforce Foundation procedures.",
+          "Exceptions may apply where Groups of Interest personnel pose a threat, violate agreements or enter restricted areas."
+        ]
+      },
+      {
+        "id": "VII-8",
+        "level": 3,
+        "heading": "SUBARTICLE VII-E - HUMANE TREATMENT OF DETAINED GOI MEMBER",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All detained Groups of Interest must be treated humanely and in accordance with this Code. Detained Groups of Interest personnel may/may not be provided with a justification and may/may not be subjected to punishment or interrogation."
+        ]
+      },
+      {
+        "id": "VII-9",
+        "level": 3,
+        "heading": "SUBARTICLE VII-F - ANOMALY INTERACTIONS",
+        "strike": null,
+        "paragraphs": []
+      },
+      {
+        "id": "VII-10",
+        "level": 4,
+        "heading": "VI-F.1 - Authorized Anomaly Interaction",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All Groups of Interest personnel may interact with cooperative or non-hostile anomalies where permitted by Foundation procedures and their duties. Personnel shall not unnecessarily provoke, interfere with or engage hostile or dangerous anomalies."
+        ]
+      },
+      {
+        "id": "VII-11",
+        "level": 4,
+        "heading": "VI-F.2 - Unauthorized Release or Assistance",
+        "strike": "STRIKE 2/3/3X",
+        "paragraphs": [
+          "All Groups of Interest personnel shall not release, assist, or facilitate the escape of any contained anomaly without proper authorisation from the Foundation.",
+          "[ REST OF PAGE INTENTIONALLY BLANK ]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "VIII",
+    "title": "Article VIII: ANOMALOUS ENTITY RIGHTS",
+    "shortTitle": "Anomalous Entity Rights",
+    "subarticles": [
+      {
+        "id": "VIII-1",
+        "level": 3,
+        "heading": "SUBARTICLE VIII-A - ANOMALOUS RIGHTS AND PROTECTION",
+        "strike": null,
+        "paragraphs": []
+      },
+      {
+        "id": "VIII-2",
+        "level": 4,
+        "heading": "VIII-A.1 - Respectful anomalous treatment",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All personnel shall not be subjected to unnecessary abuse, anger, upset, harassment, cruelty, mistreatment, or attempt to breach anomalies as this creates catastrophic facility risks.",
+          "[OORP: All personnel must not address actors by their roblox username. Exceptions to this subarticle may be made in specific event-related situations.]"
+        ]
+      },
+      {
+        "id": "VIII-3",
+        "level": 4,
+        "heading": "VIII-A.2 - Unethical Use and Exploiting of Anomalies",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All personnel shall refrain from exploiting, misusing or manipulating for personal gain, retaliation or unauthorised purposes. Anomalies shall be handled and utilised strictly by the Anomalous Entity Engagement Division (AEED) and Ethics Committee.",
+          "Any proposed use or utilisation of anomalous entities for Foundation activities including, but not limited to, investigation, aiding, personnel assistance or operational support, must receive prior approval from the Ethics Committee. However, exceptions may be granted for specific SCPs where their use has already been explicitly authorised or exempted by the Ethics Committee or the Anomalous Entity Engagement Division (AEED).",
+          "Personnel shall not use anomalous properties to obtain unauthorised advantages, bypass procedures, interfere with disciplinary proceedings, or compromise the integrity of Foundation operations.",
+          "Examples of violations include, but are not limited to:",
+          "- Using SCP-999's healing properties in combat situations.",
+          "- Using anomalous properties for retaliation or unauthorised personal benefit.",
+          "- Conducting unauthorized experiments or exposing personnel to anomalous effects without the required approval."
+        ]
+      },
+      {
+        "id": "VIII-4",
+        "level": 4,
+        "heading": "VIII-A.3 - Accommodation Request",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All cooperative or non-hostile anomalies may request accommodations related to containment, communication or interactions."
+        ]
+      },
+      {
+        "id": "VIII-5",
+        "level": 5,
+        "heading": "VIII-A.3.1 - Right to Request EC or AEED Assistance",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "Cooperative or non-hostile anomalies may request assistance from the Ethics Committee or Anomalous Entity Engagement Division. All personnel shall not unreasonably obstruct or retaliate against an anomaly for requesting assistance from either department."
+        ]
+      },
+      {
+        "id": "VIII-6",
+        "level": 4,
+        "heading": "VIII-A.4 - Anomalous termination review",
+        "strike": "STRIKE 3",
+        "paragraphs": [
+          "The termination of anomalous entries shall be subject to review and authorization where circumstances permit. All personnel shall not terminate anomalies without justification or approved authority unless emergency such as containment breaches."
+        ]
+      },
+      {
+        "id": "VIII-7",
+        "level": 4,
+        "heading": "VIII-A.5 - Protection from irreparable harm",
+        "strike": "STRIKE 2/3",
+        "paragraphs": [
+          "Friendly and neutral anomalies shall not be subjected to unnecessary permanent harm, irreversible damage or termination without valid justification.",
+          "Exceptions may apply when:",
+          "- The procedure is approved by the Ethics Committee or Executive Scientific Authorities.",
+          "- The anomaly presents an immediate threat to personnel, facility security, or containment.",
+          "- Emergency situations require action to prevent greater harm.",
+          "- Events require temporary risk to the anomaly."
+        ]
+      },
+      {
+        "id": "VIII-8",
+        "level": 3,
+        "heading": "SUBARTICLE VIII-B - ANOMALOUS RIGHTS TO REFUSE",
+        "strike": null,
+        "paragraphs": []
+      },
+      {
+        "id": "VIII-9",
+        "level": 4,
+        "heading": "VIII-B.1 - Rejecting Testing rights",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All sentient anomalies have the right to refuse participation in any testing. Personnel shall not force participation without ethical justification."
+        ]
+      },
+      {
+        "id": "VIII-10",
+        "level": 4,
+        "heading": "VIII-B.2 - Rejecting Medical rights",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All sentient anomalies shall have the right to refuse medical examination or procedures without ethical justification.",
+          "Expectation may apply where it is required to preserve life, prevent severe harm, or containment risk."
+        ]
+      },
+      {
+        "id": "VIII-11",
+        "level": 4,
+        "heading": "VIII-B.3 - Rejecting Interview rights",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "All sentient anomalies shall have the right to refuse interview or communication without ethical justification. Personnel shall respect reasonable refusal."
+        ]
+      },
+      {
+        "id": "VIII-12",
+        "level": 3,
+        "heading": "SUBARTICLE VIII-C - INTERACTION HOSTILE ANOMALIST",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All personnel shall follow containment procedures when interacting with hostile or dangerous anomalies. However, civil personnel shall not interact with hostile or dangerous anomalies without Ethics Committee approval."
+        ]
+      },
+      {
+        "id": "VIII-13",
+        "level": 3,
+        "heading": "SUBARTICLE VIII-D - REQUESTING FREE-ROAMING",
+        "strike": null,
+        "paragraphs": []
+      },
+      {
+        "id": "VIII-14",
+        "level": 4,
+        "heading": "VIII-D.1 - AEED Authority and free-roam authorisation",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "Anomalous Entity Engagement Division (AEED) operates under the Nordic Regional Command (NRC) and serves as the primary regulatory authority for SCP containment matters, excluding research, security and guarding, and ethical oversight. All personnel shall obtain the required AEED authorisation before permitting an anomaly to enter free-roam. Free-roam requests shall be reviewed by members of AEED. AEED personnel shall be assessed the anomaly based on the anomaly's behaviour, cooperation, anomalous capabilities, containment requirements and potential security risks.",
+          "However, the Ethics Committee retains the authority to review, restrict, suspend or revoke free-roam authorities where ethical concerns arise. All personnel shall not supersede the Ethics Committee's authority over ethical matters. Any SCP classified as Keter or above shall require prior approval from the Ethics Committee before being authorised for free-roaming.",
+          "[OORP: Exceptions may apply to anomalous actors (AA) who override these restrictions as part of an event or guideline.]"
+        ]
+      },
+      {
+        "id": "VIII-15",
+        "level": 4,
+        "heading": "VIII-D.2 - Review and Revocation of authorisation",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "Personnel shall not deliberately revoke, suspend, obstruct, or interfere with an anomaly's approved free-roam privileges without the required authority or a valid operational justification.Personnel shall not misuse their authority to arbitrarily restrict an anomaly's approved privileges, retaliate against an anomaly, or obstruct AEED's authorised free-roam procedures."
+        ]
+      },
+      {
+        "id": "VIII-16",
+        "level": 4,
+        "heading": "VIII-D.3 - Supervision and Restrictions",
+        "strike": "STRIKE 1/2",
+        "paragraphs": [
+          "Anomalies authorised for free-roaming shall comply with all designated movement restrictions, supervision requirements and access limitations. Personnel responsible for supervision shall ensure that the approved conditions are maintained. All personnel shall not grant an anomaly additional privileges, access or exemptions beyond the scope of its authorisation without the required approval from members of AEED or Ethics Committee.",
+          "Free-roam authorisation does not grant unrestricted access to Foundation facilities, personnel, equipment, or restricted areas."
+        ]
+      },
+      {
+        "id": "VIII-17",
+        "level": 4,
+        "heading": "VIII-D.4 - Violations of free-roam condition",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "All personnel shall not permit, assist or authorise an anomaly to violate its approved free-roam conditions without authorization from members of AEED or Ethics Committee. Deliberately bypassing supervision requirements, granting unauthorised access, or concealing a breach may result in serious consequences. Anomalies that violate their conditions may have their review by AEED and will be returned to its containment."
+        ]
+      },
+      {
+        "id": "VIII-18",
+        "level": 4,
+        "heading": "VIII-D.5 - Emergency Suspension",
+        "strike": "STRIKE 1/2/3",
+        "paragraphs": [
+          "Where free-roaming presents an immediate threat to personnel, containment, or Foundation, the authorised personnel/operatives may suspend the activity and initiate containment procedures without waiting for a review.",
+          "The Ethics Committee may independently interrupt or suspend free-roam activities where sufficient ethical concerns exist. AEED personnel shall comply with such intervention and may subsequently request a review document.",
+          "Emergency suspension shall not automatically constitute a finding of misconduct by the personnel involved."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "IX",
+    "title": "Article IX: SIGNATURIES AND APPROVAL",
+    "shortTitle": "Signaturies And Approval",
+    "subarticles": [
+      {
+        "id": "IX-1",
+        "level": 3,
+        "heading": "SUBARTICLE IX-A - CODE OF ETHICS APPROVAL",
+        "strike": null,
+        "paragraphs": [
+          "This Code of Ethics is ratified and in effect as of August 7 2026. Approval of this Code signifies it will be recognized as the main ethical standard for personnel and entities operating under Site-416 jurisdiction."
+        ]
+      },
+      {
+        "id": "IX-2",
+        "level": 3,
+        "heading": "SUBARTICLE IX-B - SIGNATURIES",
+        "strike": null,
+        "paragraphs": [
+          "The following individuals acknowledge, review and approve this Code of Ethics and its established ethical standards. Their signatures serve as formal recognition of the Code of Ethics:",
+          "| “Adytum” _________________________ [ Martiman1010 || E5C-1 ] | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |",
+          "| Ms. Bennett Wood __________________________ [ TheGloriousMonarch || ADC ] | | | | | | | | | | | | | | | “ Rubrix” __________________________ [ Aminaqueen111|| E5C-2 ] | | | | | | | | | | | | | | |",
+          "| “Archivist” _________________________ [ Ow7c || E5C-3 ] | | | | | | | | | | “Seiðr” _________________________ [ CarbonMolybdos || E5C-4 ] | | | | | | | | | | [SIGNATURE] _________________________ [NAME || E5C-5 ] | | | | | | | | | |",
+          "| Ava Vinch _________________________ Dovenich || AMI Chief Medical Director | | | | | | **Dr. Gabriel Z.",
+          "Vance** _________________________ Dabingpug25 || CDRP Project Executive | | | | | | Devon R.",
+          "Roy _________________________ ProLockMaster || CDRP Project Executive | | | | | | CarbonMolybdos _________________________ CarbonMolybdos || DRI Overseer of Research | | | | | | [SIGNATURE] _________________________ [NAME || RANK ] | | | | | |",
+          "“Ne parcas nec spernas.”",
+          "- Adytum, E5C-1\tlamama was here >:I"
+        ]
+      }
+    ]
+  }
+]

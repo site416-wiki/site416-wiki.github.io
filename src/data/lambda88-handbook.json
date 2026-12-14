@@ -1,0 +1,262 @@
+[
+  {
+    "id": "chap-1",
+    "title": "I. INTRODUCTION",
+    "items": [
+      {
+        "id": "chap-1-sub-1",
+        "heading": "I. INTRODUCTION",
+        "paragraphs": [
+          "λ-88 | “The  Bulwark” is tasked with the enforcement and maintenance of the HCZ inside SCPF:SITE-416 during roleplay sessions to ensure order and control. They are a crucial deterrent to any sort of trollers and griefers, who attempt to disrupt the peace of these sessions."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chap-2",
+    "title": "II. RANKING SYSTEM",
+    "items": [
+      {
+        "id": "chap-2-sub-1",
+        "heading": "A. CADET [LR]",
+        "paragraphs": [
+          "Cadets may only deploy when they are being supervised by any Corporal or higher-ranked personnel. The lowest type of rank, given to personnel after successfully passing the entry application.",
+          "Requirements: Pass the Cadet Applications."
+        ]
+      },
+      {
+        "id": "chap-2-sub-2",
+        "heading": "B. PRIVATE [LR]",
+        "paragraphs": [
+          "Granted to personnel who have successfully passed their probationary stage as a Cadet. Typically used by the lower and inactive echelons of λ-88, and most commonly for operatives to be able to provide assistance at Sector-3 Checkpoints. These Ranks are permitted to deploy on-site and assist with checkpoints without supervision, unlike the previous rank.",
+          "Requirements: Complete 3 hours of deployment to pass probation, then head to #requests. If a Sergeant denies your promotion (usually due to negative Corporal+ reports) you will be asked to do either an extra 1 supervision or up to 2 hours of deployment. You can be denied multiple times, and you will be informed of the added time after each denial."
+        ]
+      },
+      {
+        "id": "chap-2-sub-3",
+        "heading": "C. PRIVATE FIRST CLASS [LR]",
+        "paragraphs": [
+          "The grunts of the faction, being the bulk of operatives in the faction, while more experienced in performing their duties. Private First Class’ members undergo evaluations to ensure they are capable of guarding checkpoints with their additional permissions and abilities.",
+          "Requirements: Be deployed for 5 hours or higher as a Private and be in the faction for at least 5 days."
+        ]
+      },
+      {
+        "id": "chap-2-sub-4",
+        "heading": "D. HEAVY SPECIALIST [LR]",
+        "paragraphs": [
+          "The rank of Heavy Specialist is granted to the more experienced members of the faction to grant more in-depth information to allow them to operate to their fullest capability. At this rank, they are given the ‘canrk’ permission to guard the Checkpoints at the highest level and terminate any trespasser, enforcing the strict security of the Sector.",
+          "Requirements: Pass the CanRK Application, be deployed for 9 hours total."
+        ]
+      },
+      {
+        "id": "chap-2-sub-5",
+        "heading": "E. CORPORAL [MR]",
+        "paragraphs": [
+          "λ-88 Corporals are the NCO rank of the Faction. These individuals have stood out from the lower ranks in terms of leadership, dedication and competency. They act as Field Officers on-site and should always be interacting with lower-ranking members on-site. This rank is allowed to use detain, only after passing their Detain Certification form.",
+          "Requirements: Pass the Corporal Application, be deployed for 12 hours total, be in the department for a minimum of 21 days, and as a Heavy Specialist for 7 of these. Corporals need to be a Corporal for at least a week in order to apply for detain."
+        ]
+      },
+      {
+        "id": "chap-2-sub-6",
+        "heading": "F. SERGEANT CLASS C [MR]",
+        "paragraphs": [
+          "Sergeant Class-C’s act as the warrant officers of the faction. Their primary responsibilities are to supervise operations and to assist lower-ranked personnels, while handling wrong-doers within our faction.",
+          "Requirements: Handpicked by Lieutenant Class-B+."
+        ]
+      },
+      {
+        "id": "chap-2-sub-7",
+        "heading": "G. LIEUTENANT CLASS B [HR]",
+        "paragraphs": [
+          "Lieutenant Class-Bs act as the first commissioned officers of λ-88 | “THE BULWARK”, acting as the first administrative rank. These are responsible for keeping the information and guidelines handbook up-to-date, and to handle infractions within our faction.",
+          "Requirements: Be elected as one by a vote within the supervisor team, or be handpicked.",
+          "`H. CAPTAIN CLASS A [HR]`",
+          "The Captain Class-A is the Overwatch of the Faction, being responsible for relations with other factions, and management of the Officer Core and Lower Echelons, being strictly capped to 1. The Captain possesses all the ability to lower ranks of current personnel.",
+          "Requirements: Be handpicked by the Task Force Leader.",
+          "`I. TASK FORCE LEADER`",
+          "The Task Force Leader is the Current Owner of the faction and is responsible for affiliating with sites and managing the Faction if necessary. They are granted ultimate control over the faction, and should be respected at all times.",
+          "Requirements: Be handpicked by the previous Task Force Leader."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chap-3",
+    "title": "III. PROTOCOL PROCEDURES",
+    "items": [
+      {
+        "id": "chap-3-sub-1",
+        "heading": "III. PROTOCOL PROCEDURES",
+        "paragraphs": [
+          "λ-88 agents are bound by the following checkpoint protocols, which determine the status of the checkpoint and the actions we should take. Operatives can alter protocols within reason if need be, only if they are within its authorized ranks. The rank next to each protocol name indicates which ranks may enact it.",
+          "Protocol #1, “All Clear“ [All ranks]",
+          "Protocol “All Clear“ is the standard operations protocol. During this, L-88 may perform all casual activities and duties, and proceed with the re-opening of checkpoints if they were previously locked down.",
+          "Protocol #2, “Possible Hazard” [All ranks]",
+          "This protocol is to be enacted once any sort of minor, or upcoming threat has been detected past the checkpoint. The checkpoint is to be on heightened caution and should personnel wish to enter to deal with the threat, or participate in activities that are not within the immediate radius of said threat, they shall be granted entry, Internal Press Bureau may enter as usual during N2. Possible Hazard may remain in effect indefinitely, but should only be when there is an active threat, to avoid disrupting site operations.",
+          "Protocol #3, “Partial Lockdown“ [Heavy Specialist +]",
+          "Presented during events which may result in compromised inner Containment Zone operations and personnel casualties. When this protocol is enacted, all civilians are barred from entering, with the sole exception of the Internal Press Bureau. All combatants are automatically granted autopass if this protocol is active to deal with the on-going threats. This includes combat medics.",
+          "Protocol #4, “Sector Lockdown“ [Sergeant Class C +]",
+          "Protocol “Sector Lockdown” should only be enacted if a major threat is actively present at Sector-3, or considerably near it, potentially risking loss of control over a Containment Zone if it advances. During such protocols, the lockdown of entrance gates is to be initiated and any personnel inside the sector are to be removed immediately; that being said, it is λ-88’s secondary priority, as maintaining checkpoint security retains priority . This Protocol is typically present during raids or riots, in which operatives are incapable of handling the threat."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chap-4",
+    "title": "IV. DEPARTMENT INFORMATION",
+    "items": [
+      {
+        "id": "chap-4-sub-1",
+        "heading": "## A. JURISDICTION",
+        "paragraphs": [
+          "λ-88 holds ultimate authority at checkpoints. This means that you are solely responsible for entry and exit of the HCZ [Heavy Containment Zone]. The jurisdiction of a λ-88 operative is strictly bound to Sector 3 and other Sectors passing through it, as it is the primary goal of the department to guard such places.",
+          "1.",
+          "In certain cases, members are authorized to briefly leave their posts, but those cases are limited to:",
+          "- The operative is looking for a member of the staff team.",
+          "- A checkpoint is designated outside of the Sector 3 zone, and is available to be guarded by L-88 employees.",
+          "- Killing a hostile right at the very entrance of Sector 3.",
+          "(Operatives are not authorized to leave Sector-3 in any case other than these stated above, and doing so will result in a strike).",
+          "[LEFT BLANK INTENTIONALLY]"
+        ]
+      },
+      {
+        "id": "chap-4-sub-2",
+        "heading": "`B.` OPERATIONAL `INFORMATION`",
+        "paragraphs": [
+          "COMBATANT OPERATIONS -",
+          "- Combatant personnel may enter Sector-3 to guard and patrol it, but are not needed if the sector is already being extensively guarded. They are to be instructed to not enter SCP chambers unless absolutely necessary, and to alert λ-88 staff about any possible hazards.",
+          "- Security Department personnel can only enter if they are escorting a test.",
+          "- Internal Security Department and Intelligence Agency members are authorized to escort tests and pass whether or not they are given a rogue notification from Sector-3.",
+          "CIVILIAN OPERATIONS -",
+          "- Testing procedures may proceed if they state a valid SCP target and have sufficient escorts, as long as the protocol allows it. Note that the Code of Ethics is by no means our primary concern. If they are incompetent, or display a potential intent to troll, you may opt to either ask them a follow-up question (as stated before), or deny them entirely.",
+          "- At least 1 combatant personnel must be escorting them and no more than 6. You are to take the initiative of assigning them one.",
+          "- Testing procedures for non-biohazardous SCPs have a Class-D limit of 4 unless authorized by the Ethics Committee. Biohazardous SCPs may not have more than 2 Class-D.",
+          "- The only civilian team granted the ability to assist in checkpoint operations are medical staff.",
+          "- Civilian personnel are allowed to perform inspections within Sector-3.",
+          "-  λ-88 personnel are to allow for more roleplaying opportunities; civilian personnel may enter into a CC for work such as maintenance.",
+          "- Administrative and Medical Department personnel are not authorized to test at all. Should the Administrative / Medical Department members wish to supervise a test that they did not enter with, they must receive radio consent from the Scientist and an exact location of the ScD to be permitted entry."
+        ]
+      },
+      {
+        "id": "chap-4-sub-3",
+        "heading": "C. AUTOPASS PROCEDURES",
+        "paragraphs": [
+          "- All factions and personnel adhere to checkpoints and their rules, meaning they are subject to termination after failing to comply with λ-88 staff.",
+          "- Certain Factions or Departments must be treated differently to ensure the proper functionality of the Sector, these being:",
+          "Autopasses:",
+          "At all checkpoints:",
+          "- In-Game Support, Moderation Staff & Management",
+          "- Engineers only from Engineering and Technician Dpt.",
+          "- Certain Anomaly Actors:",
+          "Autopass in all situations:",
+          "SCP-096       SCP-457       SCP-999       SCP-106       SCP-912 (WITH AUTOPASS HANDLER)       SCP-662       SCP-4494       SCP-343       SCP-076       SCP-082       SCP-1879        SCP-912B",
+          "No autopass in any situation at all:",
+          "SCP-181       SCP-507       SCP-527       SCP-073     SCP-105   SCP-912C",
+          "No autopass if not immediately hostile:",
+          "SCP-1048       SCP-049",
+          "Any anomaly not listed is autopass by default.",
+          "- Administrative Department Command (OoTA)[^1], Administrative Department Command Enforcement Wing (TF416), Beta-22 \"The Whistleblowers\" (TF416), Site Directorate & Zulu-9",
+          "- Ethics Committee, ETTRA IFA, and Internal Compliance Authority",
+          "- This is only allowed if they previously inform high ranking members of L-88 of the existence of a warrant to enable them to pass.",
+          "- This would be announced and notified to all department personnel.",
+          "- Beta-7, ETTRA CBRN, SSF BCD",
+          "[EVENT] Tau-5 “Samsara”",
+          "At all checkpoints except Biohazard:",
+          "Epsilon-11"
+        ]
+      },
+      {
+        "id": "chap-4-sub-4",
+        "heading": "D. CHECKPOINT MANAGEMENT",
+        "paragraphs": [
+          "Priority of checkpoints.",
+          "- The main Checkpoint [HCZ] is to be top priority for Lambda-88 over all other checkpoints.",
+          "- BHZ should be the 2nd priority for Lambda-88.",
+          "- Due to the close proximity, civilian parties may access HCZ towards BHZ without armed escorts, as long as they are assigned some at the BHZ checkpoint. You are responsible for ensuring this happens.",
+          "BHZ Checkpoint",
+          "- Leave the line to Beta-7, L-88 should act as enforcers to terminate bypassers.",
+          "- No, you are not going there if you are a Cadet or Private. If properly staffed, Private First Class members may be instructed at this checkpoint by SCC+ operatives.",
+          "- Biohazardous tests may not carry more than 2 Class Ds unless stated otherwise by Ethics Committee authorities.",
+          "- Lambda-88 authority remains on top, you can intervene if Beta-7 are incompetent",
+          "HCZ Checkpoint Lane Usage (Facing HCZ)",
+          "- The right lane is to be used by all Foundation Personnel not given access to the priority line.",
+          "- The left lane is to act as a priority line and it may only be used by the following factions:",
+          "EC, Omega-1, NRC, ICA, Beta-1, ETTRA, IPB, Omega-43, RAISA, AMI, & Iota-4. The priority line may be used by all teams if there are 5 or more entry groups.",
+          "- Public teams with autopass",
+          "- Both glass gates are to remain open if you are undeploying and no L-88s will remain after you leave.",
+          "[LEFT BLANK INTENTIONALLY]"
+        ]
+      },
+      {
+        "id": "chap-4-sub-5",
+        "heading": "E. GROUP OF INTEREST PROCEDURES",
+        "paragraphs": [
+          "Group of interest list:",
+          "[Hostile GoI / Kill on Sight] Children of the Scarlet King [CoSK], GRU Division “P” [Gru-P], The Serpent's Hand [TSH],  Ordo Divinus [OD], Chaos Insurgency [CI], Rho-12 “The Grace”, The Valravn Corporation",
+          "- If any hostiles are to bypass the checkpoint, they CANNOT be detained. You can only attempt to kill them. As for Class-D’s, if they are not hostile you may detain them; otherwise, they are to be killed.",
+          "[Neutral GoI list] Ambrose Restaurants, ANGUS Corporation, Are We Cool Yet? [AWCY?], Grand Cicada Front [GCF], Order of the White Lotus [OWL], Ross&Co, The Sons of The Allfather [SoTa]",
+          "[Foundation GoI list] Coalition Of Nations for Anomalous Security [CONAS], Virus Corporation & Associates [VC&A], The United Nations Global Occult Coalition (UNGOC), Furoshiwa Inc., Apex Stellar Control [ASC], The Elysian Institute,",
+          "As part of the Lambda quality assurance, all personnel must substitute all lowercase L’s with uppercase I’s.",
+          "Procedural information:",
+          "[CONTRACT] Grand Cicada Front does not require supervision if they are escorting any foundation personnel via contract. The foundation personnel have to notify Lambda-88 that they have an active contract. Otherwise, they require supervision.",
+          "[SUPERVISED] Any group considered Neutral to the foundation, or Hostile yet covered by a peace treaty, requires supervision from any of the following teams / ranks if they aim to enter HCZ: Beta-1 (ICA), Ethics Committee’s High Ranks and/or its Foreign Affairs Division, Develon Research Institute’s High Ranks.",
+          "- [EXCEPTION TO ABOVE] Any Neutral Group of Interest (NOT hostile under treaty) may perform testing procedures with their respective research divisions unsupervised by the aforementioned higher authorities if their testing reason is validated by L-88. The Foundation personnel to GoI ratio should always be 1 to 1 (same amount)."
+        ]
+      },
+      {
+        "id": "chap-4-sub-6",
+        "heading": "[QUESTIONING] Any neutral GOIs should be questioned on their objective and intentions.",
+        "paragraphs": [
+          "If their intentions conflict with those of the Foundation, deny their entry.",
+          "[SPIES AND DISGUISED PERSONNEL] Any GOIs disguised as spies are not to be automatically denied. Instead, operatives are to be questioned, and if their entry reason would be an acceptable entry reason for the group they are spying as, they are to be allowed entry. If they are spying as a group with autopass, they may then pass without inspection. Disguised personnel are to be treated as the team they’re disguised as too."
+        ]
+      },
+      {
+        "id": "chap-4-sub-7",
+        "heading": "F`. TERMINATION & DETAINING CRITERIA`",
+        "paragraphs": [
+          "Members with the “Can Random Kill” (Can-RK) tool are authorized to make use of said tool in the following instances:",
+          "1. Bypassing the Checkpoint, continuing to run away and not stopping/giving an indication of departure, even after being warning-shot at.",
+          "1. Refusing to leave and/or loitering after two warnings.",
+          "1. Continuing to disregard orders of λ-88 after two warnings.",
+          "- Immediate termination:",
+          "1. Those with clear intention to breach an AI SCP at or behind the checkpoint can be immediately terminated.",
+          "1. Individuals who do not show willingness to comply, and have already been appropriately warned/terminated can continue to be  immediately terminated.",
+          "1. Armed Class-Ds, Chaos Insurgency and Children of the Scarlet King may be terminated with or without an event present.",
+          "- Countdowns:",
+          "1. After a first termination warning, operatives can opt to use a five (5) second countdown that is fully stated in chat or a ten (10) second countdown (that is only announced initially and then counted silently) instead of a second warning. (Must not be chat restricted).",
+          "- Warning shots:",
+          "1. Warning shots may only be used against people you cannot communicate with and have already been somehow warned. (Distance or chat restriction count as impediments).",
+          "Members with detain are to abide by different regulations, and are to act first instead of people only with CanRK if they are present. They can use detain in the following instances:",
+          "1. You are to detain bypassers and give them a warning, and if they do it again, you are to terminate them.",
+          "1. You are authorized to detain anyone out of the checkpoint after disregarding orders of λ-88 after one warning. If they do it again, you may terminate them.",
+          "- Immediate detention:",
+          "1. You may immediately detain anyone with clear intention to breach an SCP.",
+          "- “Deadzones”:",
+          "1. People obstructing a checkpoint’s main pathway can be warned once, if they fail to comply you may detain them aside. If they return again, you are to warn them again and detain them if they do not comply. If they return for a third time, you may immediately terminate them using CanRK.",
+          "IMPORTANT: All tools may NOT be used for matters outside of Checkpoint and Containment Zone matters, or for any instances that would hinder moderation duties."
+        ]
+      },
+      {
+        "id": "chap-4-sub-8",
+        "heading": "G. PATROLLING / ESCORTING",
+        "paragraphs": [
+          "- Members of L-88 are granted permission to patrol the immediate area of a checkpoint. You are to still abide by the jurisdiction and to never to patrol outside of Sector-3.",
+          "- Members at or above the Private rank are allowed to escort tests if all other stations are staffed properly in order to get a better oversight of them and ensure they are carried out properly. Operatives must stick to their task of preventing any griefers from causing disruptions or breaches, and containing SCP AIs on the loose that were released by them. They must stick to their jurisdiction while doing the above, never leaving Sector 3."
+        ]
+      },
+      {
+        "id": "chap-4-sub-9",
+        "heading": "H`.` BLACKLIST `DATABASE &` HANDY DEPLOYMENT INFORMATION",
+        "paragraphs": [
+          "Personnel who disrupt the operations of a checkpoint can be striked via the Griefer strike system. You may find it in this discord channel if you are a Department Member, with the instructions to submit audits for strikes and blacklists. Access to the database can be found in this hyperlink.",
+          "- All members of λ-88 may issue strikes, and high-ranked L-88 staff may decide to approve or revoke them.",
+          "- All personnel may be given 3 strikes, which can be issued by any L-88 members for disobeying any checkpoint rules or orders.",
+          "- On the 4th strike, the member is blacklisted from the checkpoint and is to be denied entry until further notice.",
+          "- Any personnel who have been blacklisted in the form are blacklisted from all teams, including autopass ones.",
+          "[^1]: [OoTA] and [TF416] benefit: These teams are able to present other, normally non-autopass entry groups to autopass with them, however, they are obliged to notify Lambda-88 beforehand. Lambda-88 operatives still hold the authority to deny the request, but doing this is restricted to instances where a member is either blacklisted from the HCZ or has been disrupting continuously over the last few minutes."
+        ]
+      }
+    ]
+  }
+]

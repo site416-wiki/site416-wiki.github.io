@@ -1,0 +1,87 @@
+import { useEffect, useRef, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { usePageFlip } from './DiagonalTransition';
+
+export interface SubfactionNavItem {
+  path: string;
+  label: string;
+  colorClass: string;
+}
+
+export const SUBFACTIONS: SubfactionNavItem[] = [
+  {
+    path: '/mtf/lambda-88',
+    label: 'λ-88 “The Bulwark”',
+    colorClass: 'text-amber-300 hover:text-amber-200',
+  },
+];
+
+interface SubfactionsMenuProps {
+  currentPath?: string;
+}
+
+export function SubfactionsMenu({ currentPath }: SubfactionsMenuProps) {
+  const { flipTo } = usePageFlip();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onPointerDown = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, []);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="inline-flex items-center gap-1 transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+      >
+        Subfactions
+        <ChevronDown className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+      </button>
+
+      {open ? (
+        <div
+          className={`absolute top-full left-1/2 mt-2.5 -translate-x-1/2 rounded-2xl border border-white/15 bg-[#0f1014]/95 p-2 shadow-2xl backdrop-blur-xl ${
+            SUBFACTIONS.length > 6 ? 'grid w-[440px] grid-cols-2 gap-1' : 'w-64'
+          }`}
+        >
+          {SUBFACTIONS.map((item) => {
+            const active = currentPath === item.path;
+            return (
+              <button
+                key={item.path}
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  if (!active) flipTo(item.path);
+                }}
+                className={`block w-full rounded-xl px-3 py-2 text-left text-xs transition ${
+                  active
+                    ? 'bg-white/15 font-semibold text-white'
+                    : `${item.colorClass} hover:bg-white/10`
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+    </div>
+  );
+}

@@ -1,0 +1,926 @@
+[
+  {
+    "id": "ssf-main",
+    "title": "SSF Handbook",
+    "sections": [
+      {
+        "id": "ssf-main-sec-1",
+        "heading": "INTRODUCTION - Site Security Forces",
+        "paragraphs": [
+          "The Site Security Force is tasked with the safety and smooth functioning of foundation operations within Site-416. We are bound to our duties of guarding and protecting key areas such as Class-D Containment Cells, patrolling of Sector-1 and Sector-2, escorting scientific and Foundation personnel (Non-Faction), evacuating personnel during lockdowns, and the first line of defense for any hostile threats on the site. Additionally, SSF specializes in combating hostile Groups of Interest (GoIs) and riot control operations."
+        ]
+      },
+      {
+        "id": "ssf-main-sec-3",
+        "heading": "CDC GUARDING",
+        "paragraphs": [
+          "SSF personnel must always report to the CDC (Class-D Containment Zone) when deployed on their own. Guarding the CDC is a priority task, as it plays a critical role in maintaining order and safety within Site-416. SSF personnel are required to set up security checkpoints inside the briefing rooms and closely monitor all Class-D personnel in the area. Any Class-D found with a weapon must be instructed to dispose of it immediately; if they fail to comply, SSF personnel are authorized to cancel that test and execute the Class-D personnel."
+        ]
+      },
+      {
+        "id": "ssf-main-sec-4",
+        "heading": "RIOT CONTROL",
+        "paragraphs": [
+          "During riots, SSF personnel are to prioritize the safety of all civil personnel by escorting them out of the Class-D Containment and, if enough units are available, further securing them inside the blast shelter. SSF personnel must not rush directly into the CDC; instead, they are to hold position in the CDC hub and engage any Class-D attempting to escape. Once the riot is fully contained, a group of 4 SSF personnel must be dispatched to sweep through the entire CDC, locating and neutralizing any remaining rogue Class-D personnel."
+        ]
+      },
+      {
+        "id": "ssf-main-sec-5",
+        "heading": "TEST ESCORTING",
+        "paragraphs": [
+          "When assigned to test escorting duties, SSF personnel must follow strict escort-to-subject ratios to ensure control and security. For tests involving a single Class-D, no more than 2 SSF personnel are permitted to escort. If 3 Class-Ds are involved, 2 SSF personnel are required. During the escort, 1 SSF personnel must remain with the researcher at all times to provide direct protection, while the remaining personnel should position themselves either close to the Class-D subject(s) or stationed at the main entrance to prevent unauthorized access."
+        ]
+      },
+      {
+        "id": "ssf-main-sec-6",
+        "heading": "PATROLLING",
+        "paragraphs": [
+          "SSF personnel may only patrol Sector-1 and/or Sector-2 if 8 or more are present and guarding the Class-D Containment Cells and it has been informed through the communications server. While patrolling, you're to report all suspicious activity, such as:",
+          "- Any hostile Group of Interest.",
+          "- Roaming Class-D personnel.",
+          "- Anything that you may deem suspicious yourself"
+        ]
+      },
+      {
+        "id": "ssf-main-sec-7",
+        "heading": "SECURITY GUIDELINES",
+        "paragraphs": [
+          "1. Common Sense",
+          "Site Security Force personnel are expected to follow the rules stated in this handbook, alongside following global rules such as the [Site-416 Manual of Operations](https://docs.google.com/document/d/1iVW1dLvvDuFERAg_5NEa3W5ExQhOB4imNKVKb6hybJo/edit?tab=t.0); personnel are also expected to follow the Roblox Terms of Service and the Discord Terms of Service while on the communications server.",
+          "Just because something isn’t listed as a rule anywhere, doesn’t mean it's fine to do it.",
+          "1. Professionalism",
+          "While deployed as a Site Security Force operative you are expected to remain professional and act respectful towards other departments and Groups on Interests.",
+          "In-game unprofessional conduct can look like this but isn’t limited to: repeatedly jumping or circling others, displays of toxicity such as teabagging.",
+          "This rule applies to on-site operations, the communications server and anywhere else you are representing the Site Security Force.",
+          "1. Loophole Abuse",
+          "Abuse of any loophole is punishable, may this be from a rule in Site-416 or any loophole you abuse representing the department.",
+          "Any loopholes you come across should be reported to the Military Police.",
+          "If you are caught abusing loopholes you will be strictly punished depending on the severity of the loophole, including how many times it was abused.",
+          "1. Respect",
+          "Site Security Force personnel are expected to uphold respectful and friendly behavior at all times, both in-game and on the communication server. Rank, status, or any other factors should not affect how you treat others.",
+          "If someone is disrespectful toward you after you have expressed your discomfort, or if their behavior is severely disrespectful and you do not wish to ask them to stop, you should report the incident to the Military Police and provide evidence of their behavior.",
+          "1. In-Game Rules",
+          "While deployed on-site as a member of the Site Security Force, you are expected to follow all roleplay rules and regulations established by personnel with the appropriate authority.",
+          "For example, the [Code of Ethics](https://docs.google.com/document/d/1nAohSBzR9RK8ne2E1QHjtAoGodY-FcBIMejmnvKFr_8/edit?tab=t.0) must always be followed while on-site. Failure to comply will result in strict disciplinary action.",
+          "As a member of the Site Security Force, you will work closely with Class-D personnel. It is highly recommended that you read the Class-D Rights section of the Code of Ethics.",
+          "Additionally, the [Code of Law](https://docs.google.com/document/d/10hV8m2KV7tIq9Ffva0hlg5V-HfzQ-VZU0yI-oX6TAr4/edit?usp=sharing) must always be followed while on-site. Failure to comply will also result in strict disciplinary action.",
+          "1. Deployments",
+          "SSF promotions are based on a member's activity and contributions to the department. Any attempts to falsify deployment time or artificially inflate activity during gameplay will be severely punished by the Military Police or SSF Officers.",
+          "1. SSF Body-Worn Cameras",
+          "Personnel equipped with body-worn cameras (BWCs) are required to keep them active at all times during on-site deployments.",
+          "Military Police personnel are authorized by Central Security Command to request access to recordings captured by these cameras.",
+          "1. Divisions Handbooks",
+          "Site Security Force personnel that are part of any division are to also follow the internal handbooks.",
+          "- CM",
+          "- BCD",
+          "- EGD",
+          "- Heavy Specialists (TBA)",
+          "- Military Police Handbook. (Access restricted to members only.)"
+        ]
+      },
+      {
+        "id": "ssf-main-sec-9",
+        "heading": "HICOMM - Central Security Command",
+        "paragraphs": [
+          "The highest command authority within the Site Security Force, responsible for strategic leadership, overall site security policies, and coordination of all divisions. The Central Security Command (HICOMM) directs large-scale operations, sets mission objectives, and oversees the entire Site Security Force structure, including the Officer Corps, Non-Commissioned Officers, and Security personnel.",
+          "- Commander - (FACTION LEADER)",
+          "[ 1/1 - Positions ]",
+          "Holds ultimate authority over all Site Security Force personnel and operations, both on-site and off-site. Responsible for setting strategic directives, authorizing high-level missions, and ensuring the security and efficiency of the entire divisions. Oversees all administrative, tactical, and operational matters within the Site Security Force.",
+          "- Colonel - (SECOND IN-COMMAND)",
+          "[ 2/2 - Positions ]",
+          "Acts as the direct deputy to the Commander, ensuring all Site Security Force operations run smoothly in their absence. Oversees high-priority missions, coordinates between the Officer Corps, Non-Commissioned Officers, Security Personnel, and enforces operational standards across Site Security Force.",
+          "- Lieutenant Colonel - (THIRD IN-COMMAND)",
+          "[ 1/3 - Positions ]",
+          "Assists both the Commander and Colonel in managing Site Security Force personnel and operations. Oversees day-to-day activities, ensuring that all Site Security Force personnel adhere to the handbook and follow established protocols."
+        ]
+      },
+      {
+        "id": "ssf-main-sec-10",
+        "heading": "OFFICER CORPS - High Ranks",
+        "paragraphs": [
+          "The Officer Corps is tasked with executing and enforcing the directives issued by the Central Security Command. They lead squads, manage operations, and oversee Non-Commissioned Officers and Security personnel, ensuring all orders are carried out efficiently and without compromise.",
+          "- Major - (Handpicked by HC with 1iC and 2iC Approval)",
+          "[ 2/3 - Positions ]",
+          "As the highest-ranking officers within the Officer Corps and must be trusted members of the Military Police appointed by the Central Security Command. As Chief Enforcers, they oversee all Military Police operations, direct strategy, and ensure Central Security Command's directives are strictly enforced. Serving as the primary link between Central Security Command and the Site Security Force, Majors coordinate large deployments, lead the Military Police as Second-in-Command, and provide leadership to Captains and lower ranks. They are ultimately responsible for maintaining the effectiveness, discipline, and readiness of the Site Security Force in the field.",
+          "- Captain - (Division Leader / Handpicked by HC)",
+          "[ 3/3 - Positions ]",
+          "Commands divisions during operations and ensures mission objectives are achieved with precision. Captains manage unit positioning, coordinate with other squads, and maintain discipline among their personnel during both training and combat scenarios.",
+          "- First Lieutenant - (Handpicked by Majors+ with HC Approval)",
+          "[ 8/10 - Positions ]",
+          "Leads squads in active operations, conducts training sessions, and ensures personnel are prepared for mission readiness. First Lieutenants play a key role in bridging frontline action with officer leadership.",
+          "- Second Lieutenant - (Handpicked by Majors+ with HC Approval)",
+          "[ 6/12 - Positions ]",
+          "Authorized to host deployments, lead squads, and manage tactical operations. Second Lieutenants gain valuable command experience while supporting higher-ranking officers in executing operations.",
+          "- Officer - (Handpicked by Majors+ with HC Approval)",
+          "[ 3/15 - Positions ]",
+          "A commissioned leader selected for exceptional skill and potential. Officers execute command directives, lead squads in the field, and assist higher-ranking officers with planning and operational oversight.",
+          "- Junior Officer - (Handpicked by Majors+ with HC Approval)",
+          "[ 2/10 - Positions ]",
+          "An entry-level officer position focused on developing leadership skills. Junior Officers assist in squad leadership, training, deployments, tryouts, and operational support while preparing for greater responsibilities within the Officer Corps."
+        ]
+      },
+      {
+        "id": "ssf-main-sec-11",
+        "heading": "NON-COMMISIONED OFFICERS - Middle Ranks",
+        "paragraphs": [
+          "Experienced members trusted with leading squads and handling advanced security duties; they form the leadership core below officers.",
+          "- Command Sergeant Major (Handpicked by Majors+)",
+          "[ 2/8 - Positions ]",
+          "The highest-ranking non-commissioned officer, entrusted with advising officers, overseeing the conduct of all NCOs, and maintaining discipline and cohesion",
+          "throughout the SSF.",
+          "- Sergeant Major (350 points & 2 Months & No Strike at SSF.)",
+          "A senior NCO responsible for leading and supervising fellow NCOs. Must have hosted at least 10 Supervised Deployments and Hosted at least 5+ Supervised Trainings or more events to demonstrate leadership and organizational skills.",
+          "- Master Sergeant (300 points & 6 weeks)",
+          "An experienced senior NCO who has passed the SFC Test and hosted at least 5 Training events. Plays a key role in squad leadership and mission execution.",
+          "- Sergeant First Class (250 points & 5 weeks)",
+          "A seasoned NCO who has co-hosted at least one event and provides critical leadership and guidance within the NCO corps.",
+          "- Staff Sergeant (200 points & 4 weeks)",
+          "A skilled NCO responsible for leading squads and carrying out operational duties during missions and training.",
+          "- Sergeant (Pass the NCO exam, alongside 150 points & 3 weeks)",
+          "An NCO rank attained by passing the NCO Test and passing  one GT with two or less mistakes, tasked with leading small teams, enforcing discipline, and ensuring mission objectives are achieved efficiently."
+        ]
+      },
+      {
+        "id": "ssf-main-sec-12",
+        "heading": "SECURITY PERSONNEL - Low Ranks",
+        "paragraphs": [
+          "- Corporal (110 points)",
+          "Trusted guard with limited leadership responsibilities over small teams.",
+          "- Lance Corporal (60 points)",
+          "Experienced guard with some leadership duties, serving as a bridge between Privates and Corporals.",
+          "- Specialist (30 points)",
+          "Personnel with specialized skills assigned to specific security tasks.",
+          "- Private First Class (16 points)",
+          "Reliable personnel with basic field experience.",
+          "- Private (8 points)",
+          "Standard SSF guard responsible for general security duties.",
+          "- Cadet (2 points)",
+          "New SSF personnel beginning regular duty assignments. (Rank obtained upon passing basic training or division tryout.)",
+          "CADETS AND ABOVE ARE ALLOWED TO SELF DEPLOY.",
+          "- Trainee (Rank attained upon enlistment)",
+          "New members learning SSF basics; required to attend at least one basics training session."
+        ]
+      },
+      {
+        "id": "ssf-main-sec-13",
+        "heading": "AUTHORITY SEGMENTS",
+        "paragraphs": [
+          "The Authority Segments exist to resolve disputes between 2 Site Security Force personnel over who holds greater authority. This applies only when both personnel are of equal rank within their respective divisions, and only if both hold the same rank.",
+          "- First Authority (Within the Site and Outside the Site)",
+          "1. Military Police (Emergency authority only1",
+          "1. Heavy Specialist",
+          "1. External Guarding Division",
+          "1. Primary Division",
+          "1. Combat Medics",
+          "1. Biohazard Containment Division",
+          "- Second Authority (During Riots & Raids)",
+          "1. Military Police (Emergency authority only1)",
+          "1. Heavy Specialist",
+          "1. External Guarding Division",
+          "1. Primary Division",
+          "1. Combat Medics",
+          "1. Biohazard Containment Division",
+          "- Third Authority (During Biohazard Threats)",
+          "1. Military Police (Emergency authority only1)",
+          "1. Biohazard Containment Division",
+          "1. Combat Medics",
+          "1. Primary Division",
+          "1. Heavy Specialist",
+          "1. External Guarding Division",
+          "1. Emergency authority only - An MP may take over only if it is truly necessary-for example, if someone's decisions violate the Handbook or if it is required to enforce HC orders."
+        ]
+      },
+      {
+        "id": "ssf-main-sec-14",
+        "heading": "MILITARY POLICE - Chain Of Command",
+        "paragraphs": [
+          "- Central Security Command",
+          "- Chief Enforcer",
+          "- Warrant Officer",
+          "- Senior Enforcer",
+          "- Enforcer",
+          "- Junior Enforcer",
+          "- Trial Enforcer"
+        ]
+      },
+      {
+        "id": "ssf-main-sec-15",
+        "heading": "SITE SECURITY FORCES DIVISIONS",
+        "paragraphs": [
+          "Junior Officer, alt1Lucas3432542 |"
+        ]
+      },
+      {
+        "id": "ssf-main-sec-16",
+        "heading": "DIVISIONS REGULATIONS",
+        "paragraphs": [
+          "- A Person can be max in 2 divisions(MP dont count).",
+          "- A person can be 1ic only in one division at the same time.",
+          "- A division can have 1 2ic unless the division has a lot of members, then more 2ic may be allowed by HC.",
+          "- A person can not take the position of 2ic in several divisions.",
+          "- Divisions are limited to 10 3ic(Majors and HC don't count to that limit).",
+          "- A person that is 1ic of one division can not be 2ic in other divisions."
+        ]
+      },
+      {
+        "id": "ssf-main-sec-17",
+        "heading": "SPECIAL UNITS REGULATIONS",
+        "paragraphs": [
+          "SU TYPES:",
+          "- [FrL] Frontliner - Main Force and HS",
+          "- [HWS] Heavy Weapon Specialist - HS",
+          "- [CQS] Close Quarters Specialist - BCD",
+          "- [CMS] Combat Medic Specialist - CM",
+          "- [DMU] Designated Marksman Unit - MP, EGD",
+          "SU DEPLOYMENT REGULATIONS:",
+          "- A maximum of 3 SUs deployed simultaneously.",
+          "- Only 1 SU per type can be at the same time. (No 2 CMS at one time etc.)",
+          "- All deployments of SU need to be logged in [〢su-request](https://discord.com/channels/1345534736923103345/1467132977317285898) using correct format.",
+          "- Always inform about deploying and un-deploying in [〢su-request](https://discord.com/channels/1345534736923103345/1467132977317285898).",
+          "- All deployments need to have a clear stated reason.",
+          "- Using an unapproved SU or outdated Morphs for SU will result in a strike.",
+          "- Priority of deployments of SU goes by this order:",
+          "1. HS",
+          "1. EGD",
+          "1. CM",
+          "1. BCD",
+          "1. Main Force",
+          "1. MP",
+          "- Priority of deployments of SU also goes by the chain of command.",
+          "- Use of OC ntags is not allowed when using SUs.",
+          "- First Lieutenant and Division leader/co-leader are allowed to approve SU deployment requests.(Division co-leaders that have the rank lower than First Lieutenant can only approve requests for the division that they co-leader.)",
+          "- Military Police and [CM] CMS Accreditation personnel do not need approval to use SUs but they still need to inform about deploying and undeplying in [〢su-request](https://discord.com/channels/1345534736923103345/1467132977317285898)."
+        ]
+      },
+      {
+        "id": "ssf-main-sec-19",
+        "heading": "Class-D Containment Lockdowns",
+        "paragraphs": [
+          "Site Security Force personnel are permitted to initiate lockdown on the Class-D Containment Zones. This consists of denying civil personnel access if it is unsafe for them to do, prohibiting Class-Ds to exit in tests, interrogations/interviews and medical checkups unless urgent.",
+          "If needed, there are lockdown gates at the entrance of the Class-D Containment entrance; these should be used as a last measure as combatants will need to enter. You will need either O4 or any personnel with a Level-4 keycard to operate these gates."
+        ]
+      },
+      {
+        "id": "ssf-main-sec-20",
+        "heading": "Frisk-Zone Enforcement",
+        "paragraphs": [
+          "Outside of the Class-D Cells area, there is a frisk zone Site Security Force personnel are permitted to enforce this whenever CDC is sufficiently staffed.",
+          "To enforce this there should be SSF personnel stationed at the front of the metal detector (across from the line markings), you should make sure all ScDs correctly scan their Class-Ds for contraband, furthermore making sure they have escorts before passing.",
+          "It will be useful to have somebody with a detain tool present . This is accessible for Command Sergeant Majors after they complete an application",
+          "CDC Isolation Cell Usage:",
+          "The two cells located within the Class-D Containment Zone are restricted to CDRP-registered security members or anyone who has attained the rank of Sergeant or above.",
+          "These cells should only be used as a disciplinary method for Class-D who have committed a non-killable offence or repeated minor disruption (in-roleplay).",
+          "These cells may also be used if a Class-D attempts to escape, is not terminated by choice, and surrenders.",
+          "Any abuse of this privilege will result in strict disciplinary action by the Military Police or the Central Security Command.",
+          "Internal Press Bureau Escort Protocol:",
+          "IPB (Internal Press Bureau) members should only be escorted if a minimum of eight (8) personnel are located within the Class-D Containment Zone. More regulations follow:",
+          "- Site Security Force personnel must attend a minimum of three General Trainings, with 3 Strikes Maximum on each Training to get the Certificate.",
+          "- Site Security Force personnel must have a Bodycamera recording at all times. (BWC:A) with any recording device you can have, Clips work as well.",
+          "- Any Operative escorting a IPB member must be under a Talk only when needed. (Silent unless an answer is needed or a conversation is required), Also do not talk about IPB Meetings & Footages as they have sensitive Informations.",
+          "- Include all public teams on the Escorting, if IPB allows.",
+          "- Alert IPB members of potential threats and risks of heading into areas before proceeding. Example: CDC, Outside, HCZ & BHZ.",
+          "- It is forbidden to go outside, if an IPB member attempts; remind them, do not follow unless it is for an event, or any other authorised purpose.",
+          "- Under no circumstance leave the formation, prioritise IPB safety.",
+          "- On Events, SSF Personnel must follow IPB Protocols such as Not Engage at the event, Do not disturb the RP and do not disturb with the footage the IPB Member is getting (IPB On Events work as semi-oorp to get footage), With the only exceptions at Raids and Riots, IPB on Raid and Riots should be at Breach Shelters.",
+          "It's highly recommended you read the [416 Public Guarding Guide](https://docs.google.com/presentation/d/1NQwwgjraIv8N2Pxn-NJGQ7xaaQV-q91_sjXltUmHuLk/edit?slide=id.p#slide=id.p) before you deploy with an IPB member.",
+          "Site Security Force personnel must also have the [IPB] Certificate role, if you do not have this role; you may not escort any Internal Press Bureau member.",
+          "You must also be within the Internal Press Bureau's internal server as well as roled there."
+        ]
+      },
+      {
+        "id": "ssf-main-sec-22",
+        "heading": "POINT REGULATIONS",
+        "paragraphs": [
+          "- To receive points, you must provide valid proof in your deployment log.",
+          "- Any attempts to cheat the points system will result in penalties and the loss of points.",
+          "- External or extra points may only be given with approval of the Commander.",
+          "- Points multiplier may only be activated with approval of the Commander.",
+          "- In the event of demotions resulting from an MP penalty, points will be removed in accordance with the rank requirements.",
+          "- Adding Points for stuff listed above in the table is the task of HMR and HR."
+        ]
+      },
+      {
+        "id": "ssf-main-sec-26",
+        "heading": "Division Awards",
+        "paragraphs": [
+          "You don't have to be in a specific division to receive a medal from that division. Medals are simply assigned to the division, as they are easier to earn when you are in the right division."
+        ]
+      },
+      {
+        "id": "ssf-main-sec-27",
+        "heading": "Certifications",
+        "paragraphs": [
+          "(At the discretion of Major+) |",
+          "(At discretion of Division leader/Co-leader) |",
+          "(at discretion of CM Lead/Co-Lead) |"
+        ]
+      },
+      {
+        "id": "ssf-main-sec-28",
+        "heading": "CANRK & DETAIN REGULATIONS",
+        "paragraphs": [
+          "CanRK Regulations:",
+          "CanRK is only accessible by the Biohazard Containment Division, External Guarding Division and the Military Police.",
+          "The Biohazard Containment Division (BCD) may use CanRK for any of these reasons:",
+          "Enforcing the Biohazard checkpoint, terminating personnel attempting to infect themselves and anyone posing a biological threat,",
+          "The External Guarding Division (EGD) may use CanRK for any of these reasons:",
+          "Preventing unauthorized civil personnel leaving the site without proper reason(s)",
+          "Terminating personnel that have been marked as Spies or HGoI.",
+          "The Military Polices (MP) CanRK is only permitted for use during warrant deployments.",
+          "Military Police personnel can use their CanRK for Site Security Force personnel attempting to flee arrest, other Foundation Personnel hindering their operations and defence of themself.",
+          "Detain Regulations:",
+          "Detain is accessible to anyone within the Site Security Force that has acquired the rank of Command Sergeant Major and above; before gaining the Detain tool, they must undergo an application and even once they pass they will be on a trial period.",
+          "The External Guarding Division (EGD) is not permitted to deploy with a detain tool.",
+          "Detain can be used to enforce the Frisk-Zone (further information in Protocol Procedures). The Detain tool has to be used in a realistic proximity. Detain sniping is not allowed and should be used preferably in a proximity where you could at the maximum lunge to grab them. Detain can’t be used to arrest anyone unless specified next.",
+          "The Military Polices (MP) Detain tool is only permitted for use during warrant deployments (unless gained via the detain application). They may use the Detain tool solely for the arrest of the designated warrant subject, they should also do the proper Roleplay such as ‘’I would grab the \\#\\# and restrain them.‘’ or ‘’I would grab the \\#\\# pulling them away.‘’.",
+          "##",
+          "GRENADES REGULATIONS:",
+          "Smoke grenades will be given to HS-3+, ~~EGD~~"
+        ]
+      },
+      {
+        "id": "ssf-main-sec-29",
+        "heading": "EVENT HOSTING REGULATIONS",
+        "paragraphs": [
+          "Deployments, Division Deployments, Training(BT, GT, CT, ST), Division Tryouts."
+        ]
+      },
+      {
+        "id": "ssf-main-sec-31",
+        "heading": "Military Police Punishments",
+        "paragraphs": [
+          "1/2/3/4 | Discord Server | Usually handed out alongside another punishment, used for moderate offences |",
+          "Accumulation of 4 strikes,",
+          "Mirror ban |",
+          "Regardless of the reason for your strikes, once four (4) is accumulated you are automatically blacklisted from the Site Security Force.",
+          "Only Military Police Personnel or Central Security Command are permitted to hand out the punishments above.",
+          "Once strike three (3) is accumulated, you are blacklisted from being in the Military Police and being ranked within the Officer Corps (HR).",
+          "If strike two (2) is accumulated within the main 416 server, you are also blacklisted from being in the Military Police and being ranked within the Officer Corps (HR) If your w2 was caused by actions related to SSF, your HR ranking will not be restored following your main server appeal."
+        ]
+      },
+      {
+        "id": "ssf-main-sec-33",
+        "heading": "REINSTATEMENTS REGULATIONS",
+        "paragraphs": [
+          "This section describes the rules for returning to duty of SSF. Regardless of whether your departure from the SSF was due to a 416 or SSF ban or a discharge by your own or Central Security Command request.",
+          "High Ranks Reinstatements:",
+          "Personnel that held a rank between Command Sergeant Major and Commander may be reinstated back to maximum of Sergeant Major. There will be no exceptions of the maximum rank, regardless of previous work that the person performed or had performed before their retirement or force discharge.",
+          "Exception: With the approval of Colonel+, the minimum rank requirement can be changed.",
+          "Division Reinstatements:",
+          "Personnel may be reinstated to the division only if they were previously part of it.",
+          "This can be only done by the division leader himself with approval of the Lieutenant Colonel+.",
+          "With the exception of MP no personnel will be ever reinstated back into MP.",
+          "Other Reinstatements:",
+          "Personnel that held a rank between Cadet and Sergeant Major may be reinstated back to their rank at any time if they request to do so.",
+          "Colonel, Site Security Force | James F. (Creatitionkiller)",
+          "Colonel,",
+          "Site Security Force |"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ssf-cmds",
+    "title": "Commands Handbook",
+    "sections": [
+      {
+        "id": "cmd-sec-1",
+        "heading": "NOTICE FROM “LAMAMADENAZA” (COMMANDER)",
+        "paragraphs": [
+          "THIS DOCUMENT IS SECURED UNDER A SECURITY CLEARANCE-2 (L2) LEVEL CLEARANCE."
+        ]
+      },
+      {
+        "id": "cmd-sec-2",
+        "heading": "COMMANDS: FACES",
+        "paragraphs": [
+          "- Left, Face. - 90° turn to the left.",
+          "- Left, Incline. - 45° turn to the left.",
+          "- Right, Face. - 90° turn to the right.",
+          "- Right, Incline. - 45° turn to the right",
+          "- About, Face. - 180° turn",
+          "- Center, Face. - Face the general direction of the speaker (also known as Centre, Face.)",
+          "- Control, Face. - Track the speaker, broken only by 'Center, Face.' or 'Centre, Face.’ Rotate when the host moves above your character.",
+          "- Lock, Face. - Lock your position. Broken only by an unlock face.",
+          "- Unlock, Face. - Unlock lock face.",
+          "ALWAYS FOLLOW THE GIVEN FORMAT WHEN DOING FACES.",
+          "STANDARD FORMAT: `Direction, Face.`",
+          "[Note: HYP means to hold your position]",
+          "[FREEZE IS INVALID!]",
+          "DUE TO ROBLOX CHAT FILTER, “, FACE.” CAN BE REPLACED WITH “, F.” (both are correct)",
+          "“, I.” ALSO WORKS FOR INCLINE FACE",
+          "HANDBOOK PROPERTY OF SITE SECURITY FORCE"
+        ]
+      },
+      {
+        "id": "cmd-sec-3",
+        "heading": "COMMANDS: GUNS",
+        "paragraphs": [
+          "- Present, Arms. - Equip your weapon. | `[PA` (Equip your primary)",
+          "- Order, Arms. - Unequip your weapon. | `[OA` (Unequip your primary)",
+          "- Aim, [NAME]. - Aim at and follow the target specified. | `[A, [TARGET]` (Aim your gun at [TARGET]; Invalid if you don’t have your gun equipped; If you have no target, aim forward.)",
+          "- Fire. - Fire one shot. | `[F` (Invalid if you are not aiming; Invalid if your primary is not equipped)",
+          "- Fire at will. - Fire until told to cease. | `[FaW`",
+          "- Cease, Fire. - Stop firing. | `[CF`",
+          "- Burst, Fire. - Fire three times. | `[BF`",
+          "- Parade, Fire. - Shoot once 45 degrees into the air. | `[PF` (If aim was ordered before [PF, after you shoot continue aiming at a 45 degree angle.)",
+          "- Empty mag. - Empty your mag. (Shoot your entire mag, but don’t reload. Continue aiming if [A was issued before.)",
+          "- Execute. - Shoot until target is dead. | `[X, [TARGET]`",
+          "- Reload. - Reload. | `[R` (If you were aiming, continue aiming after you reload.)"
+        ]
+      },
+      {
+        "id": "cmd-sec-4",
+        "heading": "FORMATIONS",
+        "paragraphs": [
+          "Formations are commands issued by the host to perform a particular formation around the host (or co-host, depends on the host).",
+          "The time given to perform the formation and any additional condition will and should be mentioned by the host.",
+          "For example: “You will be given considerable time, and then a 5 second down count before the time ends.”",
+          "Grammar Traps are invalid, attendees may follow the command regardless of “.” being used after the commands or not.",
+          "Attendees must stop moving when the command “Hold Your Position.” or “HYP.” or “HYP!” is issued. Any other command such as “Freeze.” or “Hold.” is invalid and must NOT be used by hosts.",
+          "Formations can be delivered in following 3 formats:",
+          "1. Abbreviations: Examples: `[W`, `SFL`, `[B`, etc. (You do not have to use “.” for these.)",
+          "2. Full names: Examples: `Box.`, `Diamond.`, etc. (Use “.”, if you do not use, attendees may choose to follow or not, no strikes must be given.)",
+          "3. Sentences: Examples: `Wedge on me.`, `Form a Single File Line.`, `Perform a Box.`, etc. (Make use of proper grammar while using sentences.)"
+        ]
+      },
+      {
+        "id": "cmd-sec-5",
+        "heading": "FORMATIONS: WEDGE",
+        "paragraphs": [
+          "Everyone must be arms-aligned with the operative in front of you.",
+          "If the amount of operatives during the wedge (not counting the host) is odd, the last operative must go directly behind the host.",
+          "If there is only one attendee, you must wedge on the right.",
+          "ABBREVIATIONS: `[W`"
+        ]
+      },
+      {
+        "id": "cmd-sec-6",
+        "heading": "FORMATIONS: INVERTED WEDGE",
+        "paragraphs": [
+          "Everyone must be arms-aligned with the operative in front of you.",
+          "If the amount of operatives during the inverted wedge (not counting the host) is odd, the last operative must go directly in front of the host.",
+          "If there is only one attendee, you must invert wedge on the right.",
+          "ABBREVIATIONS: `[IW`"
+        ]
+      },
+      {
+        "id": "cmd-sec-7",
+        "heading": "FORMATIONS: INVERTED WING (ECHELON)",
+        "paragraphs": [
+          "ABBREVIATIONS: `[IRW`, `[IRE`, `[ILW`, `[ILE`"
+        ]
+      },
+      {
+        "id": "cmd-sec-8",
+        "heading": "FORMATIONS: WING (ECHELON)",
+        "paragraphs": [
+          "ABBREVIATIONS: `[RW`, `[RE`, `[LW`, `[LE`"
+        ]
+      },
+      {
+        "id": "cmd-sec-9",
+        "heading": "FORMATIONS: BOX",
+        "paragraphs": [
+          "Position 6 is only the 3rd position when there are 3 people in the formation.",
+          "ABBREVIATIONS: `[B`",
+          "Diagram labels: `1, 2, 3, 4, 6/3, 5, 7/8`"
+        ]
+      },
+      {
+        "id": "cmd-sec-10",
+        "heading": "FORMATIONS: VIP BOX",
+        "paragraphs": [
+          "In this formation, you must have your gun out. Try to cover as much as you can while still retaining a cohesive formation.",
+          "ABBREVIATIONS: `[VB`"
+        ]
+      },
+      {
+        "id": "cmd-sec-11",
+        "heading": "FORMATIONS: PRISONER BOX",
+        "paragraphs": [
+          "In this formation, you are to terminate the prisoner if they:",
+          "- Pull out a firearm",
+          "- Pull out a melee weapon",
+          "- Pull out the radio",
+          "- Walk away from their position",
+          "- Pull out a shield",
+          "Only shoot for the items listed here.",
+          "Warning shots are to be given if the host moves from their position, shoot once or twice. Fire at will if they try running away from the formation. If hosts crouch and move, do not shoot, but move along, maintaining formation.",
+          "ABBREVIATIONS: `[PB`"
+        ]
+      },
+      {
+        "id": "cmd-sec-12",
+        "heading": "FORMATIONS: WALLS",
+        "paragraphs": [
+          "Ignore spacing and keep everything as tightly as possible. This means overlapping shoulders. Adjust the wall as the speaker moves.",
+          "ABBREVIATIONS: `[FW`, `[BW`, `[R(W)`, `[L(W)`"
+        ]
+      },
+      {
+        "id": "cmd-sec-13",
+        "heading": "FORMATIONS: DIAMOND",
+        "paragraphs": [
+          "Position 6 is only the 3rd position when there are 3 people in the formation.",
+          "ABBREVIATIONS: `[D`"
+        ]
+      },
+      {
+        "id": "cmd-sec-14",
+        "heading": "FORMATIONS: DOUBLE FILE LINE (DOUBLE COLUMNS)",
+        "paragraphs": [
+          "The first two people on the DFL (standing right behind the host) must do a normal wedge. Everyone behind must use keycard-distance (refer to wedge for more information).",
+          "If the amount of operatives doing the DFL (not counting the host) is odd, the last operative must go in the middle at the end of the columns (still with keycard-distance).",
+          "All SFL commands (Kick, March and Halt) are still usable in this formation.",
+          "When asked to Kick, right and left lines should simultaneously kick, and the person in the end (if odd) should kick after both lines are done.",
+          "ABBREVIATIONS: `DFL`, `DC`"
+        ]
+      },
+      {
+        "id": "cmd-sec-15",
+        "heading": "FORMATIONS: SINGLE FILE LINE (SINGLE COLUMN)",
+        "paragraphs": [
+          "Keycard-distance should be used between everyone in the SFL.",
+          "(When you pull out a keycard, your keycard should not be touching or colliding with the person in front of you)",
+          "The following 3 commands can used in any order, and except \"Halt!\" being dependent on \"Forward, March!\", \"Prepare, Kick!\" and \"Forward, March!\" DO NOT depend on each other.",
+          "- `Prepare, Kick!` - Jump one by one in a wave.",
+          "- `Forward, March!` - Mimic everything the leader does.",
+          "- `Halt!` - Stop where you are, do not move until ordered.",
+          "ABBREVIATIONS: `SFL`, `SC`",
+          "\"Prepare, Kick!\" and \"Forward, March!\" commands can be used individually in one or two chats. Both are valid."
+        ]
+      },
+      {
+        "id": "cmd-sec-16",
+        "heading": "FORMATIONS: DEVIL BREACHING",
+        "paragraphs": [
+          "BREACHER: “?”, “!”, OTHERS: “.”",
+          "SIGNATURES",
+          "- LaMamaDeNaza - Commander",
+          "- etcU_Uc - First Lieutenant",
+          "- bettieblack - Colonel"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ssf-cm",
+    "title": "Combat Medics (CM)",
+    "sections": [
+      {
+        "id": "ssf-cm-sec-1",
+        "heading": "1. Introduction",
+        "paragraphs": [
+          "§1 - Introduction",
+          "The Site Security Force Combat Medic Division is responsible for providing immediate medical assistance to injured Foundation Personnel and allies during deployments, raids, and other combat situations.",
+          "Combat Medic personnel are an essential part of the SSF, as CMs always ensure that injured personnel receive life-saving emergency medical treatment on the battlefield until they can be evacuated.",
+          "This handbook outlines the primary responsibilities, regulations, and some roleplay guides for Combat Medic personnel."
+        ]
+      },
+      {
+        "id": "ssf-cm-sec-2",
+        "heading": "2. Duties & Regulations",
+        "paragraphs": [
+          "§2 - Duties & Regulations",
+          "§2.1 - Duties",
+          "Medical Assistance",
+          "Combat Medics are responsible for treating injured Foundation Personnel and allies during deployments. This includes providing first aid, stabilizing injuries, and assisting personnel who require immediate medical attention.",
+          "Combat Medics should always prioritize medical assistance over combat. CMs are also NOT allowed to do surgery or make vaccines. We are combat medics, not doctors.",
+          "CMs may roleplay assisting personnel. However, this is not suggested during raids or riots as it takes a lot of time, and should only be done for the medal.",
+          "During emergency situations, CM members are to prioritise the treatment and evacuation of wounded personnel. CM members should avoid entering areas where the threat is still present unless immediate medical support is required and there is cover. If the situation requires it, request combative personnel to suppress hostile forces before approaching wounded personnel.",
+          "The safety of the medic is to be considered before moving wounded personnel or when providing treatment. A CM member who becomes incapacitated cannot assist other personnel.",
+          "§2.2 - Regulations",
+          "While deployed, CM members are to provide medical assistance to Foundation personnel and other personnel following the roleplay guide and realistically. FRPs are not tolerated.",
+          "CM members are not primarily combat personnel, so CMs’ goal is not to fight back the enemy, but rather to try to help teammates.",
+          "CM personnel are also to abide by the Code of Laws, Code of Ethics, and Site-416 official rules during deployments, and always use your common sense.",
+          "CMs are not to perform surgery or make vaccines in ANY form unless authorized by personnel with a surgery certification and authorization.",
+          "You are also representing the SSF and also CM by being a part of this division and this department, so you are expected to perform at your very best with excellent professionalism and respect during both on-site and off-site.",
+          "If any of these happen, the individual will be STRICTLY punished by SSF MP and removed from the division.",
+          "§2.3 - IRP Knowledge Limitations",
+          "In roleplay, CM members are trained to provide basic first aid. This includes treating wounds, stabilising personnel until further medical care is available. (Scroll down for Roleplay guide)",
+          "The following items have been given to each SSF Combat Medic personnel:",
+          "> One (1) Medical Aid Bag (medkit)",
+          "> One (1) IFAK",
+          "> Four (4) Tourniquets",
+          "> Two pairs (2) Chest Seals",
+          "> Six (6) Medical Gauze",
+          "> Four (4) Pressure Bandages",
+          "> One (1) Trauma Shears",
+          "> Ten pairs (10) Medical Gloves",
+          "> One (1) Radio",
+          "> One (1) Stretcher",
+          "(And provided weapons/startergears)"
+        ]
+      },
+      {
+        "id": "ssf-cm-sec-3",
+        "heading": "3. Chain-of-Command",
+        "paragraphs": [
+          "§3 - CM Chain-Of-Command",
+          "§3.1 - CM-I/CM-II",
+          "CM-I and CM-II are the Leader and the Co-Leader(s) of the CM division (usually referred to as CM HC/CM High Commands). They are responsible for overseeing the entire division, managing the documents, and handling public affairs. They mainly work with CM-IIIs.",
+          "A CM-III may be a CM-II once approved by the CM-I/CM-II council. Any CM-II could be CM-I once approved by the previous leader and approval from the CSC. There may be a maximum of 1 CM-I, 2 CM-II, and a minimum of 1 CM-I, 1 CM-II.",
+          "§3.2 - CM-III",
+          "CM-III are the High-ranking personnel of the CM division. Tasked with supervising lower-ranking personnel, they are individuals with exceptional skills in leadership, active and overall dedication within the division.",
+          "CM-III may be given to any CM-IV with the mainforce rank of Sergeant Major or higher once approved by the CM HC.",
+          "§3.3 - CM-IV",
+          "CM-IV is the rank assigned to the majority of CM personnel upon joining the division. They are the backbone of the CM; they are deployed during raids, riots, or breaches, while also serving as the primary combat medical personnel on-site."
+        ]
+      },
+      {
+        "id": "ssf-cm-sec-4",
+        "heading": "4. Medical Roleplay Guides",
+        "paragraphs": [
+          "§4 - Medical Roleplay Guides",
+          "§4.1 - Approaching the Casualty",
+          "Firstly, make sure the area is safe before approaching the injured personnel. If necessary, request cover or suppression from other Combatives. Always prioritize your own safety. If you are killed, you will no longer be able to assist your teammates.",
+          "Once you have safely approached the casualty, move them behind cover if possible. Avoid treating personnel in exposed areas.",
+          "§4.2 - Basic Medical Roleplay",
+          "The following are examples of common wounds and their corresponding roleplay procedures.",
+          "§4.2.A - Bullet Wounds and Bleeding",
+          "When treating a casualty with a bullet wound, firstly observe the location and severity of the injury.",
+          "Example first aid roleplay:",
+          "- Inspects the casualty's wound for signs of bleeding. -",
+          "- Take a dressing from the medical aid bag. -",
+          "- Applies the dressing to the wound. -",
+          "- Secures the dressing in place. -",
+          "For severe bleeding, you may roleplay applying a tourniquet or other appropriate medical supplies. You also may request assistance from another Combat Medic if the situation requires it.",
+          "§4.2.B - Chest Wounds",
+          "For casualties with chest wounds, inspect the affected area and determine whether additional medical personnel are required.",
+          "Example first aid roleplay:",
+          "- Inspects the casualty's chest for visible injuries. -",
+          "- Take a Chest Seal from the medical aid bag. -",
+          "- Applies the Chest Seal to the affected area. -",
+          "Same as Bullet Wounds and Bleeding, you may also request assistance from another Combat Medic if the situation requires it.",
+          "§4.2.C - Injured Limb",
+          "Example roleplay:",
+          "- Inspects the person's injured limb. -",
+          "- Take out a splint from the medical aid bag. -",
+          "- Carefully stabilizes the injured limb. -",
+          "§4.2.D - Notes",
+          "Remember, your responsibility is to provide immediate, life-saving assistance and stabilize the casualty, not to provide complete medical treatment. So DO NOT perform surgery.",
+          "If you would like to explore more roleplay guides for other specific injuries, then you could view this page; it contains a lot of guides for different injuries treatment:  [https://tccc.org.ua/en/collection/combat-medic-corpsman-course](https://tccc.org.ua/en/collection/combat-medic-corpsman-course)",
+          "§4.3 - Evacuation and Medical Reporting",
+          "After completing first aid, move the casualty to a safe location, such as outside the battlefield if possible. Then, contact MD/AMI personnel through the radio and provide a MIST Report.",
+          "What is a MIST report…?",
+          "MIST is used by Emergency Medical Services (EMS) to quickly communicate important information about a casualty to medical personnel.",
+          "-  M: Mechanism of Injury: How the casualty was injured, e.g., a bullet wound to the foot.",
+          "- I: Injuries Found: The injuries identified, e.g., heavy bleeding.",
+          "- S: Signs or Symptoms: The casualty's condition, e.g., a weak pulse.",
+          "- T: Treatment Given: The first aid provided, e.g., a tourniquet applied.",
+          "The report may be given briefly when contacting through your radio. The most important thing is to provide your location as precisely as possible.",
+          "Once MD/AMI personnel arrive and take over the casualty, you may return to the battlefield and assist other injured personnel."
+        ]
+      },
+      {
+        "id": "ssf-cm-sec-5",
+        "heading": "5. Signatures",
+        "paragraphs": [
+          "§5 - Signatures"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ssf-bcd",
+    "title": "Biohazard (BCD)",
+    "sections": [
+      {
+        "id": "ssf-bcd-sec-1",
+        "heading": "§1 - Introduction",
+        "paragraphs": [
+          "The Site Security Force Biohazard Containment Division (BCD) is an SSF Division primarily tasked with guarding and running the checkpoint at the Biohazard Zone (BHZ), as well as escorting of tests that involve SCPs contained there.",
+          "This document aims to detail the primary responsibilities, procedures, and regulations that are relevant to BCD members in the course of their duties. You do not need to learn the contents of this handbook; instead, just keep it open on a second monitor or a window in the background for quick reference when needed."
+        ]
+      },
+      {
+        "id": "ssf-bcd-sec-2",
+        "heading": "§2 - BCD Duties",
+        "paragraphs": [
+          "§2A - Standard Duties",
+          "§2A.1 - Moving to BHZ",
+          "While deployed, BCD members are to make their way to BHZ, which is within Sector-3. At the Sector-3 Checkpoint, BCD has autopass.",
+          "§2A.2 - Checkpoint Management",
+          "Lambda-88 maintains checkpoint authority. If Lambda-88 is not at a checkpoint, BCD will assume checkpoint authority. BHZ Checkpoint should always be BCD's primary priority. For the full regulations for checkpoint management, see §4. There is no limit on the number of BCD personnel who can staff the BHZ checkpoint, although it is recommended that no more than two should staff it. BCD personnel with can-RK or detain are to take priority for checkpoint management (see §4.5 for regulations).",
+          "§2A.3 - BHZ Patrols",
+          "The secondary priority of BCD is BHZ patrols. Should the checkpoint be suitably staffed, BCD members may patrol all of BHZ, including outer CCs. BCD members are to report any abnormalities or suspicious behavior on the radio while on patrol.",
+          "Patrolling BCD members are recommended to carry out patrols in coordination with members of Beta-7, in order to include public teams, and give them a taster of BCD duties.",
+          "§2A.4 - Test Escorting",
+          "Should more than one BCD member be online, all but one member of BCD should cease any previous duties and escort any tests should they come to BHZ, unless more BCD are present than the number of Class-Ds + 1, in which case, only the number of Class-Ds + 1 need to escort. BCD members are to replace any previous escort not equipped for biohazards. Once the test is over, these BCD members may return to their previous duties.",
+          "While escorting for testing, it is vital to note that instances of biohazardous SCPs that are no longer in a test are to be terminated. Additionally, BCD members are reminded to decontaminate (§5B.3) all personnel coming in or out of CC airlocks.",
+          "§2B - Emergency Duties",
+          "§2B.1 - Emergency Duty Notes",
+          "These protocols are internal only and are to inform BCD response. When communicating a protocol change, please radio it to BCD only. Don’t bother trying to remember these; just refer to this when you need to initiate and respond to them. In emergency situations, please give deference to E.T.T.R.A. C.B.R.N. and their protocols.",
+          "§2B.2 - Emergency Duty Protocols",
+          "I) Protocol B0 \"All Clear”",
+          "- [INITIATION] Protocol B0 may be initiated by any BCD member, should there be no biohazardous threat to the Site.",
+          "- [RESPONSE] BCD operatives are to carry out their normal duties.",
+          "II) Protocol B1 \"Primary Cordon Relocation”",
+          "- [INITIATION] Protocol B1 may be initiated by any BCD member, should BHZ be overrun by a biohazardous threat.",
+          "- [RESPONSE] BCD operatives are to form a cordon at a choke point close to, but not directly in, the area in which the biohazardous threat is found. This cordon must completely seal off the area in which the threat is located. BCD operatives are then to maintain this cordon, while biohazard units attempt to respond to the threat itself.",
+          "- [RESPONSE] The cordon can be moved, should the area with the threat become smaller or larger, and the new cordon meets the standards listed above.",
+          "- [RESPONSE] This process is to be continued until the cordon is formed at BHZ checkpoint, at which point BCD operatives are to sweep BHZ, along with ETTRA CBRN and Beta-7. Once BHZ is secure, Protocol B0 can be initiated.",
+          "- [NOTE] BCD operatives are to give deference to E.T.T.R.A. C.B.R.N. in this Protocol.",
+          "III) Protocol B2 “External Secondary Cordon”",
+          "- [INITIATION] Protocol B2 may be initiated by any BCD member, should a location outside of BHZ be designated a biohazardous threat.",
+          "- [RESPONSE] BCD operatives are to form a cordon around the threat, keeping in mind courses of action should the threat expand in size.",
+          "- [RESPONSE] The cordon can be moved, should the area with the threat become smaller or larger, and the new cordon meets the standards listed above.",
+          "- [RESPONSE] Should the threat be terminated, BCD must decontaminate the area with the extinguisher, and then protocol B0 may be initiated, and BCD operatives are to return to BHZ. Should the threat require transportation to BHZ, BCD operatives may assist in this.",
+          "- [NOTE] BCD operatives are to give deference to E.T.T.R.A. C.B.R.N. in this Protocol.",
+          "IV) Protocol BX \"Emergency Quarantine Zone”",
+          "- [INITIATION] Protocol BX may be initiated by any BCD member, should a large proportion of the Site be overrun with a biohazardous threat, or should this occur imminently.",
+          "- [RESPONSE] BCD operatives are to form a cordon just outside of the blast shelter entrance. All personnel attempting to enter must be decontaminated using the extinguisher. All infected personnel are to be terminated.",
+          "- [RESPONSE] Should the nuclear contingency be activated, BCD members are to retreat inside the shelter as the door closes. No further personnel may be admitted once this has occurred.",
+          "- [RESPONSE] Should the threat minimise in size, protocols B2 or B1 are to be initiated accordingly.",
+          "- [NOTE] BCD operatives are to give deference to E.T.T.R.A. C.B.R.N. in this Protocol."
+        ]
+      },
+      {
+        "id": "ssf-bcd-sec-3",
+        "heading": "§3 - BCD Chain-Of-Command",
+        "paragraphs": [
+          "§3.1 - BCD-II/I",
+          "BCD High Command is a designation given to the Lead and Co-Lead(s) of BCD (also referred to as BCD-I/II). BCD HC are responsible for large-scale leadership, creation of BCD regulations, and coordination of BCD with external bodies.",
+          "BCD HC may be granted to any BCD HR once approved by the BCD lead and Central Security Command. There may be a maximum of 3 (1 lead, 2 co-leads) and a minimum of 2 (1 lead, 1 co-lead) BCD HC.",
+          "§3.2 - BCD-III",
+          "BCD High-Rank (also referred to as BCD-III) is a designation given to the Executive Officers of BCD. They host BCD deployments, coordinate small-scale efforts, and interact with BCD LRs and MRs.",
+          "BCD HR may be given to any BCD MR with the rank of Sergeant First Class or higher once approved by BCD HC, with a 2-4 week trial period.  BCD-III with CanRK may supervise trial CanRK, should they have full BCD CanRK certification.",
+          "§3.4 - BCD-IV",
+          "BCD Low-Rank (also known as BCD-IV) is a designation given to the majority of BCD operatives. They act as the backbone of BCD, performing BHZ and emergency procedures. BCD LR and all ranks above it may self-deploy.",
+          "BCD LR is given after a Trainee has attended a Supervised Deployment by a BCD-III+.",
+          "§3.5 - BCD-V (In training)",
+          "BCD Trainee is a designation given to BCD staff who require training before they can self-deploy.",
+          "THEY MAY NOT SELF-DEPLOY.",
+          "BCD Trainee is granted after successful completion of the BCD application."
+        ]
+      },
+      {
+        "id": "ssf-bcd-sec-4",
+        "heading": "§4 - Checkpoint Management Procedures",
+        "paragraphs": [
+          "§4.1 - Checkpoint Management Procedures Overview",
+          "While stationed at a checkpoint, BCD members are to check that all personnel who do not have autopass have a valid reason for entry and ensure that inspections or maintenance are safe, or tests are safe and ethical.",
+          "§4.2 - Combative Personnel Procedures",
+          "I) Combative units who are unequipped for biohazards (ie., do not have gas masks) should not be let through unless their entrance to BHZ is considered necessary. If the BCD operatives managing the checkpoint do not have detain or can-RK, detain or RK support is considered necessary. Escorting tests or personnel is considered unnecessary, although in certain cases, a reduced number of escorts for important personnel may be admitted, should they not enter any inner CCs and are escorted by Beta-7, ETTRA CBRN, or BCD operatives.",
+          "II) Combative units who do not primarily deal with biohazards, but are equipped for them, and have at least Level-2 Clearance (eg. B1 with gas masks), may reinforce existing forces at BHZ, should it be understaffed, though BCD members, Beta-7, RP VBU or ETTRA CBRN take priority over them. An unlimited number of these may be passed to escort tests or personnel. In emergency scenarios, these units are granted autopass.",
+          "III) Units listed as autopass-eligible in §4.4 are to be granted autopass.",
+          "§4.3 - Civil Personnel Procedures",
+          "I) Units performing maintenance (MCA) or maintenance-related inspections (MCA or ASC RCD) are to be allowed to pass, should their proposed inspection/maintenance be safe, and they are escorted by at least one BCD member, Beta-7, or ETTRA CBRN. They are to be denied access during Codes: Yellow, Orange, Red, and Black. A keycard of at least Level-1 is required for this.",
+          "II) Units performing tests (ScD, DRI, GoI Research Divisions) are allowed to proceed should their test be safe, ethical, and have a valid and clear hypothesis. GoI Research Divisions are additionally bound by Special Procedures (see §4.4). Should a test already be happening at the same SCP the researcher wants to perform a test on, they are to be temporarily held at checkpoint until the previous test has concluded. They are to be denied access during Codes: Yellow, Orange, Red, and Black. A keycard of at least Level-2 is required for this.",
+          "Note: no more than 2 Class-Ds per test are allowed for biohazardous SCPs.",
+          "Also note: an escort of at least one BCD member, Beta-7, or ETTRA CBRN per Class-D should be maintained.",
+          "Refer to: [Code of Ethics](https://docs.google.com/document/d/13lQdHF9zsrnRH9--dkgfWU8Cj7pRiUSZYVOzKaOZDG8/edit?usp=sharing)",
+          "III) EC, Omega-1, ICA, and B1 members may enter should they be performing CoE (EC, O-1) or CoL (ICA, B1) sweeps or inspections.",
+          "§4.4 - Automatic & Special Procedures",
+          "§4.5 - Can-RK & Detain regulations",
+          "All BCD units with access to detain or can-RK are to use the following warning criteria only:",
+          "I) You are to detain bypassers and give them a warning. Should you not have detain, use can-RK and give a single warning shot. Should they continue even while being shot, you may kill them. If they are just unsure about procedures, explain these to them or direct them to the rules board.",
+          "II) If they do it again, should you have can-RK, you may terminate them. If you do not have can-RK, call a mod to deal with them.",
+          "III) Should they continue, please call a mod or open a User Report ticket in [\\#ticket-support](https://discord.com/channels/1331497708380225566/1331894216908996748).",
+          "§4.5 - Can-RK & Detain applications",
+          "I) Can-RK may be applied for by any BCD MR+ using this application. Having SRS Can-RK does not give you Can-RK while deployed as BCD, nor does BCD Can-RK give you Can-RK while deployed as SRS; both require their respective applications to be completed. You must have three hours total time of RK supervision to pass trial.",
+          "III) Detain may be applied for any Command Sergeant Major or higher, regardless of division, using [this application](https://docs.google.com/forms/d/e/1FAIpQLSefOOBBaQWNZXkN7npb3POUdYScPcHjHydpwxIYlPaGH4-52Q/viewform?usp=dialog)."
+        ]
+      },
+      {
+        "id": "ssf-bcd-sec-5",
+        "heading": "§5 - Miscellaneous",
+        "paragraphs": [
+          "§5A - Internal Punishments",
+          "§5A.1 - Reservation of Rights",
+          "I) BCD punishments may be allocated alongside MP action for the same incident.",
+          "II) BCD HR reserves the right to issue strikes to anyone in BCD for violating stated regulations inside of this manual, the Security Guidelines section of the [Site Security Force Handbook](https://trello.com/b/N1brFaGp/ssf-operations-manual), or the [Site-416 Manual of Operations](https://docs.google.com/document/u/0/d/1zw_AT20qeBRCJ2gd9eXsFW_JohobhE0Nvfh9Q-4tCYA/edit).",
+          "III) BCD HC reserves the right to issue strikes to any BCD members for incidents that do not directly violate any of these.",
+          "IV) Multiple strikes may be issued for one incident, depending on its nature and severity.",
+          "V) BCD strikes are independent of SSF MP strikes and are handled separately. Receiving a strike within the BCD does not automatically result in an SSF MP strike. BCD strikes are issued exclusively for violations of BCD regulations, procedures, or conduct standards.",
+          "§5A.2 - Strikes System",
+          "- Removal from BCD HR if applicable | - 7 day BCD deployment suspension - Any additional internal punishment deemed suitable by BCD HC | - Division removal (appealable) - ON SECOND INSTANCE: Division removal (unappealable) |",
+          "§5B - Equipment",
+          "§5B.1 - Equipment Overview",
+          "The BCD is equipped with various tools to achieve its goals. This section intends to explain the details of operation and use cases of the most important of these.",
+          "§5B.2 - Keycard Clearance",
+          "BCD Operatives ranked Private - Command Sergeant Major are granted RESTRICTED Physical and Informational Level-3 clearance. This clearance gives access to BHZ areas that are locked behind L3, as well as L3 access to files related to biohazardous SCPs, but otherwise functions as an L2 keycard. Any abuse of this access will lead to harsh punishments on both the BCD and MP side. For those ranked Junior Officer and higher, keycard access is the same as you would have on mainforce.",
+          "§5B.3 - Extinguisher",
+          "While it does not actually function as a fire extinguisher IRP, the extinguisher is a vital tool for BCD. When inside any decontamination airlocks, those passing through them must be thoroughly sprayed down with it to decontaminate them of any potential pathogens, anomalous or not.",
+          "§5B.4 - Weapons Systems",
+          "I) BCD members ranked at least Sergeant are allocated the SPAS-12 Semi-Automatic/Pump-Action Shotgun, for single targets in close-quarters environments.",
+          "II) BCD members who are LR are also allocated the Sig Sauer MPX (SMG9X) Fully-Automatic Submachine Gun, for use with multiple targets or over moderate distances. However, BCD members who are ranked at least Sergeant+ have access to the BP-556.",
+          "III) Even though/if you have access to them, BCD members who are not Sergeant+ should NEVER use the BP-556 or any other guns not previously listed while deployed as BCD. To prevent this, it is recommended to place these in your backpack to minimise the risk of accidents.",
+          "§5C - Activity Requirements",
+          "I) BCD members are expected to deploy for at least two hours a month while not on LoA (Leave of Absence) or RoA (Reduction of Activity). Both LoA and RoA requests can be submitted through Trident using the /leave manage command. Please use them through Trident, as otherwise your LoA will not be noted on monthly activity checks. Checks will occur on the 1st of every month and will not apply unless you have been a BCD member for the whole month. Those who fail quota will be pinged in [\\#bcd-annoucements](https://discord.com/channels/1345534736923103345/1498465425531473940).",
+          "II) Failing to meet this quota will lead to an activity strike. Accumulation of three strikes will lead to removal from BCD, which is non-permanent, but will require a 2-week wait before you may apply again.",
+          "§5D - Signatures"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ssf-egd",
+    "title": "External Guarding (EGD)",
+    "sections": [
+      {
+        "id": "ssf-egd-sec-1",
+        "heading": "1.0 - Introduction",
+        "paragraphs": [
+          "The external Guarding Division within the Site Security Force is the counterpart to the main Security Division; while they work inside, the EGD works on the exterior of the facility. Their primary focus is providing security on external Foundation property, reporting any suspicious activity, and surveilling the neutral territory outside of the facility.",
+          "This document aims to detail the primary responsibilities, procedures, and regulations that are relevant to the External Guarding Division members in the course of their duties. This handbook should be well revised and regularly revisited by anyone within the External Guarding Division or anyone who wishes to apply."
+        ]
+      },
+      {
+        "id": "ssf-egd-sec-2",
+        "heading": "2.0 - External Guarding Division Duties",
+        "paragraphs": [
+          "###",
+          "2.1 - Primary Duties:",
+          "2.1.1 | Securing external foundation property; this consists of all of the Gate A external area, the Gate B access doors, as well as the external area attached to the facility.",
+          "2.1.2 | Surveilling the outside area for any suspicious activity. This may be combatants roaming the tree lines, which haven’t alerted the rest of the site, Foundation Personnel leaving the facility grounds to head into the forest without proper authorization or motion detectors persistently being set off."
+        ]
+      },
+      {
+        "id": "ssf-egd-sec-3",
+        "heading": "2.2 - Secondary Duties",
+        "paragraphs": [
+          "2.2.1 | Preventing unauthorized civil personnel leaving the site without proper reason(s); or attempting to smuggle or conceal an unauthorized object with them.",
+          "2.2.2 | Intercepting suspicious persons who attempt to enter the facility, alone or an unknown group without proper identification or prior authorization from the proper parties.",
+          "2.2.3 | Driving vehicles - authorized personnel are responsible for operating and driving facility vehicles, including transport and patrol vehicles, ensuring safe and proper vehicle handling.",
+          "Personnel must possess a valid HMR+ certification to be authorized to drive.",
+          "2.2.4 | Helicopter pilots - authorized personnel are responsible for operating and piloting facility helicopters, ensuring safe flight operations and compliance with established aviation procedures.",
+          "Personnel must possess a valid HR+ certification to be authorized to pilot helicopters."
+        ]
+      },
+      {
+        "id": "ssf-egd-sec-4",
+        "heading": "3.0 - Forest Patrol Requirements",
+        "paragraphs": [
+          "The External Guarding Division is permitted to leave Foundation territory if one or more of these factors are active:",
+          "- Unidentified combatants have been spotted on the treeline",
+          "- Multiple unknown heat signatures have been detected",
+          "- Motion detectors have been persistently activated from unknown causes",
+          "- A hostile incursion is under suspicion or is currently active",
+          "- An SCP or unidentified threat has been reported",
+          "- Hostile Spies or rogue personnel have absconded into neutral territory.",
+          "- A patrol hasn’t been done in the last 1 hour (60 minutes)",
+          "Even if one of these factors is active, there still needs to be a minimum of four (4) EGD members online - three to patrol and one to stay posted at the entrance gate."
+        ]
+      },
+      {
+        "id": "ssf-egd-sec-5",
+        "heading": "4.0 - Entry process",
+        "paragraphs": [
+          "To join the External Guarding Division, a two-step process must be completed; an application must be submitted. The application can be found here: [application-forms - Site Security Force](https://discord.com/channels/1345534736923103345/1483260436517490778) once an application has been read, if the applicant passes, they must then undergo a combat selection to see if they have the combat expectations required for the External Guarding Division.",
+          "Once an applicant passes they will be considered a conditional member and will receive a ping in EGD [events](https://discord.com/channels/1345534736923103345/1572899867028750386) when the mandatory combat evaluation is being hosted."
+        ]
+      },
+      {
+        "id": "ssf-egd-sec-6",
+        "heading": "5.0 - Deployment Regulations",
+        "paragraphs": [
+          "External Guarding Division members may not deploy before attending a combat evaluation. Only at this point are they considered a fully fledged member of the division and able to deploy.",
+          "Low ranks of this division are unable to self-deploy (Lance Corporal - Corporal) unless accompanied by an appropriate Non-Commissioned Officer. All Non-Commissioned Officers and above can self-deploy (Sergeant+)",
+          "Conditional members of the EGD division (before their mandatory combat evaluation) may only deploy with permission from Central Security Command (CSC) for appropriate events."
+        ]
+      },
+      {
+        "id": "ssf-egd-sec-7",
+        "heading": "6.0 Weapons And Roleplay Items",
+        "paragraphs": [
+          "+ CanRK after passing an EGD CanRK application. |",
+          "+ CanRK after passing an EGD CanRK application. |",
+          "+ CanRK after passing an EGD CanRK application. |",
+          "- T2 Armor: LR: 120HP, MR: 140HP, HR/HC: 160HP",
+          "- CSM+ - Detain not allowed in this division.",
+          "All EGD members are in-roleplay equipped with:",
+          "- IFAK - Individual First Aid Kit - Contains tourniquet, bandages, basic first aid gear.",
+          "- PDA - Motion Sensors Alerts and GPS Map.",
+          "- Zipcuffs - Disposable restraints used for temporarily securing individuals.",
+          "- Light Blue Chemlights - Used for identification, signaling, and temporary illumination."
+        ]
+      },
+      {
+        "id": "ssf-egd-sec-8",
+        "heading": "7.0 - Physical & Info Clearances",
+        "paragraphs": [
+          "\\Major is not included in the HR category; it follows the same clearance as HC.*",
+          "##",
+          "8.0 - RK Regulations:",
+          "The External Guarding Division may only terminate Foundation Personnel in these circumstances:",
+          "- Last resort in unauthorized Foundation Personnel attempting to exit the facility.",
+          "- Foundation Personnel attempting to smuggle or conceal unauthorized SCPs or objects outside of the facility.",
+          "The External Guarding Division must attempt to use non-lethal measures before termination.",
+          "They may attempt to negotiate, restrain, or use warning shots, although a form of non-lethal measure must be used first.",
+          "EGD members may use RK immediately only if it would cause severe issues or major consequences for the facility."
+        ]
+      },
+      {
+        "id": "ssf-egd-sec-9",
+        "heading": "9.0 - Signatures",
+        "paragraphs": [
+          "Colonel, Site Security Force | James F. (Creatitionkiller)",
+          "Colonel,",
+          "Site Security Force |"
+        ]
+      }
+    ]
+  }
+]

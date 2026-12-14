@@ -1,0 +1,401 @@
+[
+  {
+    "id": "I",
+    "title": "I. General Information",
+    "shortTitle": "General Information",
+    "subsections": [
+      {
+        "id": "I-1",
+        "heading": "§ A. PURPOSE",
+        "paragraphs": [
+          "The Develon Research Institute serves as the Foundation's primary research and analytical division, tasked with the comprehensive study, documentation, and understanding of anomalous objects, entities, and phenomena under Foundation custody. Personnel assigned to the Institute are responsible for conducting controlled experiments, maintaining detailed research logs, analyzing anomalous properties and behaviors, and developing containment protocols based on empirical findings. All research activities must align with Foundation directives and contribute to the overarching goal of securing, containing, and protecting humanity from anomalous threats."
+        ]
+      },
+      {
+        "id": "I-2",
+        "heading": "§ B. MAINTENANCE",
+        "paragraphs": [
+          "This handbook represents the current policies, procedures, and regulations governing Develon Research Institute operations. Updates are issued through official channels and become effective immediately upon distribution unless otherwise specified. All personnel are required to familiarize themselves with revisions within seventy-two (72) hours of notification, and failure to comply with updated regulations will be treated as a disciplinary matter. Previous versions of this handbook are considered obsolete and should not be referenced for operational guidance.",
+          "\\[ REST OF PAGE LEFT INTENTIONALLY BLANK \\]"
+        ]
+      },
+      {
+        "id": "I-3",
+        "heading": "§ C. DEPARTMENT STRUCTURE",
+        "paragraphs": []
+      },
+      {
+        "id": "I-4",
+        "heading": "| -1. CENTRAL COMMAND",
+        "paragraphs": [
+          "|- OVERSEER OF RESEARCH - 1 POSITION",
+          "The Overseer of Research directs the department as a whole, establishing long-term objectives and ensuring all personnel work toward them. This position has the authority to select research partnerships, allocate resources, and determine project priorities. Above all, the Overseer safeguards the accuracy, reliability, and integrity of all scientific data collected.",
+          "|- DIRECTOR OF OPERATIONS - 1 POSITION",
+          "The Director of Operations serves as the second-in-command of the Develon Research Institute, ensuring smooth day-to-day operations and continuity of leadership. They act as the primary liaison between researchers and central command, coordinating cross-departmental initiatives and stepping in to support the Overseer during emergencies or critical oversight gaps.",
+          "|- ASSISTANT DIRECTOR - 2 POSITIONS",
+          "Assistant Directors provide direct operational support to the Overseer and Director, managing administrative coordination, personnel scheduling, and internal communications. They serve as the bridge between central command and departmental managers, ensuring directives are properly communicated and executed throughout the organization."
+        ]
+      },
+      {
+        "id": "I-5",
+        "heading": "|- 2. HIGH RANKS",
+        "paragraphs": [
+          "|- COUNCIL OF RESEARCH - 4 POSITIONS",
+          "The Council of Research provides expert oversight and ethical review of all active research projects. Members evaluate research proposals, monitor experimental protocols, and ensure all work aligns with scientific standards, institutional ethics, and the department's core mission to advance knowledge responsibly.",
+          "|- RESEARCH EXECUTIVE - 3 POSITIONS",
+          "Research Executive leads major research divisions, overseeing multiple project teams and ensuring strategic alignment with institutional goals. They manage resource allocation within their divisions, approve experimental designs, coordinate with external partners, and report progress directly to central command.",
+          "|- RESEARCH MANAGER - 4 POSITIONS",
+          "Research Managers supervise individual research teams, coordinating day-to-day activities across multiple projects. They review data collection methods, manage team workflows, ensure compliance with safety protocols, and serve as the primary point of contact between researchers and executive management."
+        ]
+      },
+      {
+        "id": "I-6",
+        "heading": "|- 3. MEDIUM RANKS",
+        "paragraphs": [
+          "|- HEAD RESEARCHER - 10 POSITIONS",
+          "Head Researchers lead specific research projects from conception through completion. They design experimental protocols, mentor junior staff, analyze results, author publications, and present findings. Head Researchers hold advanced degrees and extensive field experience, making them subject matter experts in their domains.",
+          "|- CHIEF RESEARCHER - 20 POSITIONS",
+          "Chief Researchers oversee critical development initiatives and technological advancement within the institute. They lead innovation teams, establish development standards, coordinate cross-functional projects, and ensure that research applications are translated into practical implementations. Chief Developers bridge the gap between theoretical research and real-world application.",
+          "|- LEAD RESEARCHER - INF POSITIONS",
+          "Lead Researchers direct focused research initiatives within specialized domains. They manage research teams, design comprehensive experimental frameworks, secure project funding, and collaborate with other departments to integrate findings. Lead Researchers possess deep expertise in their fields and mentor staff toward excellence.",
+          "|- SENIOR RESEARCHER - INF POSITIONS",
+          "Senior Researchers implement advanced technical solutions and optimize research processes. They develop specialized tools, maintain critical systems, troubleshoot complex technical issues, and train staff on new technologies. Senior Developers ensure that the institute's technical infrastructure supports cutting-edge research."
+        ]
+      },
+      {
+        "id": "I-7",
+        "heading": "|- 4. LOW RANKS",
+        "paragraphs": [
+          "|- RESEARCHER- INF POSITIONS",
+          "Researchers execute standard experimental protocols, maintain accurate laboratory records, and assist in data collection and preliminary analysis. They work under direct supervision while developing technical skills and knowledge of research methodologies.",
+          "|- APPRENTICE RESEARCHER - INF POSITIONS",
+          "Apprentice Researchers receive hands-on training in research techniques and institutional procedures. They assist experienced staff with experiments, learn equipment operation, maintain laboratory spaces, and complete assigned educational modules to build foundational competencies.",
+          "|- JUNIOR RESEARCHER - INF POSITIONS",
+          "Junior Researchers are entry-level scientists learning core research skills through supervised work. They perform routine tasks, prepare materials, document observations, and participate in team meetings to understand how research projects progress from planning to publication.",
+          "|- INTERN - INF POSITIONS",
+          "Interns are temporary positions for students or recent graduates, gaining practical research experience. They observe procedures, assist with basic tasks, attend training sessions, and learn about career paths within the research institute while contributing to departmental operations."
+        ]
+      },
+      {
+        "id": "I-8",
+        "heading": "§ D. PROMOTION SYSTEM - Requirements to reach said rank",
+        "paragraphs": [
+          "You may only use one test per promotion",
+          "High Ranks",
+          "|- COUNCIL OF RESEARCH - Handpick.",
+          "|- RESEARCH EXECUTIVE - Handpick.",
+          "|- RESEARCH MANAGER - Handpick.",
+          "Middle Rank",
+          "|- HEAD RESEARCHER - Handpick.",
+          "|- CHIEF RESEARCHER - 4 days total of time deployed, a minimum of 7 tests conducted, host 2 seminars, and be on the server for 1 week or more.",
+          "|- LEAD RESEARCHER - 2 days total of time deployed, conduct a test on a level 3 or 4 anomaly whilst supervised by a higher rank, host a seminar, and be on the server for 4 days.",
+          "|- SENIOR RESEARCHER - Pass the MR application.",
+          "Low Rank",
+          "|- RESEARCHER - 12 hours total time deployed and conduct a test on a level-2 anomaly whilst supervised by an HLR+ (High-low rank).",
+          "|- APPRENTICE RESEARCHER - 6 hours total time deployed and conduct a test on a level 1 anomaly whilst supervised by an HLR+.",
+          "|- JUNIOR RESEARCHER - 2 hours total of time deployed and watch/assist in a test being conducted.",
+          "|- INTERN - Pass entry application."
+        ]
+      },
+      {
+        "id": "I-9",
+        "heading": "§ E. ACCESS CLEARANCE",
+        "paragraphs": [
+          "|- ACCESS CLEARANCE 5 (AC-5) | Overseer - Assistant Director",
+          "Highest possible clearance. Grants full, unrestricted access to any anomaly currently cataloged or under containment, including experimental chambers, restricted archives, and high-risk research zones. Personnel with this designation may authorize cross-testing, review redacted incident files, and supervise projects that involve unstable, unclassified, or newly discovered entities. This level is assigned only to the high command of the Develon Research Institute, whose role is to direct long-term research strategy, enforce safety protocols, and make final decisions on matters affecting the research department.",
+          "|- ACCESS CLEARANCE 4 (AC-4) | Council of Research - Research Manager",
+          "High-level clearance. Provides broad access to most contained anomalies, restricted research archives, classified reports, and advanced testing sectors. Personnel at this level may oversee major research projects, approve limited cross-testing, and review sensitive operational data that is withheld from lower tiers. Clearance 4 is granted to the high ranks within the Develon Research Institute whose responsibilities involve coordinating large-scale studies, ensuring protocol compliance, and supporting directives issued by high command.",
+          "|- ACCESS CLEARANCE 3 (AC-3) | HEAD - LEAD RESEARCHER",
+          "Mid-level research clearance. Allows access to a wide range of contained anomalies, standard restricted archives, and most non-critical experimental sectors. Personnel with this level can conduct independent studies, request supervised testing with higher-risk entities, and review operational documents relevant to their department. Clearance 3 is typically assigned to experienced researchers and field specialists within the Develon Research Institute who have demonstrated reliability, protocol awareness, and the ability to handle sensitive information without direct oversight.",
+          "|- ACCESS CLEARANCE 2 (AC-2) | SENIOR RESEARCHER - RESEARCHER",
+          "Basic restricted clearance. Permits access to low-risk anomalies, standard research archives, and routine testing areas under supervision. Personnel at this level can assist in experiments, handle non-sensitive documentation, and support ongoing projects within their department. Clearance 2 is given to members at the Develon Research Institute who have shown consistent adherence to safety procedures and are trusted with limited classified information.",
+          "|- ACCESS CLEARANCE 1 (AC-1) | APPRENTICE RESEARCHER - INTERN",
+          "Entry-level clearance. Grants access to general research areas, non-sensitive documentation, and basic anomaly handling protocols. Personnel with this level may assist senior staff, observe approved experiments, and perform routine tasks that do not involve direct exposure to classified materials or hazardous entities. Clearance 1 is issued to new researchers and interns at Develon Research Institute as they begin their training and orientation within the department.",
+          "|- Purpose",
+          "The access clearance system exists to regulate the level of authority researchers have when interacting with anomalous entities and objects. Many SCPs possess unpredictable, hazardous, or reality-altering properties and traits, unrestricted experimentation could lead to containment breaches or any other major events. By assigning personnel specific clearance levels, Develon ensures that only qualified and trusted researchers may test and study high-risk anomalies. Lower clearance levels are limited to some of the “safer” anomalies. Personnel with a higher-ranking level may supervise researchers of a lower level."
+        ]
+      },
+      {
+        "id": "I-10",
+        "heading": "§ F. DIVISIONS",
+        "paragraphs": [
+          "Work in progress.",
+          "|- DEVELON RESEARCH INSTITUTE:",
+          "Primary Division: The primary division is responsible for the discovery, analysis, and controlled experimentation of anomalous entities and phenomena. Acting as the backbone of the Institute’s scientific efforts.",
+          "|- Environmental and Infectious Research:",
+          "Biohazardous Division: This division is a specialized unit responsible for the study and analysis of anomalous biological threats. EIR ensures that hazardous biological anomalies are safely isolated, understood, and prevented from spreading beyond the Foundation’s control.",
+          "|- DEVELON SECURITY DIVISION:",
+          "Security Division: The Develon Security Division (DSD) serves as the primary protective force of the Develon Research Institute, responsible for maintaining security via escorts, enforcing containment protocols, and safeguarding Develon personnel. This division is primarily a protection unit, nothing else. They can ask other foundation personnel to leave the area if the situation requires it."
+        ]
+      },
+      {
+        "id": "I-11",
+        "heading": "§ G. GENERAL REGULATIONS",
+        "paragraphs": [
+          "The Institute wishes for a standard to be unkept, this includes but is not limited to: Being respectful to ALL staff on-site, this including Class-D personnel, upholding acceptable grammar at all times, being professional when on-duty and to always make sure you do not do things that are outside your authority, we are researchers, not combatants nor are we investigators."
+        ]
+      },
+      {
+        "id": "I-12",
+        "heading": "§ H. RESEARCH REGULATIONS",
+        "paragraphs": [
+          "Any and all staff of the Develon Research Institute MUST follow the following regulations:",
+          "• Test only on the SCP to which you have the Access Clearance to.",
+          "• Making sure to brief all Class-D participating in your test as to what they must do.",
+          "• Taking a maximum of 4 Class-D for testing unless explicitly stated you could take more by a Command member.",
+          "• Taking a maximum of 2 Class-D for Biohazardous SCP testing unless explicitly stated you could take more by a Command member.",
+          "• Making sure all your tests have an objective which can be proven with the procedures you will conduct, making sure that said procedures always at ALL times follow the CoE.",
+          "• No usage of loopholes or attempting to justify unethical tests.",
+          "• If L-88 denies you at the checkpoint, or asks you to leave a test at any given time, do not question it and comply with them. If you truly believe you did nothing wrong, leave anyway but make sure to report it to an HR or HC member so they may take action regarding it if you have truly done nothing wrong.",
+          "• If EC denies approval to your test or stops your test, you are to comply with them. If you believe you have done nothing wrong, you are to still comply with them, but you are to tell either an HR or HC member so that they may look into it further if you have truly done nothing wrong."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "II",
+    "title": "II. Disciplinary System",
+    "shortTitle": "Disciplinary System",
+    "subsections": [
+      {
+        "id": "II-1",
+        "heading": "§ A. MINOR STRIKE VIOLATIONS",
+        "paragraphs": [
+          "A Minor Strike is a formal warning issued to Institute personnel for low-level infractions that do not pose immediate risk to operational security or research integrity. It serves as a written notice that the behavior was unacceptable and must not be repeated. While a single Minor Strike may not carry heavy consequences, accumulating multiple strikes can escalate to more severe disciplinary measures. Minor Strikes are often the first step in the disciplinary process.",
+          "Common Infractions That May Lead to a Strike:",
+          "- Showing disrespect or minor toxicity toward other members",
+          "- Disobeying orders from higher-ranking personnel",
+          "- Failing to follow operational protocols or basic conduct expectations",
+          "- Acting unprofessionally on-site"
+        ]
+      },
+      {
+        "id": "II-2",
+        "heading": "§ B. MEDIUM STRIKE VIOLATIONS",
+        "paragraphs": [
+          "A Medium Strike represents a more serious violation that demonstrates negligence, repeated disregard for Institute standards, or behavior that could jeopardize research integrity or personnel safety. These infractions indicate a pattern of misconduct or a single incident of moderate severity. Medium Strikes carry significantly harsher consequences and are treated as serious marks against an operative's record.",
+          "Common Infractions That May Lead to a Strike:",
+          "- Repeatedly failing to follow instructions during sessions",
+          "- Abusing power while deployed",
+          "- Going rogue, freelancing, or ignoring team coordination"
+        ]
+      },
+      {
+        "id": "II-3",
+        "heading": "§ C. MAJOR STRIKE VIOLATIONS",
+        "paragraphs": [
+          "A Major Strike is reserved for severe violations that directly endanger Foundation personnel, compromise containment integrity, breach fundamental ethical standards, usage of loopholes, or demonstrate willful sabotage of Institute operations. These are career-defining infractions that carry the most severe consequences available within the Institute's disciplinary structure. A single Major Strike may result in immediate removal from all research activities and potential permanent termination.",
+          "Common Infractions That May Lead to a Strike:",
+          "- Harassment or bullying of other members",
+          "- Repeated serious offenses after prior warnings or strikes",
+          "- Disrespecting high command or staff intentionally",
+          "- Threats or harassment toward command or Foundation staff",
+          "- Accumulation of multiple severe punishments without improvement"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "III",
+    "title": "III. Testing Regulations",
+    "shortTitle": "Testing Regulations",
+    "subsections": [
+      {
+        "id": "III-1",
+        "heading": "§ A. LOG SUBMISSION",
+        "paragraphs": [
+          "All experimental procedures conducted within Institute facilities must be thoroughly documented and submitted to the Research Archive within 24 hours of test completion. Proper log submission is not optional - it is a fundamental requirement of all research operations and serves as the primary record for data analysis, peer review, and containment protocol development.",
+          "|- LOG SUBMISSION REQUIREMENTS:",
+          "- Test host username, OC name (if applicable), and rank.",
+          "- Test assistant(s) username, OC name (if applicable), and rank.",
+          "- Test subject(s) name, OC name (if applicable), and gang (if applicable).",
+          "- Escorts (name, OC name \\[if applicable\\], department, and rank).",
+          "- SCP tested on: designation, name & anomaly status (actor, AI, or other).",
+          "- Test status (success, fail, inconclusive), and why.",
+          "- Pre-test observations.",
+          "- Test results.",
+          "- Conclusion.",
+          "- Photographic and/or video evidence."
+        ]
+      },
+      {
+        "id": "III-2",
+        "heading": "§ B. SPECTATING RESTRICTIONS",
+        "paragraphs": [
+          "Observation of experimental procedures is restricted to authorized personnel with appropriate clearance levels and legitimate operational need. The presence of unauthorized spectators compromises test integrity, violates security protocols, and introduces unnecessary risk factors into controlled environments.",
+          "|- SPECTATING GUIDELINES:",
+          "- Authorized Observers Only: Only personnel directly involved in the experiment, supervising researchers, ethics personnel, or those granted explicit observation clearance may be present during testing.",
+          "- Clearance Verification: All spectators must possess security clearance equal to or exceeding the classification level of the anomaly being tested.",
+          "- Observation Rooms: When available, non-essential personnel must observe from designated observation chambers rather than entering active testing zones.",
+          "- No Recreational Spectating: Testing procedures are not entertainment. Personnel seeking to observe tests out of curiosity rather than professional necessity will be denied access.",
+          "- Documentation of Attendees: All individuals present during testing must be logged in official documentation."
+        ]
+      },
+      {
+        "id": "III-3",
+        "heading": "§ C. ETHICAL RESTRICTIONS",
+        "paragraphs": [
+          "The Develon Research Institute maintains strict ethical standards for all research activities. While the Foundation's mission necessitates difficult decisions, personnel are expected to conduct themselves with professionalism and respect for the dignity of all test subjects - human or otherwise. Cruelty for its own sake, unnecessary suffering, and experiments designed purely for entertainment are strictly prohibited.",
+          "|- 1. RESEARCH NECESSITY & METHODOLOGY",
+          "- All tests must demonstrate clear research value with specific hypotheses and proper scientific methodology.",
+          "- \"Testing to see what happens\" without a theoretical foundation is insufficient.",
+          "|- 2. INFORMED CONSENT",
+          "- Class-D personnel must receive thorough explanations of procedures, risks, and expected outcomes before testing.",
+          "- Class-D has the right to refuse participation until testing begins.",
+          "- Consent must be explicit, voluntary, and documented - coercion or deception invalidates consent.",
+          "|- 3. MINIMAL HARM",
+          "- Minimize suffering while achieving valid results",
+          "- Avoid unnecessary prolonging of painful procedures",
+          "- Choose the least harmful methodology when multiple approaches exist",
+          "|- 4. PROHIBITED CONDUCT",
+          "- No tests are designed primarily to inflict suffering without a research purpose.",
+          "- No experiments motivated by entertainment, personal animosity, or sadistic impulses.",
+          "- No verbal abuse, mockery, or psychological torment outside experimental parameters.",
+          "- No degrading, humiliating, or dehumanizing treatment."
+        ]
+      },
+      {
+        "id": "III-4",
+        "heading": "§ D. TESTING RESTRICTIONS",
+        "paragraphs": [
+          "Not all experiments are permissible regardless of potential scientific value. Certain testing scenarios carry unacceptable risk levels, violate containment philosophy, exceed the Institute's operational authority, or compromise facility safety. Personnel must recognize these boundaries and seek appropriate authorization before proceeding with high-risk experimental designs.",
+          "|- 1. SUBJECT QUANTITY LIMITATIONS",
+          "- Researchers may not test groups exceeding 4 Class-D personnel simultaneously (maximum 2 Class-D for biological/infectious anomalies).",
+          "- Mass testing events approved by High Command may provide temporary exemptions.",
+          "- Exceeding subject limits creates unmanageable variables and compromises containment security.",
+          "|- 2. CHAMBER OCCUPANCY RULES",
+          "- Testing cannot proceed when another research party or test is occupying the designated test chamber.",
+          "- Researchers must verify chamber availability before escorting subjects to testing areas.",
+          "- Upon arriving at an occupied chamber, researchers must immediately retreat with their test party and return Class-D subjects to containment. Attempting to interrupt ongoing tests, waiting outside the chamber, or pressuring current occupants to expedite their procedures is prohibited and disrupts critical research operations.",
+          "|- 3. SECURITY ESCORT REQUIREMENTS",
+          "- If assigned security escorts leave the test party for any reason, testing must be suspended immediately.",
+          "- Researchers cannot continue procedures without a proper security presence.",
+          "- Exception: Certain anomalies prohibit security presence inside containment chambers - these cases require pre-approved protocols.",
+          "|- 4. PROHIBITED TEST OBJECTIVES",
+          "- Tests requiring Class-D subjects to directly harm Foundation personnel are forbidden.",
+          "- Experiments designed to create weapons or tools for attacking Foundation staff result in a Major Strike.",
+          "- Research creating scenarios where subjects must choose between harming themselves or harming personnel is prohibited.",
+          "|- 5. ACCESS CLEARANCE",
+          "Access clearance is what determines if you are able to conduct a test with an SCP, for example, if you are AC-1, you cannot test on an AC-2 SCP unless you are being supervised or have been given explicit approval via either a Command member or by using the appropriate channels, all the Clearances of all SCP are available to you if you pass the entry application.",
+          "Just because you have the necessary Access Clearance for an SCP does not mean you are able to immediately test on them right away, some SCP require the approval of Command or an HR for a test to be carried out, so make sure to read the testing regulations of all the SCPs when you join the Institute.",
+          "(Interns cannot test at all unless approved by a Command member.)",
+          "TESTING IS ABSOLUTELY PROHIBITED DURING:",
+          "- Active incidents (breaches, hostile raids, facility emergencies).",
+          "- Nuclear protocol activation or facility evacuation orders.",
+          "- Site riots, external raids, lockdowns, or multi-breach scenarios."
+        ]
+      },
+      {
+        "id": "III-5",
+        "heading": "§ E. SAFETY PROTOCOLS",
+        "paragraphs": [
+          "Not all experiments are permissible regardless of potential scientific value. Certain testing scenarios carry unacceptable risk levels, violate containment philosophy, exceed the Institute's operational authority, or compromise facility safety. Personnel must recognize these boundaries and seek appropriate authorization before proceeding with high-risk experimental designs.",
+          "MANDATORY SAFETY REQUIREMENTS:",
+          "|- 1. OBSERVER AND SECURITY SAFETY",
+          "- Scientific testing cannot pose serious threats to test observers stationed in observation rooms.",
+          "- Security personnel stationed outside containment chambers must not be exposed to hazardous anomalous effects.",
+          "- Researchers must maintain adequate barriers between testing zones and observation areas.",
+          "|- 2. FACILITY SAFETY DURING TESTING",
+          "- Tests cannot pose facility-wide risks or threaten containment of unrelated anomalies.",
+          "- Experiments with potential for structural damage, widespread contamination, or cascading failures require enhanced containment measures.",
+          "- Researchers must consider secondary effects and collateral risks beyond the immediate testing chamber.",
+          "|- 3. BACKUP PERSONNEL AND EMERGENCY RESPONSE",
+          "- High-risk tests require standby medical teams positioned near testing areas.",
+          "- Security response units must be on alert for tests involving hostile or unpredictable anomalies.",
+          "- Emergency shutdown mechanisms must be tested and verified operational before test commencement.",
+          "- Communication systems must remain functional throughout the testing duration.",
+          "|- 4. PROXIMITY LIMITS",
+          "- Researchers must maintain safe distances from anomalous subjects as specified in containment protocols.",
+          "- Minimum safe distance requirements cannot be waived without AC-4 level authorization.",
+          "- Personnel who approach anomalies closer than protocol permits face immediate testing suspension.",
+          "|- 5. COGNITIVE-HAZARD SCREENING",
+          "- Personnel working with memetic, cognitohazardous, or reality-altering anomalies must undergo pre-exposure psychological evaluation.",
+          "- Post-exposure evaluation is mandatory within 24 hours of test completion.",
+          "- Personnel showing signs of memetic contamination must be quarantined immediately.",
+          "- Cognitive resistance testing may be required for personnel regularly exposed to information hazards."
+        ]
+      },
+      {
+        "id": "III-6",
+        "heading": "§ F. CROSS - TESTING",
+        "paragraphs": [
+          "Cross-testing refers to experiments involving intentional interaction between two or more separate anomalous objects, entities, or phenomena. These tests carry exponentially increased risk due to unpredictable interaction effects, potential cascading containment failures, and the possibility of creating new anomalous phenomena. Cross-testing is permitted only under strict regulatory oversight with comprehensive authorization procedures.",
+          "|- 1. RISK ASSESSMENT AND PREDICTIVE MODELING",
+          "- Detailed predictive modeling must demonstrate acceptable risk parameters before cross-testing approval",
+          "- Research teams must provide a theoretical framework for expected interactions",
+          "- Historical data on similar anomaly pairings must be reviewed and incorporated",
+          "- Worst-case scenario planning must identify all potential catastrophic outcomes",
+          "|- 2. HIERARCHICAL APPROVAL PROCESS",
+          "- All cross-tests require approval from DRI High Command or HR and EC Committee Specialist+",
+          "- Approval documentation must be submitted at least 72 hours before scheduled testing",
+          "|- 3. EMERGENCY RESPONSE READINESS",
+          "- Rapid Response Teams must be on standby throughout the entire testing duration",
+          "- Medical personnel must be positioned near the testing area",
+          "- Emergency containment teams must have immediate access to specialized equipment for each anomaly type"
+        ]
+      },
+      {
+        "id": "III-7",
+        "heading": "§ G. TERMINATION ATTEMPTS",
+        "paragraphs": [
+          "Termination attempts refer to experimental procedures specifically designed to permanently neutralize, destroy, eliminate, or render inert anomalous objects or entities. While the Institute's primary mission emphasizes containment and study rather than destruction, certain circumstances may warrant the termination of research when anomalies prove uncontainable, present existential threats, or cause unavoidable continuous harm. However, these attempts carry unique ethical, practical, philosophical, and safety considerations that require the highest levels of authorization and oversight.",
+          "|- 1. UNCONTAINABLE EXISTENTIAL THREATS",
+          "- Anomalies demonstrating properties that fundamentally cannot be contained using any available methodology",
+          "- Objects or entities that pose an existential threat to humanity, reality stability, or dimensional integrity",
+          "- Anomalies that are actively degrading all attempted containment systems with increasing breach probability approaching certainty",
+          "|- 2. UNAVOIDABLE CONTINUOUS HARM",
+          "- Entities causing continuous, unavoidable harm to personnel, the environment, or reality, with no viable containment solution that prevents ongoing damage",
+          "- Anomalies whose mere existence creates suffering that cannot be mitigated through any containment approach",
+          "- Objects that continuously generate secondary hazards, contamination, or derivative anomalies faster than containment can manage",
+          "|- 3. HUMANE TERMINATION CONSIDERATIONS",
+          "- Sentient entities experiencing continuous, unmitigable suffering where termination represents mercy",
+          "- Entities explicitly requesting termination due to their own uncontrollable, dangerous properties",
+          "- Subjects whose anomalous properties cause them an unbearable existence with no possibility of relief"
+        ]
+      },
+      {
+        "id": "III-8",
+        "heading": "§ H. DEPLOYMENT RESTRICTIONS",
+        "paragraphs": [
+          "All ranks of the Develon Research Institute may self-deploy, with the sole exclusion of Interns, if any interns are seen self-deployed with no supervision, they may be subject to disciplinary action, or complete removal from the department as a whole."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "IV",
+    "title": "IV. Emergency Procedures",
+    "shortTitle": "Emergency Procedures",
+    "subsections": [
+      {
+        "id": "IV-1",
+        "heading": "§ A. LOCKDOWN/BREACH PROCEDURES",
+        "paragraphs": [
+          "Following lockdown procedures is critical for maintaining safety and containment of anomalies. During a lockdown, strict adherence to these protocols prevents the spread of damage from these anomalies, protects personnel, and preserves vital research data. Minor mistakes can lead to severe consequences, so every second and every action matters."
+        ]
+      },
+      {
+        "id": "IV-2",
+        "heading": "|- 1. IMMEDIATE HALT ON OPERATIONS",
+        "paragraphs": [
+          "In the event of a containment breach, security alert, or emergency announcement that relates to a lockdown or anything along those lines, all ongoing research and experimental activities must come to an immediate halt. Personnel are to power down equipment, secure any active samples, and back off from all testing areas without delay. Any continuation of operations during a lockdown requires explicit authorization from Central Command."
+        ]
+      },
+      {
+        "id": "IV-3",
+        "heading": "|- 2. PERSONNEL ACCOUNTABILITY",
+        "paragraphs": [
+          "All staff must report their location to the highest-ranking researcher currently on site. Missing personnel are to be immediately reported to SSF (Site Security Force) for retrieval. Personnel are not allowed to join the search efforts under any circumstances and must remain in a safe location. Personnel who are alone and aren’t with the rest of the department are advised to find somewhere safe, find a way to report their location, and remain there until aid comes."
+        ]
+      },
+      {
+        "id": "IV-4",
+        "heading": "|- 3. CONTINUATION OF OPERATIONS",
+        "paragraphs": [
+          "Once the site command issues the all-clear, research activities may resume in a controlled manner. All equipment and containment systems must undergo full inspection, and any anomalies or damage must be documented and reported. Only after these steps are completed can standard research operations continue.",
+          "\\[ SPACE LEFT INTENTIONALLY BLANK \\]"
+        ]
+      }
+    ]
+  }
+]

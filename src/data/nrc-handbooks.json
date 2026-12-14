@@ -1,0 +1,398 @@
+[
+  {
+    "id": "central",
+    "label": "Employee Handbook",
+    "docCode": "NRC-COM/260930/WTTNRC/O",
+    "authors": "TheGloriousMonarch & Xqblde",
+    "clearance": "II/NRC",
+    "sections": [
+      {
+        "id": "central-1",
+        "title": "<001> CHAIN OF COMMAND AND RANK STRUCTURE",
+        "paragraphs": [
+          "The command structure of the Nordic Regional Command is not like that of similar administrative bodies. The basic rank structure follows a Low-Rank (LR), Middle-Rank (MR), and High-Rank (HR) for each division, LRs and MRs being Site Managers, whilst HRs are classified as Regional Managers. Moreover, it features a centralized High Command (HC) based on a Management Board responsible for voting on regional policies and, superseding it, an Administrative Council responsible for administering the Regional Command.",
+          "Typically, progression throughout the ranks would be based on multiple components, specifically: general activity, recognition, competence, and demonstrating capability of performing the newly assigned duties.",
+          "Lastly, the Nordic Regional Command asks anyone to first contact the lowest-ranking employee who can reasonably handle an inquiry before moving up the hierarchy to ensure efficiency bottlenecks do not occur. We instruct you to wait a reasonable amount of time before moving up to either another person of that rank or the next position that may assist you."
+        ]
+      },
+      {
+        "id": "central-2",
+        "title": "<002> PERSONNEL GUIDELINES",
+        "paragraphs": [
+          "1. PROFESSIONAL CONDUCT",
+          "The Nordic Regional Command is an administrative body, and employees are expected to conduct themselves professionally when representing the Command. This applies both during formal administrative duties and during general on-site activity. Employees should avoid unnecessary arguments, disruption, or other behavior that could negatively affect the Nordic Regional Command or its ability to operate effectively.",
+          "Employees are expected to follow applicable Foundation and server regulations, as well as orders issued by members with the appropriate authority. Possessing a position within the Nordic Regional Command does not exempt an employee from these regulations, nor does it give an employee unrestricted authority over other personnel.",
+          "Employees are expected to remain within the responsibilities of their assigned division and rank. If an employee encounters a situation that falls outside of their responsibilities, they should generally contact the appropriate member of their chain of command rather than attempting to handle the matter themselves. Repeatedly exceeding an employee's assigned authority may result in disciplinary action.",
+          "Employees should also never use their position within the Nordic Regional Command for personal disputes, personal advantages, or other matters unrelated to the responsibilities of the Command. If a conflict exists between an employee and another member of the Foundation, the employee should make a reasonable attempt to separate the personal matter from their administrative responsibilities, or separate themselves altogether.",
+          "1. MEETINGS",
+          "Meetings conducted by the Nordic Regional Command are intended to discuss administrative matters, review issues, make decisions, or otherwise coordinate the Command's activities. Employees attending a meeting are expected to remain attentive and allow the meeting to proceed without unnecessary interruption.",
+          "Employees may be required or invited to attend depending on the subject being discussed and their involvement in the matter.",
+          "Employees may raise questions, concerns, or disagreements during a meeting when relevant to the subject being discussed. Disagreement with a decision or proposal does not by itself constitute misconduct, provided that the employee remains respectful and does not unnecessarily disrupt the meeting.",
+          "If a decision must be made during a meeting, the employee conducting the meeting may make the decision if they possess the appropriate authority. Matters that cannot reasonably be decided by the person conducting the meeting should be referred to the appropriate superior.",
+          "Important decisions or findings made during a formal meeting should be documented when reasonably necessary. Meetings should have a reasonable administrative purpose and should not be conducted solely for the purpose of creating activity.",
+          "1. ON-SITE ACTIVITY",
+          "The Nordic Regional Command is primarily an administrative body and therefore does not generally participate in routine field operations, aside from inspections. Instead, the Command is responsible for overseeing various administrative functions throughout the region. These responsibilities include human resources, sector and site management, finances, anomalous entity engagement, and general management.",
+          "Employees may be present on-site when their responsibilities require them to be there or when they are otherwise participating in an administrative matter. Employees should not treat their presence on-site as a general authorization to interfere with other Departments or their operations.",
+          "NRC employees may speak with representatives of other Departments regarding matters that fall within the responsibilities of the Nordic Regional Command. When a matter clearly falls under another Department's jurisdiction, the NRC employee should allow that Department to handle it.",
+          "Employees should not unnecessarily interfere with testing, training, recontainment, operations, or other Departmental activities.",
+          "Employees should stay in the scope of the division they are assigned to. If they are met with an issue outside said scope, it should be reported to the correct division.",
+          "1. ADMINISTRATIVE AUTHORITY",
+          "The authority given to the Nordic Regional Command exists primarily to allow the Command to perform its administrative responsibilities. As such, authority should generally only be exercised when there is a reasonable connection between the authority being used and the matter being handled.",
+          "NRC employees may request information, cooperation, or assistance from other Departments when reasonably necessary for an administrative matter. Such requests should be relevant to the matter being handled.",
+          "Employees should not order another Department around simply because they possess a higher rank. Orders must be within the authority of the employee giving them and must have a reasonable administrative purpose.",
+          "Higher-ranking members of the Nordic Regional Command possess greater administrative authority and may intervene in matters involving other Departments when necessary. This may include directing other Departments when absolutely necessary, although such should not be used without sufficient reason.",
+          "The authority of the Nordic Regional Command is not intended to replace the normal responsibilities of other Departments. Employees should therefore allow the appropriate Department to handle matters within its own jurisdiction unless there is sufficient reason for the Command to intervene.",
+          "1. DEPARTMENTAL INTERACTION",
+          "Due to the responsibilities of the Nordic Regional Command, interaction with other Departments will occur regularly. Employees should keep these interactions professional and generally limit them to the matter that requires the involvement of the Command.",
+          "When contacting another Department, NRC employees should generally first contact the lowest-ranking representative who can reasonably handle the matter. If the matter cannot be resolved at that level, the employee may proceed through the appropriate chain of command.",
+          "Departments are expected to reasonably cooperate with requests from the Nordic Regional Command when those requests fall within the Command's authority. If a Department believes that a request exceeds NRC authority, the matter should be brought to the appropriate members of both chains of command rather than becoming a public dispute.",
+          "NRC employees should not represent the position, decisions, or policies of another Department unless they have been authorized to do so. When a matter concerns multiple Departments, the Nordic Regional Command may facilitate a joint meeting or review so that the matter may be handled by the appropriate parties.",
+          "1. RECORDKEEPING AND REPORTING",
+          "As an administrative body, the Nordic Regional Command relies on accurate records to keep track of decisions, investigations, meetings, and other matters. Employees are therefore expected to properly document significant administrative activity when required.",
+          "Reports should generally contain the relevant individuals or Departments involved, the matter being addressed, the actions taken, and the outcome of the matter. Reports should remain factual and should not contain unnecessary personal opinions or unsupported claims.",
+          "If an employee discovers inaccurate information within an official record, they should notify the person responsible for the record or their chain of command. Records should not be intentionally altered or removed in order to conceal an error, incident, or decision.",
+          "1. CONFIDENTIALITY",
+          "Due to the responsibilities of the Nordic Regional Command, employees may have access to information that is not intended for general distribution. Employees are expected to exercise reasonable discretion when handling this information.",
+          "Employees must not intentionally disclose restricted information to individuals who do not possess the appropriate clearance or a legitimate reason to receive the information. Information should generally only be shared to the extent necessary for the recipient to fulfill their responsibilities.",
+          "Restricted matters should not be discussed in public channels. This includes information obtained through meetings, investigations, administrative reviews, or other responsibilities of the Nordic Regional Command.",
+          "If an employee is uncertain whether information may be disclosed, they should generally withhold the information until they have consulted their chain of command. Unauthorized disclosure of restricted information may result in disciplinary action depending on the circumstances and severity of the disclosure. (In other words, you are being arrested.)",
+          "1. GENERAL RESPONSIBILITIES",
+          "Membership within the Nordic Regional Command requires more than simply maintaining a rank. Employees are expected to remain reasonably active within their assigned division and contribute to the responsibilities associated with their position.",
+          "Employees should remain familiar with the responsibilities and procedures of their division and should complete assignments given to them within a reasonable period of time. If an employee is unable to complete an assignment, they should notify the appropriate supervisor rather than allowing the assignment to remain unaddressed.",
+          "Employees are also expected to report significant issues to their chain of command when they become aware of them. This does not require employees to report every minor issue, but matters that could reasonably affect the Nordic Regional Command, its employees, or the Foundation should not be intentionally ignored.",
+          "Failure to perform assigned responsibilities, repeated misuse of authority, or persistent disregard for NRC guidelines may result in disciplinary action."
+        ]
+      },
+      {
+        "id": "central-3",
+        "title": "<003> ON-SITE DUTIES",
+        "paragraphs": [
+          "The Nordic Regional Command, due to its position as  an administrative body, does not generally participate in routine, on-site operations. Instead, the Command oversees various administrative functions throughout the region. These responsibilities include human resources, sector and site management, finance, engagement with anomalous entities, and general management.",
+          "The duties of the Command are divided among multiple divisions, with each division responsible for a specific area of administration. Employees are expected to remain within the scope of their assigned division's responsibilities unless otherwise authorized. While divisions may work with one another when a matter involves multiple areas of responsibility, employees should generally defer to the division responsible for the matter.",
+          "In addition to its divisions, the Nordic Regional Command maintains an Administrative Council for matters requiring higher-level review or decision-making. Higher-ranking members of the Command have greater authority over administrative matters. This authority may include directing other Departments when absolutely necessary, but it should not be exercised without sufficient reason.",
+          "The Nordic Regional Command is intended to provide administrative oversight rather than replace the normal responsibilities of other Departments."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "so",
+    "label": "Sector Oversight",
+    "docCode": "NRC-SOD/261101/SODH/O",
+    "authors": "PrimalAnarchy & NOiLLiB4",
+    "clearance": "II/NRC",
+    "sections": [
+      {
+        "id": "so-1",
+        "title": "<001> RANKS & DUTIES",
+        "paragraphs": [
+          "1. CHAIN OF COMMAND",
+          "> LOW RANKS",
+          "Associate - LR-1, Trial Position.",
+          "Junior Auditor - LR-2.",
+          "Specialist Auditor - LR-3.",
+          "Audit Officer - LR-4.",
+          "> MIDDLE RANKS",
+          "Junior Coordinator - MR-1.",
+          "Zone Coordinator - MR-2.",
+          "Auxiliary Sector Manager - MR-3.",
+          "Sector Manager - MR-4.",
+          "> HIGH RANKS",
+          "Regional Inspector - HR-1.",
+          "Vice Chairperson - HR-2.",
+          "Chairperson - HR-3, Division Lead.",
+          "1. LOW RANK DUTIES",
+          "The low-ranking Sector Oversight personnel are responsible for general hands-on site management, primarily consisting of, but not limited to:",
+          "- Receiving concerns of foundation personnel which impede their jobs;",
+          "- Surveying departments’ supply situation;",
+          "- Organisation of personnel where needed (e.g. asking for reinforcements where necessary);",
+          "- Regular reporting of personnel concerns and other observed issues to higher-up Sector Management personnel to map out and solve more complex issues;",
+          "- Acting upon the directives set by middle- and high-ranking Sector Oversight personnel & aiding middle- and high-ranking Sector Oversight personnel.",
+          "You are a fundamental actor within Sector Oversight, as you are our eyes and ears within designated sectors on-site.",
+          "LR-1 must actively be supervised by Sector Oversight LR-4 or above while deployed on-site.",
+          "LR-2 may deploy when Sector Oversight LR-4 is on-site.",
+          "1. MIDDLE RANK DUTIES",
+          "Middle-ranking personnel of Sector Oversight are responsible for, but not limited to:",
+          "- Coordinating the low-ranking Sector Oversight personnel by assigning them to specific physical areas-, sectors-, or specific tasks around the site;",
+          "- Coordinating with low-ranking Sector Management to assess departments’ supply situation and reporting impending supply shortages to high-ranking Sector Management;",
+          "- Distribution of supplies to departments upon new supply deliveries;",
+          "- Surveying the site’s sectors’ operational situation, addressing concerns and giving advice where needed;",
+          "- Operating the on-site Control Room.",
+          "As middle-ranking Sector Oversight personnel, you lean more toward general on-site administrative coordination while still being there for the hands-on work, especially with how important active presence and coordination of the low-ranking Sector Oversight personnel is.",
+          "It is important to note that the list of duties above is not absolute, your tasks are not strictly limited to those listed above and you have relative freedom to act in your capacity as Sector Oversight on-site.",
+          "Any Sector Oversight MR+ are allowed to supervise Sector Oversight LR-1 deployments.",
+          "MR-3+ are granted authority over the Control Room. This does not supersede Site Dispatch.",
+          "1. HIGH RANK DUTIES",
+          "As high-ranking personnel within Sector Oversight, your primary responsibilities are:",
+          "- Addressing Sector Oversight personnel concerns and queries;",
+          "- Coordinating activity with middle-ranking Sector Oversight & standing in for middle-ranking Sector Oversight where necessary;",
+          "- Addressing major issues within each sector;",
+          "- Overseeing the productivity and operational success of the Sector Oversight Division;",
+          "- Coordinating to survey departments’ supply situation, drafting requests for supply deliveries;",
+          "- Heading Sector Oversight’s operation of the Control Room where needed;",
+          "- Promoting members that excel in their duties.",
+          "High-ranking Sector Oversight are similarly not limited to the duties as laid out above, the biggest duty of high-ranks is addressing miscellaneous issues, queries and other division concerns, and thus high-ranking Sector Oversight naturally focus less on the hands-on operation of Sector Oversight, instead focusing more on coordination and management of personnel.",
+          "1. ON-SITE ACTIVITY",
+          "> LOW RANKS",
+          "> Associate - LR-1 -",
+          "- Complete the Sector Oversight entry application.",
+          "> Junior Auditor - LR-2 -",
+          "- Deploy for 4 hours with MR+ supervision as LR-1;",
+          "- Create 1 situation report with MR+ approval;",
+          "- Create 1 sector report with MR+ approval;",
+          "- Gain a vouch from an MR or higher.",
+          "> Specialist Auditor - LR-3 -",
+          "- Deploy for 6 hours with MR+ as LR-2;",
+          "- Create 3 situation reports with MR+ approval;",
+          "- Create 1 sector report with MR+ approval.",
+          "> Audit Officer - LR-4 -",
+          "- Deploy for 10 hours as LR-3;",
+          "- Create 5 situation reports with MR+ approval;",
+          "- Create 2 sector reports with MR+ approval;",
+          "- Have spent 5 days as LR-3.",
+          "> MIDDLE RANKS",
+          "> Junior Coordinator - MR-1 -",
+          "- Deploy for 15 hours as LR-4;",
+          "- Create 8 situation reports with MR+ approval;",
+          "- Create 4 sector reports with MR+ approval;",
+          "- Have spent 10 days as an LR-4.",
+          "> Zone Coordinator - MR-2 -",
+          "- 15 hours of total activity as MR",
+          "- at least 5 hours total deployed with LR as MR;",
+          "- Approve 4 situation reports in total;",
+          "- Have spent 10 days as MR-1.",
+          "> Auxiliary Sector Manager - MR-3 -",
+          "- 25 hours total activity as MR",
+          "- At least 8 hours total deployed with LR as MR;",
+          "- Approve 7 situation reports in total;",
+          "- Approve 3 sector reports in total;",
+          "- Have spent 10 days as an MR-2.",
+          "> Sector Manager - MR-4 -",
+          "- 40 hours total activity as MR;",
+          "- At least 12 hours total deployed with LR as MR;",
+          "- Approve 15 situation reports in total;",
+          "- Approve 7 sector reports in total;",
+          "- Have spent 14 days as an MR-3.",
+          "> HIGH RANKS",
+          "> Regional Inspector - HR-1 -",
+          "- Handpicked by HR-3.",
+          "> Vice Chairperson - HR-2 -",
+          "- Handpicked by NRC HC & HR-3.",
+          "> HR-3 Chairperson - HR-3 -",
+          "- Handpicked by NRC HC."
+        ]
+      },
+      {
+        "id": "so-2",
+        "title": "<002> DOCUMENTATION GUIDELINES",
+        "paragraphs": [
+          "1. DOCUMENTATION",
+          "Within the Sector Oversight division, members will be responsible for two primary forms of documentation called incident reports and sector reports.",
+          "Incident reports cover incidents and other noteworthy concerns and situations which have been either encountered by- or brought to Sector Oversight.",
+          "Incident reports detail the necessary specifics and an assessment of the given incident as well as provide the Sector Oversight member’s potential insight and corrective suggestions regarding it. Those are generally produced by individual Sector Oversight members.",
+          "Sector reports are reports drafted based on a more comprehensive audit of a sector’s operational state; these audits are generally coordinated by MR+ with multiple Sector Oversight members working toward the same audit and sector report.",
+          "All members of Sector Oversight are expected to exemplify and maintain excellent grammar, a professional administrative tone and commendable formatting in their work within Sector Oversight.",
+          "Both types of reports mentioned above may be created either individually or as a collaborative effort between multiple Sector Oversight members within reason; collaborative reports that gain credit to all participants are held to a higher standard in the substance, grammar, formatting as well as overall quality of the report accordingly.",
+          "1. APPROVAL OF DOCUMENTATION",
+          "All documentation created by low-ranking Sector Oversight members is individually reviewed by Middle Ranks and higher.",
+          "Should the given documentation meet the standards expected of the report’s author, MR+ will approve the report, thus letting the member gain credit for the creation of an adequate report.",
+          "If the report being reviewed does not meet the standards expected, MR+ will deny the report for the time being and advise the member on which points to improve upon. Consistent and repeated failure to meet standards or absence of improvement where necessary may lead to re-evaluation as a member."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fi",
+    "label": "Financial",
+    "docCode": "NRC-FiD/261101/FIDH/O",
+    "authors": "Amethyst150_416 & brotkruemmel",
+    "clearance": "II/NRC",
+    "sections": [
+      {
+        "id": "fi-1",
+        "title": "<001> RANK STRUCTURE",
+        "paragraphs": [
+          "1. LOW RANKS",
+          "Low ranks are the starting point of the FiD their duties are as follows: purchase requests, tracking purchases, making financial documents, calculating costs of certain items.",
+          "The low rank structure is as follows:",
+          "LR-1: Finance Intern;",
+          "LR-2: Junior Accountant;",
+          "LR-3: Accountant;",
+          "LR-4: Senior Accountant;",
+          "LR-5: Lead Accountant;",
+          "1. MIDDLE RANKS",
+          "The middle ranks of the FiD are the more advanced financial employees. They have had training and go into specializations. Their jobs consist of purchase approval, budget requests, financial audits, spending restrictions, and LR supervision. As well as everything the LRs can do.",
+          "The middle ranks consist of:",
+          "MR-1: Fiscal Supervisor;",
+          "MR-2: Head Accountant;",
+          "MR-3: Finance Manager;",
+          "1. HIGH RANKS",
+          "The High Ranks of the Financial Division are the division leads of the FiD, they handle everything that requires a higher clearance and the oversight of middle and low ranks. Furthermore they are also the people handling anything that falls outside of MR or LR duties.",
+          "The high rank structure is as follows:",
+          "HR-1: Assistant Finance Director;",
+          "HR-2: Deputy Finance Director;",
+          "HR-3: Finance Director;"
+        ]
+      },
+      {
+        "id": "fi-2",
+        "title": "<002> PURPOSE",
+        "paragraphs": [
+          "The purpose of the FiD is the management and oversight of Site-416’s money. Its purpose is to ensure each department gets the funding needed. As well as to keep the site safe by distributing funds as needed. The FiD reviews and audits departmental and foundation departmental budgets. As well as keeps track of GOIs money to inform the Foundation of future plots."
+        ]
+      },
+      {
+        "id": "fi-3",
+        "title": "<003> ON-SITE DUTIES",
+        "paragraphs": [
+          "The duties on-site of the FiD include investigating how money is used and distributed. They hold regular Audits with different departments if the funding is sufficient and which aspects could use additional money. They also hold budget meetings with department leaders. As well as investigating site damage to see how much repairs will cost.",
+          "Budget Meetings: As the Financial Division is mostly responsible to assign budgets, Budget meetings prove to be a big part of the work they do. Budget Meetings are held in order to effectively assign budgets to the different departments.",
+          "Regular Audits: In order to plan Budget meetings properly the Financial Division needs clear documentation on how the budget is distributed within the Departments and if there are any shortcomings. This documentation comes from regular Audits held by the members of the Financial Division",
+          "Discussing Loans: The Financial Division has the capabilities to hand out Loans to departments that do not have enough budget for large spendings that occur only once or very few times. For small Loans members of the rank of at least LR-3 may handle the discussions however MR and by extension HR will have to look over the Loans and approve them on a case by case basis.",
+          "For Medium to Large Loans MR and HR members will take on those discussions and the Finance Director will look over them and either approve or deny them, under circumstances the Deputy Finance Director will also be asked to look over the Loan."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr",
+    "label": "Human Resources",
+    "docCode": "NRC-HRD/261004/HRDH/O",
+    "authors": "juanma14621",
+    "clearance": "II/NRC",
+    "sections": [
+      {
+        "id": "hr-1",
+        "title": "<001> RANKS HIERARCHY & EXPECTATIONS",
+        "paragraphs": [
+          "1. RANK STRUCTURE",
+          "LOW RANKS",
+          "LRs should be the obvious starting point for any division, for HRD they should be the ones listening to the complaints of foundation personnel and providing incident reports to MR+ they will be authorized and encouraged to roam around the site and interact with everyone they can to get a feel for what personnel need. No Limit to any LR rank.",
+          "- LR-1 : Intern",
+          "- LR-2 : Junior Officiate",
+          "- LR-3 : Officiate",
+          "- LR-4 : Senior Officiate",
+          "- LR-5 : Assistant Advisor",
+          "MIDDLE RANKS",
+          "MRs are experienced personnel who are trusted with more authority, they are the ones to take complaints that LRs obtain and organize them in a way that HRs of HRD can understand. They are expected to gather a list of complaints and deduce what is needed most by personnel. Additionally they are expected to supervise the LRs and provide guidance when necessary. They will be the main communicators with HRs of HRD into providing insight as to what The Foundation employees need.",
+          "- MR-1 : Interim Advisor",
+          "- MR-2 : Advisor",
+          "- MR-3 : Leading Advisor",
+          "- MR-4 : Assistant Manager",
+          "HIGH RANKS",
+          "HRs are the decision makers of HRD, they are the ones to decide based on reports from MR what needs to be implemented, changed, or altered. They are the ones to communicate to other divisions and other departments that their issues are being taken care of.",
+          "- HR-1: Manager",
+          "- HR-2: Deputy Director of Human Resources",
+          "- HR-3: Director of Human Resources"
+        ]
+      },
+      {
+        "id": "hr-2",
+        "title": "<002> MAIN GOAL & RESPONSABILITIES",
+        "paragraphs": [
+          "The overall goal of Human Resources is to ensure that all Foundation Personnel have the adequate care and are being treated up to the standards of the NRC. The duties include the care of personnel post Anomalous Incidents, Witness Protection, Mental Welfare checks, help and guidance programs for newer employees, relations management, and more.",
+          "1. LOW RANKS",
+          "LRs are the most public face of HRS, they should be constantly moving around between common places in which Foundation Personnel reside, they are to be open and generally friendly so that personnel may feel comfort in confiding to them. They should maintain professionalism at all times and enforce a strict confidentiality between themselves and the personnel they are talking to should it be a complaint about the Foundation. Though they are encouraged to make friends within Foundation personnel to provide a sense of security and familiarity with HRS so that they can relay these positive attributes between their coworkers in the department at which they reside.",
+          "- Reports and Logging: Should a member of Foundation have a grievance they wish to relay to HRS, LRs are the ones that they are to go to. LRs are meant to listen to the personnel member and fill out a Grievance Report. LRs are encouraged to be as friendly and understanding as possible when filling out a grievance report. LRs will also be the ones tasked with reaching out to personnel involved with Anomalous Incidents to ensure their safety and wellbeing, pointing them towards the proper facilities should they be unwell. LRs can also teach classes with curriculum set by MR/HRs, assist with the planning of witness protection services, resolve minor personnel disputes, etc. Their focus is on the tiny things that need to be taken care of.",
+          "1. MIDDLE RANKS",
+          "MRs are meant to be leaders and senior HRS that newer HRS can look up to, though their tasks are less publicly involved and more of organizing the thoughts and jobs of LRs. They are the ones to relay the mass amount of information and present it in a cohesive way to HRs in what personnel need.",
+          "- Reports and Logging: MRs can still provide general Grievance Reports if they wish, however their main focus will be Weekly Reports. These weekly reports are a summary of what the HRS LRs have reported on with Grievance reports, it is expected to be a detailed comprehensive guide on what they as MRs think needs to be focused on the most by HRs",
+          "1. HIGH RANKS",
+          "HRs are the ones to manage the resources and materials needed to assist personnel and departments. They are expected to be able to be trusted with providing a justified reason and explanation to their decisions, as they will be the ones deciding if a personnel’s request or needs are being met. HRs are expected to make these decisions on their own without the help of HC, though are encouraged to interact with HMRs to better help their ability to deduce who future HR should be.",
+          "- Reports and logging: If HR’s wish they can provide grievance reports or weekly reports, however they are not required to. Their expectations are mainly to communicate with fellow division HR of NRC. Their expectation is to also communicate with HR of other departments of concerns that their personnel have had, making sure that their reports are anonymous to avoid targeted harassment. HR are also the ones to allocate necessary resources that personnel and departments may need for the betterment of their staff."
+        ]
+      },
+      {
+        "id": "hr-3",
+        "title": "<003> TYPES OF RECORDKEEPING",
+        "paragraphs": [
+          "1. DOCUMENTATION SYSTEM",
+          "- Grievance Reports: They are not designed to be as detailed and thorough as possible, only relaying quick information like the department of rank of someone who’s filing a report, the specific reason they are reporting, and what they hope to gain or see in the future to combat this problem they face.",
+          "- Post Anomalous Incident Reports: These reports are expected to fill out information regarding an incident with anomalous beings and personnel. A brief overview of the incident is to be provided and then the writer of the report is expected to interview as many people as they can following the incident and how they felt, what they think that this could have been prevented, and just the general opinions of how the situation was handled before, during, and after the incident.",
+          "- Scheduled Reports: These logs are only to be used in planned and scheduled meetings with Foundation Personnel, they are expected to be very detailed taking around half an hour. These are typically held with MR+ Members of a department but can be scheduled by anyone. These logs are meant to be as detailed as possible explaining the grievances and concerns of personnel and every tiny concern is to be noted down and heard."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aee",
+    "label": "Entity Engagement",
+    "docCode": "NRC-AEED/261004/EEDH/O",
+    "authors": "xXxcreeper_killerxX",
+    "clearance": "II/DIV",
+    "sections": [
+      {
+        "id": "aee-1",
+        "title": "<001> RANKING INFORMATION",
+        "paragraphs": [
+          "1. Chain of Command & Rank Structure",
+          "The command structure of the Anomalous Entity Engagement Department differs from other divisions within the NRC; in AEED your authority begins low as an intern within a broader multi-site department. However, AEED LRs are still afforded extensive freedom past their probationary phase. As you progress through AEED, certain activities will be more available and may be conducted unsupervised.",
+          "While you can contact any AEED member to fulfill an inquiry, it is preferable that you follow the Chain-of-Command and contact the lowest rank that can reasonably and most efficiently complete your request. This does not mean you should contact one AEED member, only to move up the ladder without sufficient time for a response.",
+          "The AEED ranks are listed below, along with a brief explanation as to their responsibility. Any questions should be relayed to existing AEED members.",
+          "LOW RANKS:",
+          "LR-1) Anomalous Care Intern: This role is the probationary rank in which new AEED aspirants will find their way around the workings of the division. All interns are required to have supervision during deployments; this remains in effect until a High Rank deems them suited for self-deployment.",
+          "LR-2) Anomalous Care Assistant: This rank comes with the added freedom of self-deployment; though their on-site power is limited, they are expected to demonstrate an acumen for anomalous care. They will be permitted to perform interviews, inspections, and to write reports on SCP.",
+          "LR-3) Junior Anomalous Caretaker: This rank comes with few additional privileges; during a member’s time as Junior Anomalous Caretaker, they are expected to improve their grasp on the typical duties of AEED personnel.",
+          "LR-4) Anomalous Caretaker: Anomalous Caretakers are the primary bulk of AEED’s reporting staff. By this point, personnel are expected to have proficiency in mid-level reporting.",
+          "LR-5) Anomalous Care Coordinator: As Anomalous Care Coordinator, one is expected to provide guidance and to assist all lower-ranked members with learning the ropes. As the highest ranking LR, Coordinators receive increased trust and may receive tasks that are more desirable and rewarding.",
+          "MEDIUM RANKS:",
+          "MR-1) Enrichment Supervisor: This rank is responsible for the supervision of low-ranking AEED personnel. Enrichment Supervisors will be required to discuss SCP punishments with each other; their decision is then sent up to the Enrichment Managers, who may officialize the decision.",
+          "MR-2) Enrichment Analyst: This rank is responsible for the analysis of multiple behavior reports and forwarding the entity promotion adjustments to NRC command. They will notify the Enrichment Managers of any concerning Entity behavior reports, who may revoke them at any point.",
+          "MR-3) Enrichment Manager: With a maximum of 10 positions, the Enrichment Manager can authorize SCP who wish to free-roam without prior EC approval; however, EC retains the ability to disrupt free-roams with sufficient reasonable cause and evidence. While Enrichment Managers possess the greatest jump in authority, they are still expected to conduct their duties proactively. Enrichment Managers are included as",
+          "MR-4) Chief Enrichment Manager: With a maximum of 5 positions, the Chief Enrichment Manager’s duty involves supervision of all AEED personnel below them. They report directly to the AEED HR+.",
+          "HIGH RANKS:",
+          "HR-1) Enrichment Board Advisor: Limited to 3 positions, Board Advisors serve as the lowest rung on AEED’s HR ladder. The Advisors serve to advise the Director, as well as to assist in AEED’s broader functions.",
+          "HR-2) Deputy Enrichment Director: The Deputy Enrichment Director serves as the second in command of AEED. Their IRP duty is to oversee the regional performance of AEED; they may also serve as the Official-in-Charge when the Director is absent.",
+          "HR-3) Enrichment Director: The Enrichment Director stands as the division leader for AEED. The position comes with the final say on all AEED operations within NRC. The Director reports to NRC Command.",
+          "1. Progression, and Rank Requirements:",
+          "In AEED, promotions are based upon activity, logs completed, and tasks completed. Each rank will have a loose requirement to promote, although simply meeting each requirement does not guarantee promotion. Trust, responsibility, and professionalism play equal roles in promotions. Promotions may be given out by any High-Ranking AEED personnel. The list below will define the requirements of each rank.",
+          "LOW RANKS:",
+          "- LR-1) Anomalous Care Intern: To reach LR-1, all AEED personnel begin by passing the application.",
+          "- LR-2) Anomalous Care Assistant: To reach LR-2, AEED personnel must pass their first probationary deployment, supervised by LR-4) Anomalous Caretaker. They must spectate one senior member of AEED in their duties.",
+          "- LR-3) Junior Anomalous Caretaker: To reach LR-3, AEED personnel must log 4 hours deployed and complete one unspecified document.",
+          "- LR-4) Anomalous Caretaker: To reach LR-4, AEED personnel must log 6 hours deployed and complete an additional document.",
+          "- LR-5) Anomalous Care Coordinator:To reach LR-5, AEED personnel must log 10 hours deployed. In addition, they must complete 2 additional documents, one of which will need to be a proposal.",
+          "MEDIUM RANKS:",
+          "- MR-1)  Enrichment Supervisor: LR may ascend to MR-1 following completion of the MR application, as well as demonstrating sufficient potential onsite, and offsite. To ascend to MR-1, no additional documents are required.",
+          "- MR-2)  Enrichment Analyst:  MR-1 Personnel must log 24 hours deployed total, and must have completed 4 additional documents, excluding documents already used as promotion criteria.",
+          "- MR-3)  Enrichment Manager: Handpicked by HR - 1+",
+          "- MR-4) Chief Enrichment Manager: Handpicked by HR - 2+",
+          "HIGH RANKS:",
+          "- HR-1)  Enrichment Board Advisor: Handpicked by HR-3.",
+          "- HR-2) Deputy Enrichment Director: Handpicked by NRC HC & HR-3.",
+          "- HR-3) Enrichment Director: Handpicked by NRC HC."
+        ]
+      },
+      {
+        "id": "aee-2",
+        "title": "<002> PERSONNEL EXPECTATIONS",
+        "paragraphs": [
+          "1. Onsite Responsibilities & Behavioral Expectations",
+          "Although AEED strives to maintain a relaxed and welcoming atmosphere, members are expected to maintain a gravitas befitting of a Regional Administrative Body while deployed onsite. Generally, AEED acts as the primary regulatory body over all facets of SCP Containment excluding research, guarding, and ethical standards. A general bulleted list of possible objectives of AEED is provided:",
+          "- Free-Roam Authorization.",
+          "- SCP logistical matters.",
+          "- Ensuring Containment Procedures are well-funded and well-stocked.",
+          "- Day-to-day observation of Anomalies; logging novel behavior.",
+          "- Interviewing anomalies and ensuring that their containment is reasonably comfortable.",
+          "- Assessment of containment classes; tracking breaches and conferring with authorities to increase preparedness.",
+          "- Monitoring of anomalies “endemic” to the Nordic region.",
+          "- Setting the Keycard Clearances for Free-Roam Authorized SCP.",
+          "The list above is not an exhaustive list of what AEED is permitted to do. AEED members are encouraged to find alternative tasks, and are encouraged to report on them. At times, AEED HR may delegate LRs and MRs to attend meetings on behalf of AEED. In situations such as these, members must remember to represent AEED wholly, and to take extensive reports of discussion for later HR perusal.",
+          "Especially since AEED possesses an elevated authority on anomalous conditions, abuse of power will not be taken lightly. Though infractions will differ from case to case, a general guideline will be that minor infractions may face deployment suspension, while major infractions will face punishment up to removal. AEED does NOT possess the authority to interfere with testing, recontainment, or any procedure outside of its scope.",
+          "The Ethics Committee retains the right to interrupt certain AEED decisions with sufficient Ethical concern. Ethics Committee intervention does not necessarily imply that AEED is at fault for making a decision, and oversights are common in the field of anomalies. Conversely, in the case that an AEED member is found guilty of violating the Code of Ethics, punishment may be dispensed."
+        ]
+      },
+      {
+        "id": "aee-3",
+        "title": "<003> DOCUMENTATION",
+        "paragraphs": [
+          "1. Documentation Guidelines",
+          "As members of a Regional Administrative Body, all AEED personnel are expected to demonstrate sufficient writing professionalism. Although they will not be graded, the following is expected: exceptional grammar, professional tone, and strict formatting. While the content of documents will vary greatly, they are all expected to maintain these expectations. AEED personnel may write the following:",
+          "- Free-Roam Reports/Proposals: The most important documentation guidelines regarding AEED are those pertaining to Free-Roam Authorization. Previously, only the Ethics Committee was allowed to authorize anomalies to free-roam. Now, with MR-3) Enrichment Manager or higher approval, AEED personnel are able to log and request Free-Roam authorization. AEED personnel are reminded to ensure that ALL Free-Roam Authorizations are sensible and safe - both for Foundation Personnel and the SCP themselves. EC maintains the right to DISRUPT AEED-issued Free-Roam with Ethical concerns in mind. In the case of such an occurrence, AEED personnel are to comply regardless of personal opinion. If you believe the Committee has erred in its decision, still comply; however, contact AEED HR or NRC HC to investigate further.",
+          "-  Miscellaneous SCP Behavioral Reports: Due to the ever-changing nature of SCP behavior, this form of documentation will remain open-ended. AEED personnel may format the documents at their leisure, within reason. This category will reflect the vast majority of AEED’s duties. Reports filed here are subject to AEED HMR+ perusal, and may be used to approve or deny Free-Roam Requests. Thus, personnel are encouraged to write meaningful reports.",
+          "-  Policy Proposals: The most influential documentation that AEED will produce is that detailing policy. Regional Policy regarding SCP treatment, or anomalous items, and will be drafted by groups of AEED personnel. Policy will be vetted thoroughly by AEED HR and NRC HC, and will not be published until sufficiently completed. Containment policy will be advised by Scientific Personnel, and will vary on a case by case basis."
+        ]
+      }
+    ]
+  }
+]
