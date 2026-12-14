@@ -10,14 +10,39 @@ export interface SubfactionNavItem {
 
 export const SUBFACTIONS: SubfactionNavItem[] = [
   {
+    path: '/subfactions/angus',
+    label: 'ANGUS Corporation',
+    colorClass: 'text-red-300 hover:text-red-200',
+  },
+  {
+    path: '/subfactions/asc',
+    label: 'Apex Stellar Control',
+    colorClass: 'text-purple-300 hover:text-purple-200',
+  },
+  {
+    path: '/subfactions/conas',
+    label: 'CONAS',
+    colorClass: 'text-sky-300 hover:text-sky-200',
+  },
+  {
+    path: '/subfactions/furoshiwa',
+    label: 'Furoshiwa Inc.',
+    colorClass: 'text-slate-200 hover:text-white',
+  },
+  {
+    path: '/subfactions/ungoc',
+    label: 'Global Occult Coalition',
+    colorClass: 'text-blue-300 hover:text-blue-200',
+  },
+  {
     path: '/subfactions/iota-4',
     label: 'Iota-4 “Veilrunners”',
     colorClass: 'text-violet-300 hover:text-violet-200',
   },
   {
-    path: '/subfactions/ungoc',
-    label: 'UN Global Occult Coalition',
-    colorClass: 'text-blue-300 hover:text-blue-200',
+    path: '/subfactions/virux',
+    label: 'Virux Corporation',
+    colorClass: 'text-cyan-300 hover:text-cyan-200',
   },
 ];
 

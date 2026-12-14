@@ -115,7 +115,7 @@ export default function UngocPsycheSubpage() {
               className="inline-flex items-center gap-1.5 text-sky-300 transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              UN GOC
+              Global Occult Coalition
             </button>
             <a href="#psyche-mandate" className="transition-colors hover:text-white">
               Mandate

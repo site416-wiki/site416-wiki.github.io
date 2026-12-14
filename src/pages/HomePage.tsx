@@ -169,6 +169,41 @@ const DIRECTORY_GROUPS: DirectoryGroup[] = [
     heading: 'Subfactions',
     items: [
       {
+        path: '/subfactions/angus',
+        name: 'ANGUS Corporation',
+        logo: '/images/angus-logo.png',
+        accent: 'text-red-300',
+        summary: 'Aberrant Nutritional Goods & Unusual Sustenance Corporation. Premium Anomalous Proteins, Delivered.',
+      },
+      {
+        path: '/subfactions/asc',
+        name: 'Apex Stellar Control',
+        logo: '/images/asc-logo.png',
+        accent: 'text-purple-300',
+        summary: 'NASA and SpaceX remnants partnering with Site-416 to operate the FEVC-01 Reactor Core and study extraterrestrial anomalies.',
+      },
+      {
+        path: '/subfactions/conas',
+        name: 'CONAS',
+        logo: '/images/conas-logo.png',
+        accent: 'text-sky-300',
+        summary: 'Coalition of Nations for Anomalous Security. Sovereign-state benefactor operating ODA, Praetor-1 “Silent Watch,” and L&E.',
+      },
+      {
+        path: '/subfactions/furoshiwa',
+        name: 'Furoshiwa Inc.',
+        logo: '/images/furoshiwa-logo.png',
+        accent: 'text-sky-200',
+        summary: 'Antarctic firearms manufacturer supplying the SCP Foundation across Icecore, Clearance, Coldframe, and The Knights of Furo.',
+      },
+      {
+        path: '/subfactions/ungoc',
+        name: 'Global Occult Coalition',
+        logo: '/images/ungoc-logo.png',
+        accent: 'text-blue-300',
+        summary: 'Council of 108 Coalition operating PHYSICS, PSYCHE, and PTOLEMY from Ganzir Sector-09 to shield humanity.',
+      },
+      {
         path: '/subfactions/iota-4',
         name: 'Iota-4 “Veilrunners”',
         logo: '/images/iota4-logo.png',
@@ -176,11 +211,11 @@ const DIRECTORY_GROUPS: DirectoryGroup[] = [
         summary: '416-Exclusive special operations cult suppression unit hunting para-esoteric threats across the Veil.',
       },
       {
-        path: '/subfactions/ungoc',
-        name: 'UN Global Occult Coalition',
-        logo: '/images/ungoc-logo.png',
-        accent: 'text-blue-300',
-        summary: 'Council of 108 Coalition operating PHYSICS, PSYCHE, and PTOLEMY from Ganzir Sector-09 to shield humanity.',
+        path: '/subfactions/virux',
+        name: 'Virux Corporation & Associates',
+        logo: '/images/virux-logo.png',
+        accent: 'text-cyan-300',
+        summary: 'Founded in 1930 to detect, contain, and neutralize Protocol-Resistant-Obfuscation-Parasites (PROPs) across PROPDA, A&AC, and CIF.',
       },
     ],
   },
@@ -198,13 +233,13 @@ const MOP_TAB_LABELS: Record<string, string> = {
 };
 
 const QUICK_ARCHIVES = [
-  { label: 'Code of Ethics', meta: '9 Articles · 119 Subarticles', path: '/ec' },
-  { label: 'Code of Law', meta: '13 Acts · 30 Statutes', path: '/ica' },
-  { label: 'Keycard Clearances (L0 to L5)', meta: 'CTR Tab 7 · Anti-Theft Rules', path: '/raisa' },
-  { label: 'Class-D Designation Registry', meta: '1,747 Searchable Records', path: '/cdrp' },
-  { label: 'SSF Handbooks & Commands', meta: '5 Manuals · 17-Slide Drills', path: '/ssf' },
-  { label: 'Foreign Affairs Division (FAD)', meta: '14-GoI Public Affairs Database', path: '/ec/fad' },
-  { label: 'NRC Divisional Handbooks', meta: '5-Tab Executive Reference', path: '/nrc' },
+  { label: 'Code of Ethics', meta: '9 Articles · 119 Subarticles', path: '/ec#charter' },
+  { label: 'Code of Law', meta: '13 Acts · 30 Statutes', path: '/ica#ica-law' },
+  { label: 'Keycard Clearances (L0 to L5)', meta: 'CTR Tab 7 · Anti-Theft Rules', path: '/raisa#raisa-keycards' },
+  { label: 'Class-D Designation Registry', meta: '1,747 Searchable Records', path: '/cdrp#cdrp-registry' },
+  { label: 'SSF Handbooks & Commands', meta: '5 Manuals · 17-Slide Drills', path: '/ssf#ssf-handbooks' },
+  { label: 'Foreign Affairs Division (FAD)', meta: '14-GoI Public Affairs Database', path: '/ec/fad#fad-database' },
+  { label: 'NRC Divisional Handbooks', meta: '5-Tab Executive Reference', path: '/nrc#nrc-handbook' },
 ];
 
 export default function HomePage() {
@@ -320,11 +355,11 @@ export default function HomePage() {
       <section className="relative h-screen min-h-[680px] w-full bg-[#08090c]">
         <div className="absolute inset-0 overflow-hidden">
           <img
-            src="/images/ec-sector.jpg"
-            alt="Site-416 Subterranean Facility Sector"
-            width={1024}
-            height={576}
-            className="h-full w-full object-cover object-center [filter:brightness(0.55)_contrast(1.12)]"
+            src="/images/site416-hero.jpg"
+            alt="Site-416 Containment Corridor"
+            width={960}
+            height={540}
+            className="h-full w-full object-cover object-center [filter:brightness(0.72)_contrast(1.08)]"
           />
           <div
             aria-hidden="true"

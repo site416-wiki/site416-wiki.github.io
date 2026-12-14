@@ -20,7 +20,20 @@ export function DiagonalTransitionProvider({ children }: { children: ReactNode }
   const [direction, setDirection] = useState<'forward' | 'reverse'>('forward');
   const [accentTone, setAccentTone] = useState<'teal' | 'crimson' | 'amber' | 'emerald' | 'violet' | 'vermilion' | 'orange' | 'fjord' | 'blue' | 'white'>('teal');
 
-  // Smooth scrolling for in-page section links without clobbering HashRouter
+  // Smooth scrolling for in-page section links & cross-page hash anchors
+  useEffect(() => {
+    if (location.hash && !location.hash.startsWith('#/')) {
+      const id = location.hash.slice(1);
+      const timer = window.setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'auto', block: 'start' });
+        }
+      }, 90);
+      return () => window.clearTimeout(timer);
+    }
+  }, [location.pathname, location.hash]);
+
   useEffect(() => {
     const onAnchorClick = (e: MouseEvent) => {
       const target = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
@@ -41,7 +54,7 @@ export function DiagonalTransitionProvider({ children }: { children: ReactNode }
 
   const flipTo = useCallback(
     (to: string) => {
-      if (to === location.pathname || phase !== 'idle') return;
+      if (to === location.pathname + location.hash || phase !== 'idle') return;
 
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduced) {
@@ -68,6 +81,11 @@ export function DiagonalTransitionProvider({ children }: { children: ReactNode }
       const goingToEt = to === '/et';
       const goingToIota4 = to.includes('iota-4');
       const goingToUngoc = to.includes('ungoc');
+      const goingToAngus = to.includes('angus');
+      const goingToAsc = to.includes('/subfactions/asc');
+      const goingToConas = to.includes('/subfactions/conas');
+      const goingToVirux = to.includes('/subfactions/virux');
+      const goingToFuroshiwa = to.includes('/subfactions/furoshiwa');
       setDirection(
         goingToFad ||
           goingToIca ||
@@ -84,14 +102,19 @@ export function DiagonalTransitionProvider({ children }: { children: ReactNode }
           goingToZ9 ||
           goingToEt ||
           goingToIota4 ||
-          goingToUngoc
+          goingToUngoc ||
+          goingToAngus ||
+          goingToAsc ||
+          goingToConas ||
+          goingToVirux ||
+          goingToFuroshiwa
           ? 'forward'
           : 'reverse'
       );
       setAccentTone(
-        goingToFad
+        goingToFad || goingToVirux
           ? 'teal'
-          : goingToIca
+          : goingToIca || goingToAngus
             ? 'crimson'
             : goingToTsb
               ? 'blue'
@@ -101,7 +124,7 @@ export function DiagonalTransitionProvider({ children }: { children: ReactNode }
                   ? 'amber'
               : goingToDri
                 ? 'emerald'
-                : goingToAmi || goingToIota4
+                : goingToAmi || goingToIota4 || goingToAsc
                   ? 'violet'
                   : goingToIpb
                     ? 'vermilion'
@@ -109,7 +132,7 @@ export function DiagonalTransitionProvider({ children }: { children: ReactNode }
                       ? 'orange'
                       : goingToNrc
                         ? 'fjord'
-                        : goingToSsf || goingToUngoc
+                        : goingToSsf || goingToUngoc || goingToConas
                           ? 'blue'
                           : 'white'
       );
@@ -124,7 +147,7 @@ export function DiagonalTransitionProvider({ children }: { children: ReactNode }
         setPhase('idle');
       }, 720);
     },
-    [location.pathname, navigate, phase]
+    [location.hash, location.pathname, navigate, phase]
   );
 
   return (

@@ -236,6 +236,38 @@ const ARC_TIERS = [
   },
 ];
 
+const FAD_CONTRACT_TERMS = [
+  {
+    label: 'Deployment & Recontainment',
+    detail:
+      'Granted deployment permission across Site-416. PTOLEMY is granted anomaly access strictly for approved testing (may be accompanied by other divisions; GOC may not enter containment chambers otherwise). PHYSICS is authorized to assist with anomaly recontainment when Foundation response forces are lacking.',
+  },
+  {
+    label: 'PHYSICS Clearance Grant',
+    detail:
+      'LR to HC receive Level 2 Restricted physical access. LR to MR hold Level 1 Restricted informational clearance, while HR and HC receive Level 2 Restricted informational clearance.',
+  },
+  {
+    label: 'PTOLEMY Clearance & Oversight',
+    detail:
+      'LR to HC receive Level 2 Restricted physical access and Level 2 Conditional informational clearance. All testing requires prior approval from the Ethics Committee and Develon Research Institute; information gained from testing may not be used to terminate anomalies or gain personal advantage.',
+  },
+  {
+    label: 'PSYCHE Clearance Grant',
+    detail:
+      'LR to HC receive Level 2 Restricted physical access across Sectors 0, 1, 2, CDC, and LCZ. LR to HR receive Level 1 Conditional informational access, and HC receive Level 2 Conditional informational access.',
+  },
+  {
+    label: 'Site Conduct & Foundation Benefits',
+    detail:
+      'The Destruction mandate is suspended on Site-416 grounds while Foundation containment remains secure. The Coalition provides research and technology sharing from PTOLEMY, threat-level assessment, and combative assistance during riots or raids.',
+  },
+  {
+    label: 'Contract Expiration',
+    detail: '03/03/2027 17:00 GMT · Managed under the Ethics Committee Foreign Affairs Division.',
+  },
+];
+
 export default function UngocPage() {
   const { flipTo } = usePageFlip();
   const [arcIdx, setArcIdx] = useState(0);
@@ -247,7 +279,7 @@ export default function UngocPage() {
   });
 
   useEffect(() => {
-    document.title = 'UN Global Occult Coalition | Site-416';
+    document.title = 'Global Occult Coalition | Site-416';
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
     if (icon) icon.href = '/images/ungoc-logo.png';
     window.scrollTo(0, 0);
@@ -348,11 +380,13 @@ export default function UngocPage() {
               height={34}
               className="h-8.5 w-8.5 object-contain"
             />
-            <span className="text-[15px] font-bold tracking-tight text-white">UN GOC</span>
+            <span className="text-[15px] font-bold tracking-tight text-white">
+              Global Occult Coalition
+            </span>
           </a>
 
           <nav
-            aria-label="UN GOC Navigation"
+            aria-label="Global Occult Coalition Navigation"
             className="relative hidden items-center gap-7 rounded-full border border-blue-300/20 bg-[#0c1629]/75 px-7 py-2.5 text-[13px] font-medium text-white/90 backdrop-blur-md md:flex"
           >
             <SubfactionsMenu currentPath="/subfactions/ungoc" />
@@ -763,6 +797,39 @@ export default function UngocPage() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ETHICS COMMITTEE FAD CONTRACT */}
+      <section
+        id="goc-contract"
+        className="mx-auto max-w-[1400px] border-t border-blue-400/20 px-6 py-20 sm:px-12"
+      >
+        <div className="flex flex-col justify-between gap-4 border-b border-blue-400/20 pb-8 md:flex-row md:items-end">
+          <h2 className="text-3xl font-bold tracking-tight text-white uppercase sm:text-4xl">
+            Foundation FAD Contract
+          </h2>
+          <button
+            type="button"
+            onClick={() => flipTo('/ec/fad')}
+            style={{ fontFamily: '"JetBrains Mono", monospace' }}
+            className="inline-flex w-fit items-center gap-1.5 text-xs font-semibold tracking-wider text-teal-300 uppercase transition-colors hover:text-teal-200"
+          >
+            View Foreign Affairs Division
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="divide-y divide-white/10">
+          {FAD_CONTRACT_TERMS.map((term) => (
+            <div
+              key={term.label}
+              className="grid gap-3 py-6 lg:grid-cols-[260px_1fr] lg:items-baseline"
+            >
+              <span className="text-sm font-bold text-blue-200 uppercase">{term.label}</span>
+              <p className="text-sm leading-relaxed text-white/75">{term.detail}</p>
+            </div>
+          ))}
         </div>
       </section>
 

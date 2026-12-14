@@ -187,7 +187,7 @@ const ROUTES = [
   },
   {
     route: 'subfactions/ungoc',
-    title: 'UN Global Occult Coalition · Site-416',
+    title: 'Global Occult Coalition · Site-416',
     description:
       'United Against the Paranormal. Council of 108 Coalition operating PHYSICS, PSYCHE, and PTOLEMY from Ganzir Sector-09.',
     og: 'og-ungoc.jpg',
@@ -196,12 +196,57 @@ const ROUTES = [
   },
   {
     route: 'subfactions/ungoc/psyche',
-    title: 'PSYCHE Embassy · UN Global Occult Coalition · Site-416',
+    title: 'PSYCHE Embassy · Global Occult Coalition · Site-416',
     description:
-      'External relations, negotiations, partnerships, alliances, Special Observers, and Ambassadors of the UN Global Occult Coalition.',
+      'External relations, negotiations, partnerships, alliances, Special Observers, and Ambassadors of the Global Occult Coalition.',
     og: 'og-ungoc-psyche.jpg',
     favicon: '/images/ungoc-psyche.png',
     color: '#060a12',
+  },
+  {
+    route: 'subfactions/angus',
+    title: 'ANGUS Corporation · Site-416',
+    description:
+      'Premium Anomalous Proteins, Delivered. Aberrant Nutritional Goods & Unusual Sustenance Corporation across Butchers, Ranchers, Fleshers, Reavers, and Enforcers.',
+    og: 'og-angus.jpg',
+    favicon: '/images/angus-logo.png',
+    color: '#090606',
+  },
+  {
+    route: 'subfactions/asc',
+    title: 'Apex Stellar Control · Site-416',
+    description:
+      'NASA and SpaceX remnants operating Site-416’s FEVC-01 Reactor Core and studying extraterrestrial anomalies across Stellar Tribunal, RCD, AARD, Parallax-IX, Stellar Affairs, and Orion-X.',
+    og: 'og-asc.jpg',
+    favicon: '/images/asc-logo.png',
+    color: '#07060d',
+  },
+  {
+    route: 'subfactions/conas',
+    title: 'CONAS · Site-416',
+    description:
+      'Cooperation Beyond Borders. Security Through The Unknown. Coalition of Nations for Anomalous Security across ODA, Praetor-1 Silent Watch, and Logistics & Engineering.',
+    og: 'og-conas.jpg',
+    favicon: '/images/conas-logo.png',
+    color: '#060912',
+  },
+  {
+    route: 'subfactions/virux',
+    title: 'Virux Corporation & Associates · Site-416',
+    description:
+      'Not everything anomalous is an SCP. The rest is our problem. PROP Detection Agency, Ambassador’s & Affairs Corps, Corporative Intervention Forces, and PROP Classification Doctrine.',
+    og: 'og-virux.jpg',
+    favicon: '/images/virux-logo.png',
+    color: '#050a0d',
+  },
+  {
+    route: 'subfactions/furoshiwa',
+    title: 'Furoshiwa Inc. · Site-416',
+    description:
+      'Antarctic Foundation-aligned firearms manufacturer across Icecore, Clearance, Coldframe, and The Knights of Furo, plus the 24-weapon Coldframe Firearms Handbook.',
+    og: 'og-furoshiwa.jpg',
+    favicon: '/images/furoshiwa-logo.png',
+    color: '#070c10',
   },
 ];
 

@@ -23,6 +23,11 @@ import EtPage from './pages/EtPage';
 import Iota4Page from './pages/Iota4Page';
 import UngocPage from './pages/UngocPage';
 import UngocPsycheSubpage from './pages/UngocPsycheSubpage';
+import AngusPage from './pages/AngusPage';
+import AscPage from './pages/AscPage';
+import ConasPage from './pages/ConasPage';
+import ViruxPage from './pages/ViruxPage';
+import FuroshiwaPage from './pages/FuroshiwaPage';
 import HomePage from './pages/HomePage';
 import { DiagonalTransitionProvider, usePageFlip } from './components/DiagonalTransition';
 import { CORE_DEPARTMENTS } from './components/DepartmentsDropdown';
@@ -848,6 +853,11 @@ export function App() {
           <Route path="/subfactions/iota-4" element={<Iota4Page />} />
           <Route path="/subfactions/ungoc" element={<UngocPage />} />
           <Route path="/subfactions/ungoc/psyche" element={<UngocPsycheSubpage />} />
+          <Route path="/subfactions/angus" element={<AngusPage />} />
+          <Route path="/subfactions/asc" element={<AscPage />} />
+          <Route path="/subfactions/conas" element={<ConasPage />} />
+          <Route path="/subfactions/virux" element={<ViruxPage />} />
+          <Route path="/subfactions/furoshiwa" element={<FuroshiwaPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </DiagonalTransitionProvider>
