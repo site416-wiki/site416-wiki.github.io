@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
-import { ChevronDown, ExternalLink, FileText, Newspaper } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { ChevronDown, ExternalLink, FileText, Newspaper, Pencil, Plus, RotateCcw, Trash2, X } from 'lucide-react';
 import { usePageFlip } from '../components/DiagonalTransition';
 import { CORE_DEPARTMENTS } from '../components/DepartmentsDropdown';
+import { useCms } from '../components/CmsProvider';
 
 interface IpbRole {
   title: string;
@@ -58,7 +59,10 @@ interface NewsletterIssue {
   openUrl: string;
 }
 
-const NEWSLETTERS: NewsletterIssue[] = [
+const MAX_NEWSLETTER_ISSUES = 4;
+const IPB_NEWSLETTERS_KEY = '__ipb_newsletters__';
+
+const DEFAULT_NEWSLETTERS: NewsletterIssue[] = [
   {
     id: 'dec-09-2026',
     shortLabel: 'Dec 09, 2026',
@@ -95,16 +99,47 @@ const NEWSLETTERS: NewsletterIssue[] = [
     embedUrl: 'https://site416ipb.github.io/416IPB/IPB160226.pdf',
     openUrl: 'https://site416ipb.github.io/416IPB/IPB160226.pdf',
   },
-  {
-    id: 'feb-02-2026',
-    shortLabel: 'Feb 02, 2026',
-    title: 'Site-416 IPB Pilot Issue',
-    date: 'February 02, 2026',
-    edition: 'Initial Pilot Issue',
-    embedUrl: 'https://site416ipb.github.io/416IPB/IPB010226.pdf',
-    openUrl: 'https://site416ipb.github.io/416IPB/IPB010226.pdf',
-  },
 ];
+
+/**
+ * Converts a Google Drive share link (/file/d/ID/view or ?id=ID) into both
+ * an embeddable /preview URL and a clean /view URL. Direct PDF URLs pass through as-is.
+ */
+function normalizeNewsletterUrls(rawUrl: string): { embedUrl: string; openUrl: string } {
+  const trimmed = rawUrl.trim();
+  const driveFileMatch = trimmed.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (driveFileMatch) {
+    const id = driveFileMatch[1];
+    return {
+      embedUrl: `https://drive.google.com/file/d/${id}/preview`,
+      openUrl: `https://drive.google.com/file/d/${id}/view?usp=sharing`,
+    };
+  }
+  const driveIdMatch = trimmed.match(/drive\.google\.com\/(?:open|uc)\?.*id=([a-zA-Z0-9_-]+)/);
+  if (driveIdMatch) {
+    const id = driveIdMatch[1];
+    return {
+      embedUrl: `https://drive.google.com/file/d/${id}/preview`,
+      openUrl: `https://drive.google.com/file/d/${id}/view?usp=sharing`,
+    };
+  }
+  return { embedUrl: trimmed, openUrl: trimmed };
+}
+
+function formatTodayLabels(): { shortLabel: string; fullDate: string } {
+  const now = new Date();
+  const shortLabel = now.toLocaleDateString('en-US', {
+    month: 'short',
+    day: '2-digit',
+    year: 'numeric',
+  });
+  const fullDate = now.toLocaleDateString('en-US', {
+    month: 'long',
+    day: '2-digit',
+    year: 'numeric',
+  });
+  return { shortLabel, fullDate };
+}
 
 const PRESS_GALLERY = [
   {
@@ -142,9 +177,21 @@ const RECRUITMENT_PREREQS = [
 
 export default function IpbPage() {
   const { flipTo } = usePageFlip();
+  const { activePage, editMode, isFmEditSession, canEditRoute, updateDraft } = useCms();
+  const canManageNewsletters = editMode && isFmEditSession && canEditRoute('/ipb');
+
   const [openMenu, setOpenMenu] = useState<'departments' | null>(null);
   const [activeIssueIdx, setActiveIssueIdx] = useState(0);
   const [swipeDir, setSwipeDir] = useState<'left' | 'right' | null>(null);
+
+  // IPB Weekly Newsletter Manager modal state (FM Edit Mode only)
+  const [managerOpen, setManagerOpen] = useState(false);
+  const [editingIssueId, setEditingIssueId] = useState<string | null>(null);
+  const [formShortLabel, setFormShortLabel] = useState('');
+  const [formDate, setFormDate] = useState('');
+  const [formTitle, setFormTitle] = useState('416-IPB Newsletter');
+  const [formUrl, setFormUrl] = useState('');
+  const [formError, setFormError] = useState<string | null>(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -153,11 +200,122 @@ export default function IpbPage() {
     if (icon) icon.href = '/images/ipb-logo.png';
   }, []);
 
-  const activeIssue = NEWSLETTERS[activeIssueIdx];
+  const newsletters = useMemo<NewsletterIssue[]>(() => {
+    const raw = activePage.text_overrides?.[IPB_NEWSLETTERS_KEY]?.text;
+    if (!raw) return DEFAULT_NEWSLETTERS;
+    try {
+      const parsed = JSON.parse(raw) as NewsletterIssue[];
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed.slice(0, MAX_NEWSLETTER_ISSUES);
+      }
+    } catch {
+      // Fallback to default archive if corrupted
+    }
+    return DEFAULT_NEWSLETTERS;
+  }, [activePage.text_overrides]);
+
+  const safeIssueIdx = Math.min(activeIssueIdx, Math.max(0, newsletters.length - 1));
+  const activeIssue = newsletters[safeIssueIdx] ?? DEFAULT_NEWSLETTERS[0];
+
+  const saveNewsletterList = (nextList: NewsletterIssue[]) => {
+    const trimmed = nextList.slice(0, MAX_NEWSLETTER_ISSUES);
+    updateDraft((prev) => ({
+      ...prev,
+      text_overrides: {
+        ...prev.text_overrides,
+        [IPB_NEWSLETTERS_KEY]: {
+          text: JSON.stringify(trimmed),
+        },
+      },
+    }));
+  };
+
+  const openNewIssueForm = () => {
+    const today = formatTodayLabels();
+    setEditingIssueId(null);
+    setFormShortLabel(today.shortLabel);
+    setFormDate(today.fullDate);
+    setFormTitle('416-IPB Newsletter');
+    setFormUrl('');
+    setFormError(null);
+    setManagerOpen(true);
+  };
+
+  const openEditIssueForm = (issue: NewsletterIssue) => {
+    setEditingIssueId(issue.id);
+    setFormShortLabel(issue.shortLabel);
+    setFormDate(issue.date);
+    setFormTitle(issue.title);
+    setFormUrl(issue.openUrl || issue.embedUrl);
+    setFormError(null);
+    setManagerOpen(true);
+  };
+
+  const handleSaveIssue = () => {
+    const shortLabel = formShortLabel.trim();
+    const date = formDate.trim() || shortLabel;
+    const title = formTitle.trim() || '416-IPB Newsletter';
+    const rawUrl = formUrl.trim();
+    if (!shortLabel) {
+      setFormError('Enter a tab date label (e.g. Dec 16, 2026).');
+      return;
+    }
+    if (!rawUrl || !/^https?:\/\//i.test(rawUrl)) {
+      setFormError('Enter a valid Google Drive share link or direct PDF URL (https://...).');
+      return;
+    }
+    const { embedUrl, openUrl } = normalizeNewsletterUrls(rawUrl);
+
+    if (editingIssueId) {
+      const updated = newsletters.map((n) =>
+        n.id === editingIssueId
+          ? { ...n, shortLabel, date, title, embedUrl, openUrl }
+          : n
+      );
+      saveNewsletterList(updated);
+    } else {
+      const newIssue: NewsletterIssue = {
+        id: `issue-${Date.now().toString(36)}`,
+        shortLabel,
+        title,
+        date,
+        edition: 'Weekly Dispatch',
+        embedUrl,
+        openUrl,
+      };
+      // Prepend newest issue and drop the oldest so exactly 4 issues remain
+      const next = [newIssue, ...newsletters].slice(0, MAX_NEWSLETTER_ISSUES);
+      saveNewsletterList(next);
+      setActiveIssueIdx(0);
+    }
+    setEditingIssueId(null);
+    setFormUrl('');
+    setFormError(null);
+  };
+
+  const handleDeleteIssue = (id: string) => {
+    if (newsletters.length <= 1) return;
+    const next = newsletters.filter((n) => n.id !== id);
+    saveNewsletterList(next);
+    setActiveIssueIdx(0);
+    if (editingIssueId === id) {
+      setEditingIssueId(null);
+    }
+  };
+
+  const handleResetNewsletters = () => {
+    updateDraft((prev) => {
+      const nextOverrides = { ...prev.text_overrides };
+      delete nextOverrides[IPB_NEWSLETTERS_KEY];
+      return { ...prev, text_overrides: nextOverrides };
+    });
+    setActiveIssueIdx(0);
+    setEditingIssueId(null);
+  };
 
   const handleSelectIssue = (idx: number) => {
-    if (idx === activeIssueIdx) return;
-    setSwipeDir(idx > activeIssueIdx ? 'left' : 'right');
+    if (idx === safeIssueIdx) return;
+    setSwipeDir(idx > safeIssueIdx ? 'left' : 'right');
     setActiveIssueIdx(idx);
   };
 
@@ -443,44 +601,278 @@ export default function IpbPage() {
             </h2>
           </div>
 
-          <a
-            href={activeIssue.openUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 self-start rounded-full border border-[#e5d8c5]/25 px-4 py-2 text-xs font-medium text-[#f3ece1] transition hover:border-[#d94e34] hover:bg-[#d94e34]/15 md:self-auto"
-          >
-            <FileText className="h-3.5 w-3.5 text-[#e85d42]" aria-hidden="true" />
-            <span>Open {activeIssue.shortLabel} PDF</span>
-            <ExternalLink className="h-3 w-3 opacity-70" aria-hidden="true" />
-          </a>
+          <div className="flex flex-wrap items-center gap-2.5 self-start md:self-auto">
+            {canManageNewsletters ? (
+              <button
+                type="button"
+                data-cms-ui="true"
+                onClick={openNewIssueForm}
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white px-4 py-2 text-xs font-semibold text-[#0b0b0c] transition hover:bg-zinc-200"
+              >
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Manage Weekly Issues ({newsletters.length}/{MAX_NEWSLETTER_ISSUES})</span>
+              </button>
+            ) : null}
+
+            <a
+              href={activeIssue.openUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-[#e5d8c5]/25 px-4 py-2 text-xs font-medium text-[#f3ece1] transition hover:border-[#d94e34] hover:bg-[#d94e34]/15"
+            >
+              <FileText className="h-3.5 w-3.5 text-[#e85d42]" aria-hidden="true" />
+              <span>Open {activeIssue.shortLabel} PDF</span>
+              <ExternalLink className="h-3 w-3 opacity-70" aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
-        {/* Issue Selector Strip */}
+        {/* Issue Selector Strip (Rolling 4-Issue Archive) */}
         <div
           role="tablist"
           aria-label="Published IPB Newsletters"
-          className="mb-8 flex flex-wrap gap-2 border-b border-[#e5d8c5]/15 pb-4"
+          className="mb-8 flex flex-wrap items-center gap-2 border-b border-[#e5d8c5]/15 pb-4"
         >
-          {NEWSLETTERS.map((issue, idx) => {
-            const isSelected = idx === activeIssueIdx;
+          {newsletters.map((issue, idx) => {
+            const isSelected = idx === safeIssueIdx;
             return (
-              <button
-                key={issue.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => handleSelectIssue(idx)}
-                className={`rounded-full px-4 py-2 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d94e34] ${
-                  isSelected
-                    ? 'bg-[#f3ece1] text-[#0c0b09]'
-                    : 'border border-[#e5d8c5]/15 bg-transparent text-[#f3ece1]/70 hover:border-[#e5d8c5]/35 hover:text-[#f3ece1]'
-                }`}
-              >
-                {issue.shortLabel}
-              </button>
+              <div key={issue.id} className="inline-flex items-center gap-1">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => handleSelectIssue(idx)}
+                  className={`rounded-full px-4 py-2 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d94e34] ${
+                    isSelected
+                      ? 'bg-[#f3ece1] text-[#0c0b09]'
+                      : 'border border-[#e5d8c5]/15 bg-transparent text-[#f3ece1]/70 hover:border-[#e5d8c5]/35 hover:text-[#f3ece1]'
+                  }`}
+                >
+                  {issue.shortLabel}
+                </button>
+                {canManageNewsletters ? (
+                  <button
+                    type="button"
+                    data-cms-ui="true"
+                    onClick={() => openEditIssueForm(issue)}
+                    title={`Edit ${issue.shortLabel}`}
+                    className="rounded-full border border-white/15 bg-[#121214] p-1.5 text-zinc-300 transition hover:bg-white/15 hover:text-white"
+                  >
+                    <Pencil className="h-3 w-3" aria-hidden="true" />
+                  </button>
+                ) : null}
+              </div>
             );
           })}
         </div>
+
+        {/* FM Weekly Newsletter Manager Modal (Edit Mode Only) */}
+        {canManageNewsletters && managerOpen ? (
+          <div
+            data-cms-ui="true"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+            onMouseDown={(e) => {
+              if (e.target === e.currentTarget) setManagerOpen(false);
+            }}
+          >
+            <div className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/15 bg-[#121214] text-zinc-100 shadow-2xl">
+              <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+                <div>
+                  <h3 className="text-sm font-semibold text-white">
+                    IPB Weekly Newsletter Manager
+                  </h3>
+                  <p className="mt-0.5 text-xs text-zinc-400">
+                    Keeps a rolling window of {MAX_NEWSLETTER_ISSUES} issues. Publishing a new week automatically rotates out the oldest issue.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setManagerOpen(false)}
+                  className="rounded-lg p-1.5 text-zinc-400 hover:bg-white/10 hover:text-white"
+                  aria-label="Close newsletter manager"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+
+              <div className="max-h-[75vh] space-y-5 overflow-y-auto p-5">
+                {/* Active Rolling 4 List */}
+                <div>
+                  <div className="mb-2 flex items-center justify-between">
+                    <span className="text-[11px] font-semibold tracking-wider text-zinc-400 uppercase">
+                      Active Issues ({newsletters.length} / {MAX_NEWSLETTER_ISSUES})
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleResetNewsletters}
+                      className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] text-zinc-400 hover:bg-white/10 hover:text-white"
+                    >
+                      <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                      Reset Defaults
+                    </button>
+                  </div>
+                  <div className="divide-y divide-white/10 rounded-xl border border-white/10 bg-[#0b0b0c]">
+                    {newsletters.map((issue, idx) => (
+                      <div
+                        key={issue.id}
+                        className="flex items-center justify-between gap-3 px-3.5 py-2.5"
+                      >
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs font-semibold text-white">
+                              {issue.shortLabel}
+                            </span>
+                            {idx === 0 ? (
+                              <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-medium text-zinc-200">
+                                Latest
+                              </span>
+                            ) : null}
+                            {idx === MAX_NEWSLETTER_ISSUES - 1 && !editingIssueId ? (
+                              <span className="rounded bg-red-500/15 px-1.5 py-0.5 text-[10px] font-medium text-red-300">
+                                Next to rotate out
+                              </span>
+                            ) : null}
+                          </div>
+                          <div className="truncate text-[11px] text-zinc-400">
+                            {issue.title} · {issue.date}
+                          </div>
+                        </div>
+                        <div className="flex shrink-0 items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => openEditIssueForm(issue)}
+                            className="rounded-lg p-1.5 text-zinc-400 hover:bg-white/10 hover:text-white"
+                            title="Edit issue"
+                          >
+                            <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                          </button>
+                          <button
+                            type="button"
+                            disabled={newsletters.length <= 1}
+                            onClick={() => handleDeleteIssue(issue.id)}
+                            className="rounded-lg p-1.5 text-zinc-400 hover:bg-red-500/15 hover:text-red-300 disabled:opacity-30"
+                            title="Remove issue"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Add / Edit Form */}
+                <div className="space-y-3 rounded-xl border border-white/10 bg-[#18181b] p-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-white">
+                      {editingIssueId ? 'Edit Issue' : "Add This Week's Issue"}
+                    </span>
+                    {editingIssueId ? (
+                      <button
+                        type="button"
+                        onClick={openNewIssueForm}
+                        className="text-[11px] text-zinc-400 hover:text-white"
+                      >
+                        Switch to Add New
+                      </button>
+                    ) : null}
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div>
+                      <label className="mb-1 block text-[11px] text-zinc-400">
+                        Tab Date Label
+                      </label>
+                      <input
+                        type="text"
+                        value={formShortLabel}
+                        onChange={(e) => setFormShortLabel(e.target.value)}
+                        placeholder="Dec 16, 2026"
+                        className="w-full rounded-lg border border-white/15 bg-[#0b0b0c] px-3 py-2 text-xs text-white placeholder:text-zinc-500 focus:border-white/40 focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-[11px] text-zinc-400">
+                        Full Date
+                      </label>
+                      <input
+                        type="text"
+                        value={formDate}
+                        onChange={(e) => setFormDate(e.target.value)}
+                        placeholder="December 16, 2026"
+                        className="w-full rounded-lg border border-white/15 bg-[#0b0b0c] px-3 py-2 text-xs text-white placeholder:text-zinc-500 focus:border-white/40 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-[11px] text-zinc-400">
+                      Issue Title
+                    </label>
+                    <input
+                      type="text"
+                      value={formTitle}
+                      onChange={(e) => setFormTitle(e.target.value)}
+                      placeholder="416-IPB Newsletter"
+                      className="w-full rounded-lg border border-white/15 bg-[#0b0b0c] px-3 py-2 text-xs text-white placeholder:text-zinc-500 focus:border-white/40 focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-[11px] text-zinc-400">
+                      Google Drive Share Link or Direct PDF URL
+                    </label>
+                    <input
+                      type="url"
+                      value={formUrl}
+                      onChange={(e) => setFormUrl(e.target.value)}
+                      placeholder="https://drive.google.com/file/d/.../view?usp=sharing"
+                      className="w-full rounded-lg border border-white/15 bg-[#0b0b0c] px-3 py-2 text-xs text-white placeholder:text-zinc-500 focus:border-white/40 focus:outline-none"
+                    />
+                    <p className="mt-1 text-[11px] text-zinc-500">
+                      Google Drive share links are automatically converted into embedded reader previews.
+                    </p>
+                  </div>
+
+                  {!editingIssueId && newsletters.length >= MAX_NEWSLETTER_ISSUES ? (
+                    <div className="rounded-lg border border-white/10 bg-[#0b0b0c] px-3 py-2 text-[11px] text-zinc-300">
+                      Adding this issue will automatically remove the oldest issue (
+                      <strong className="text-white">
+                        {newsletters[newsletters.length - 1]?.shortLabel}
+                      </strong>
+                      ) to keep {MAX_NEWSLETTER_ISSUES} active issues.
+                    </div>
+                  ) : null}
+
+                  {formError ? (
+                    <div className="text-xs text-red-400">{formError}</div>
+                  ) : null}
+
+                  <div className="flex items-center justify-end gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setManagerOpen(false)}
+                      className="rounded-lg border border-white/15 px-3.5 py-2 text-xs font-medium text-zinc-300 hover:bg-white/10"
+                    >
+                      Done
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleSaveIssue}
+                      className="rounded-lg bg-white px-4 py-2 text-xs font-semibold text-[#0b0b0c] hover:bg-zinc-200"
+                    >
+                      {editingIssueId ? 'Save Issue Changes' : 'Add Issue (Rotate Oldest)'}
+                    </button>
+                  </div>
+                </div>
+
+                <p className="text-[11px] text-zinc-500">
+                  Changes are staged in your current draft. Click <strong className="text-zinc-300">Save &amp; Publish</strong> in the top editor bar when ready to push live.
+                </p>
+              </div>
+            </div>
+          </div>
+        ) : null}
 
         {/* Embedded Newsletter Reader */}
         <div
