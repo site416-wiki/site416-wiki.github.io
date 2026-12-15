@@ -1,7 +1,20 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Search } from 'lucide-react';
+import {
+  ArrowRight,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  ImagePlus,
+  Link2,
+  Search,
+  Trash2,
+  Upload,
+} from 'lucide-react';
 import { usePageFlip } from '../components/DiagonalTransition';
 import { CORE_DEPARTMENTS } from '../components/DepartmentsDropdown';
+import { useCms } from '../components/CmsProvider';
+import { mirrorExternalImageUrl, uploadCmsImage } from '../lib/cmsStore';
 import type { CdrpRecord, CdrpRegistryPayload } from '../types';
 
 const PAGE_SIZE = 20;
@@ -47,13 +60,24 @@ const TYPE_TIERS = [
   },
 ];
 
-const HIERARCHY = [
+const HIERARCHY: Array<{
+  tier: string;
+  role: string;
+  scope: string;
+  description: string;
+  image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageAlt?: string;
+  slotKey?: string;
+}> = [
   {
     tier: '01',
     role: 'Project Lead & Co-Lead',
     scope: 'Executive Command',
     description:
       'Highest executive leadership of the Class-D Reform Programme, overseeing programme direction, departmental treaties, and the ICA × CDRP Punishment Agreement.',
+    slotKey: 'slot::cdrp-lead',
   },
   {
     tier: '02',
@@ -61,6 +85,7 @@ const HIERARCHY = [
     scope: 'Programme Administration',
     description:
       'Directs departmental coordination, handbook maintenance, and Correctional Office (CO) oversight across the programme.',
+    slotKey: 'slot::cdrp-pm',
   },
   {
     tier: '03',
@@ -68,6 +93,7 @@ const HIERARCHY = [
     scope: 'Operations Oversight & Approvals',
     description:
       'Oversees all operations of the Class-D Reform Programme. Promoted through sustained dedication and contribution, holding authority to approve or deny morphs and D-number registration requests.',
+    slotKey: 'slot::cdrp-em',
   },
   {
     tier: '04',
@@ -75,6 +101,7 @@ const HIERARCHY = [
     scope: 'TSEM Vetting & Case Review',
     description:
       'Conducts Type-Set Evaluation Meetings (TSEMs) for registered Class-D personnel, reviews Advisory Board notes, and files independent evaluations. Cannot approve morphs, D-number registrations, or change classifications outside a TSEM with Executive Manager+ approval.',
+    slotKey: 'slot::cdrp-ebm',
   },
   {
     tier: '05',
@@ -89,7 +116,17 @@ const HIERARCHY = [
   },
 ];
 
-const CO_SUBUNITS = [
+const CO_SUBUNITS: Array<{
+  code: string;
+  hp: string;
+  name: string;
+  description: string;
+  image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageAlt?: string;
+  slotKey?: string;
+}> = [
   {
     code: 'SET',
     hp: '115 HP',
@@ -118,6 +155,7 @@ const CO_SUBUNITS = [
     name: 'Advanced Suppression Team',
     description:
       'Situational force activated by Command or the Advisory Board to suppress Class-D insurrections, riots, or system abuse where standard enforcement is insufficient. Promoted from exemplary SET or MET officers.',
+    slotKey: 'slot::cdrp-ast',
   },
 ];
 
@@ -198,8 +236,183 @@ function highlightAmber(text: string, query: string) {
   );
 }
 
+function StaggeredImageSlot({
+  slotKey,
+  label,
+  className,
+  canEdit,
+  src,
+  alt,
+  onSet,
+  onClear,
+}: {
+  slotKey: string;
+  label: string;
+  className: string;
+  canEdit: boolean;
+  src?: string;
+  alt?: string;
+  onSet: (slotKey: string, nextSrc: string, nextAlt: string) => void;
+  onClear: (slotKey: string) => void;
+}) {
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+
+  const handleUpload = async (file: File) => {
+    setBusy(true);
+    try {
+      const uploadedUrl = await uploadCmsImage(file, 'cdrp');
+      onSet(slotKey, uploadedUrl, label);
+    } catch {
+      // ignore
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handlePasteUrl = async () => {
+    const raw = window.prompt(`Paste image URL for ${label}:`, src || '');
+    if (!raw || !raw.trim()) return;
+    setBusy(true);
+    try {
+      const mirrored = await mirrorExternalImageUrl(raw.trim(), 'cdrp');
+      onSet(slotKey, mirrored.url, label);
+    } catch {
+      onSet(slotKey, raw.trim(), label);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (src) {
+    return (
+      <div
+        data-cms-ignore="true"
+        className={`group relative w-full max-w-[240px] overflow-hidden rounded-2xl border border-white/10 bg-[#14100a] ${className}`}
+      >
+        <img
+          src={src}
+          alt={alt || label}
+          loading="lazy"
+          className="h-auto w-full object-cover"
+        />
+        {canEdit ? (
+          <div
+            data-cms-ui="true"
+            className="absolute inset-0 flex items-center justify-center gap-1.5 bg-black/65 opacity-0 transition-opacity group-hover:opacity-100"
+          >
+            <input
+              ref={fileRef}
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) void handleUpload(f);
+                e.target.value = '';
+              }}
+            />
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => fileRef.current?.click()}
+              className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#0b0b0c] hover:bg-zinc-200"
+              title="Upload replacement image"
+            >
+              <Upload className="h-3 w-3" aria-hidden="true" />
+              {busy ? '...' : 'Replace'}
+            </button>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => void handlePasteUrl()}
+              className="rounded-lg border border-white/25 bg-[#121214] p-1.5 text-white hover:bg-white/15"
+              title="Paste image URL"
+            >
+              <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => onClear(slotKey)}
+              className="rounded-lg border border-red-400/35 bg-red-950/80 p-1.5 text-red-200 hover:bg-red-900"
+              title="Remove image"
+            >
+              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+
+  if (!canEdit) return null;
+
+  return (
+    <div
+      data-cms-ignore="true"
+      data-cms-ui="true"
+      className={`flex aspect-[4/4] w-full max-w-[240px] flex-col items-center justify-center gap-2.5 rounded-2xl border border-dashed border-amber-300/30 bg-[#14100a]/80 p-4 text-center ${className}`}
+    >
+      <input
+        ref={fileRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onChange={(e) => {
+          const f = e.target.files?.[0];
+          if (f) void handleUpload(f);
+          e.target.value = '';
+        }}
+      />
+      <ImagePlus className="h-6 w-6 text-amber-300/60" aria-hidden="true" />
+      <div className="text-[11px] font-medium text-white/75">{label}</div>
+      <div className="flex items-center gap-1.5">
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => fileRef.current?.click()}
+          className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#0b0b0c] hover:bg-zinc-200"
+        >
+          <Upload className="h-3 w-3" aria-hidden="true" />
+          {busy ? 'Uploading...' : 'Upload'}
+        </button>
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void handlePasteUrl()}
+          className="inline-flex items-center gap-1 rounded-lg border border-white/20 bg-[#121214] px-2 py-1.5 text-[11px] font-medium text-zinc-200 hover:bg-white/10"
+        >
+          <Link2 className="h-3 w-3" aria-hidden="true" />
+          URL
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function CdrpPage() {
   const { flipTo } = usePageFlip();
+  const { activePage, editMode, isFmEditSession, canEditRoute, updateDraft } = useCms();
+  const canEditSlots = editMode && isFmEditSession && canEditRoute('/cdrp');
+
+  const setSlotImage = (slotKey: string, src: string, alt: string) => {
+    updateDraft((prev) => ({
+      ...prev,
+      image_overrides: {
+        ...prev.image_overrides,
+        [slotKey]: { src, alt, hidden: false },
+      },
+    }));
+  };
+
+  const clearSlotImage = (slotKey: string) => {
+    updateDraft((prev) => {
+      const next = { ...prev.image_overrides };
+      delete next[slotKey];
+      return { ...prev, image_overrides: next };
+    });
+  };
   const [openMenu, setOpenMenu] = useState<'departments' | 'gangs' | null>(null);
   const [typeDropdownOpen, setTypeDropdownOpen] = useState(false);
   const typeDropdownRef = useRef<HTMLDivElement>(null);
@@ -553,41 +766,79 @@ export default function CdrpPage() {
         </div>
 
         <div className="divide-y divide-white/10">
-          {HIERARCHY.map((h, idx) =>
-            h.image ? (
-              <div
-                key={h.role}
-                className={`grid items-center gap-8 py-10 ${
-                  idx % 2 === 1 ? 'lg:grid-cols-[240px_1fr]' : 'lg:grid-cols-[1fr_240px]'
-                }`}
-              >
+          {HIERARCHY.map((h, idx) => {
+            const slotOverride = h.slotKey ? activePage.image_overrides?.[h.slotKey] : undefined;
+            const slotSrc = slotOverride && !slotOverride.hidden ? slotOverride.src : undefined;
+            const showSlot = Boolean(h.slotKey && (slotSrc || canEditSlots));
+            if (h.image) {
+              return (
                 <div
-                  className={`grid gap-4 lg:grid-cols-[240px_1fr] lg:items-start ${
-                    idx % 2 === 1 ? 'lg:order-2' : 'lg:order-1'
+                  key={h.role}
+                  className={`grid items-center gap-8 py-10 ${
+                    idx % 2 === 1 ? 'lg:grid-cols-[240px_1fr]' : 'lg:grid-cols-[1fr_240px]'
                   }`}
                 >
-                  <div>
-                    <h3 className="text-lg font-bold text-white">{h.role}</h3>
-                    <p className="mt-1 text-xs text-amber-200/70">{h.scope}</p>
+                  <div
+                    className={`grid gap-4 lg:grid-cols-[240px_1fr] lg:items-start ${
+                      idx % 2 === 1 ? 'lg:order-2' : 'lg:order-1'
+                    }`}
+                  >
+                    <div>
+                      <h3 className="text-lg font-bold text-white">{h.role}</h3>
+                      <p className="mt-1 text-xs text-amber-200/70">{h.scope}</p>
+                    </div>
+                    <p className="text-sm leading-relaxed text-white/75">{h.description}</p>
                   </div>
-                  <p className="text-sm leading-relaxed text-white/75">{h.description}</p>
+                  <div
+                    className={`w-full max-w-[240px] overflow-hidden rounded-2xl border border-white/10 bg-[#14100a] ${
+                      idx % 2 === 1 ? 'lg:order-1' : 'lg:order-2 lg:justify-self-end'
+                    }`}
+                  >
+                    <img
+                      src={h.image}
+                      alt={h.imageAlt}
+                      width={h.imageWidth}
+                      height={h.imageHeight}
+                      loading="lazy"
+                      className="h-auto w-full object-cover"
+                    />
+                  </div>
                 </div>
+              );
+            }
+            if (showSlot && h.slotKey) {
+              return (
                 <div
-                  className={`w-full max-w-[240px] overflow-hidden rounded-2xl border border-white/10 bg-[#14100a] ${
-                    idx % 2 === 1 ? 'lg:order-1' : 'lg:order-2 lg:justify-self-end'
+                  key={h.role}
+                  className={`grid items-center gap-8 py-10 ${
+                    idx % 2 === 1 ? 'lg:grid-cols-[240px_1fr]' : 'lg:grid-cols-[1fr_240px]'
                   }`}
                 >
-                  <img
-                    src={h.image}
-                    alt={h.imageAlt}
-                    width={h.imageWidth}
-                    height={h.imageHeight}
-                    loading="lazy"
-                    className="h-auto w-full object-cover"
+                  <div
+                    className={`grid gap-4 lg:grid-cols-[240px_1fr] lg:items-start ${
+                      idx % 2 === 1 ? 'lg:order-2' : 'lg:order-1'
+                    }`}
+                  >
+                    <div>
+                      <h3 className="text-lg font-bold text-white">{h.role}</h3>
+                      <p className="mt-1 text-xs text-amber-200/70">{h.scope}</p>
+                    </div>
+                    <p className="text-sm leading-relaxed text-white/75">{h.description}</p>
+                  </div>
+                  <StaggeredImageSlot
+                    slotKey={h.slotKey}
+                    label={`${h.role} Uniform`}
+                    className={idx % 2 === 1 ? 'lg:order-1' : 'lg:order-2 lg:justify-self-end'}
+                    canEdit={canEditSlots}
+                    src={slotSrc}
+                    alt={slotOverride?.alt}
+                    onSet={setSlotImage}
+                    onClear={clearSlotImage}
                   />
                 </div>
-              </div>
-            ) : (
+              );
+            }
+            return (
               <div
                 key={h.role}
                 className="grid gap-4 py-8 lg:grid-cols-[260px_1fr] lg:items-start"
@@ -598,8 +849,8 @@ export default function CdrpPage() {
                 </div>
                 <p className="text-sm leading-relaxed text-white/75">{h.description}</p>
               </div>
-            )
-          )}
+            );
+          })}
         </div>
       </section>
 
@@ -636,48 +887,93 @@ export default function CdrpPage() {
 
         {/* Staggered Correctional Office Subunits */}
         <div className="divide-y divide-white/10">
-          {CO_SUBUNITS.map((sub, idx) =>
-            sub.image ? (
-              <div
-                key={sub.code}
-                className={`grid items-center gap-8 py-10 lg:gap-12 ${
-                  idx % 2 === 1 ? 'md:grid-cols-[1fr_240px]' : 'md:grid-cols-[240px_1fr]'
-                }`}
-              >
+          {CO_SUBUNITS.map((sub, idx) => {
+            const slotOverride = sub.slotKey ? activePage.image_overrides?.[sub.slotKey] : undefined;
+            const slotSrc = slotOverride && !slotOverride.hidden ? slotOverride.src : undefined;
+            const showSlot = Boolean(sub.slotKey && (slotSrc || canEditSlots));
+            if (sub.image) {
+              return (
                 <div
-                  className={`w-full max-w-[240px] overflow-hidden rounded-2xl border border-white/10 bg-[#14100a] ${
-                    idx % 2 === 1 ? 'md:order-2 md:justify-self-end' : 'md:order-1'
+                  key={sub.code}
+                  className={`grid items-center gap-8 py-10 lg:gap-12 ${
+                    idx % 2 === 1 ? 'md:grid-cols-[1fr_240px]' : 'md:grid-cols-[240px_1fr]'
                   }`}
                 >
-                  <img
-                    src={sub.image}
-                    alt={sub.imageAlt}
-                    width={sub.imageWidth}
-                    height={sub.imageHeight}
-                    loading="lazy"
-                    className="h-auto w-full object-cover"
-                  />
-                </div>
-                <div
-                  className={`border-l-2 border-amber-500/50 pl-5 ${
-                    idx % 2 === 1 ? 'md:order-1' : 'md:order-2'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="text-xs font-extrabold tracking-widest text-amber-400">
-                      {sub.code}
-                    </span>
-                    <span className="text-xs font-semibold text-white/60 tabular-nums">
-                      {sub.hp}
-                    </span>
+                  <div
+                    className={`w-full max-w-[240px] overflow-hidden rounded-2xl border border-white/10 bg-[#14100a] ${
+                      idx % 2 === 1 ? 'md:order-2 md:justify-self-end' : 'md:order-1'
+                    }`}
+                  >
+                    <img
+                      src={sub.image}
+                      alt={sub.imageAlt}
+                      width={sub.imageWidth}
+                      height={sub.imageHeight}
+                      loading="lazy"
+                      className="h-auto w-full object-cover"
+                    />
                   </div>
-                  <h3 className="mt-1 text-2xl font-bold text-white">{sub.name}</h3>
-                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/75">
-                    {sub.description}
-                  </p>
+                  <div
+                    className={`border-l-2 border-amber-500/50 pl-5 ${
+                      idx % 2 === 1 ? 'md:order-1' : 'md:order-2'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="text-xs font-extrabold tracking-widest text-amber-400">
+                        {sub.code}
+                      </span>
+                      <span className="text-xs font-semibold text-white/60 tabular-nums">
+                        {sub.hp}
+                      </span>
+                    </div>
+                    <h3 className="mt-1 text-2xl font-bold text-white">{sub.name}</h3>
+                    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/75">
+                      {sub.description}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ) : (
+              );
+            }
+            if (showSlot && sub.slotKey) {
+              return (
+                <div
+                  key={sub.code}
+                  className={`grid items-center gap-8 py-10 lg:gap-12 ${
+                    idx % 2 === 1 ? 'md:grid-cols-[1fr_240px]' : 'md:grid-cols-[240px_1fr]'
+                  }`}
+                >
+                  <StaggeredImageSlot
+                    slotKey={sub.slotKey}
+                    label={`${sub.code} Uniform`}
+                    className={idx % 2 === 1 ? 'md:order-2 md:justify-self-end' : 'md:order-1'}
+                    canEdit={canEditSlots}
+                    src={slotSrc}
+                    alt={slotOverride?.alt}
+                    onSet={setSlotImage}
+                    onClear={clearSlotImage}
+                  />
+                  <div
+                    className={`border-l-2 border-amber-500/50 pl-5 ${
+                      idx % 2 === 1 ? 'md:order-1' : 'md:order-2'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="text-xs font-extrabold tracking-widest text-amber-400">
+                        {sub.code}
+                      </span>
+                      <span className="text-xs font-semibold text-white/60 tabular-nums">
+                        {sub.hp}
+                      </span>
+                    </div>
+                    <h3 className="mt-1 text-2xl font-bold text-white">{sub.name}</h3>
+                    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/75">
+                      {sub.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            }
+            return (
               <div key={sub.code} className="py-10">
                 <div className="border-l-2 border-amber-500/50 pl-5">
                   <div className="flex items-center gap-3">
@@ -694,8 +990,8 @@ export default function CdrpPage() {
                   </p>
                 </div>
               </div>
-            )
-          )}
+            );
+          })}
         </div>
 
         <div>

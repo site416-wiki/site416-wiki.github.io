@@ -112,6 +112,8 @@ export interface CmsTextOverride {
   html?: string;
   href?: string;
   fontFamily?: string;
+  /** Plain text of the ORIGINAL element this edit replaced. Used to skip the edit if the page layout changed. */
+  orig?: string;
 }
 
 export interface CmsSectionStyle {

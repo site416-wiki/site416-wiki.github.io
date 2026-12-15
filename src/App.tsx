@@ -77,11 +77,11 @@ interface CoeArticle {
 const ARTICLES = coeData as CoeArticle[];
 
 const COUNCIL_SEATS = [
-  { seat: 'E5C-1', codename: '“Adytum”', role: 'Chairpersonship' },
-  { seat: 'E5C-2', codename: '“Rubrix”', role: 'Chairpersonship' },
-  { seat: 'E5C-3', codename: '“Archivist”', role: 'Ethics Council' },
-  { seat: 'E5C-4', codename: '“Seiðr”', role: 'Ethics Council' },
-  { seat: 'E5C-5', codename: '[REDACTED]', role: 'Ethics Council' },
+  { seat: 'E5C-1', codename: '“Adytum”', role: '[REDACTED]' },
+  { seat: 'E5C-2', codename: '“Rubrix”', role: '[REDACTED]' },
+  { seat: 'E5C-3', codename: '“Archivist”', role: '[REDACTED]' },
+  { seat: 'E5C-4', codename: '“Seiðr”', role: '[REDACTED]' },
+  { seat: 'E5C-5', codename: '[REDACTED]', role: '[REDACTED]' },
 ];
 
 const GALLERY_ITEMS = [
@@ -509,7 +509,7 @@ function EthicsCommitteeHome() {
             The Ethics Council
           </h2>
           <p className="text-xs tracking-wider text-white/45 uppercase">
-            Personnel Identities Classified
+            Personnel Identities Classified - This document has been cleared by RAISA for all personnel
           </p>
         </div>
 
@@ -523,7 +523,7 @@ function EthicsCommitteeHome() {
                 {seat.seat}
               </span>
               <span className="text-xl font-bold text-white">{seat.codename}</span>
-              <span className="text-right text-xs text-white/50">{seat.role}</span>
+              <span className="text-right text-xs font-bold text-white/50">{seat.role}</span>
             </div>
           ))}
         </div>

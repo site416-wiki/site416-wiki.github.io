@@ -60,6 +60,13 @@ const SPAN_SELECTOR = 'span';
 const INLINE_PARENT_SELECTOR = 'h1, h2, h3, h4, p, li, blockquote, figcaption, td, th, a, button';
 const BLOCK_CHILD_SELECTOR = 'h1, h2, h3, h4, p, ul, ol, div, section, article, table, blockquote';
 
+/** Whitespace-normalised plain text of an HTML string (used to fingerprint original text). */
+function plainTextOfHtml(html: string): string {
+  const d = document.createElement('div');
+  d.innerHTML = html;
+  return (d.textContent ?? '').replace(/\s+/g, ' ').trim();
+}
+
 function sanitizeInlineHtml(raw: string): string {
   const doc = new DOMParser().parseFromString(`<div>${raw}</div>`, 'text/html');
   const root = doc.body.firstElementChild;
@@ -190,6 +197,7 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
     if (!el || !activeInlineKey) return;
     const html = sanitizeInlineHtml(el.innerHTML);
     const text = el.textContent ?? '';
+    const origFingerprint = plainTextOfHtml(el.getAttribute('data-cms-orig-html') ?? '');
     el.contentEditable = 'false';
     el.removeAttribute('data-cms-editing-now');
     activeEditableElRef.current = null;
@@ -204,6 +212,7 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
           ...prev.text_overrides[activeInlineKey],
           text,
           html,
+          orig: origFingerprint,
         },
       },
     }));
@@ -368,6 +377,30 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
         }
       });
 
+      // ---- STABLE KEY ASSIGNMENT -------------------------------------------------
+      // Keys (txt-N / span-N / img-N) must ALWAYS be computed against the ORIGINAL page
+      // structure. Anything the CMS itself inserts (override HTML, duplicated items, added
+      // images, live typing) must never be counted, otherwise every element after it
+      // shifts onto the wrong key and one edit silently lands on a different element.
+      const isCmsInjected = (el: Element) =>
+        Boolean(
+          el.closest('[data-cms-injected]') ||
+            el.closest('[data-cms-added-item-img]') ||
+            el.parentElement?.closest('[contenteditable="true"]')
+        );
+
+      // Elements inside a duplicated item get their own key namespace, so duplicating
+      // an item can never shift the keys of anything after it.
+      const keyCounters = new Map<string, number>();
+      const nextKey = (el: Element, kind: 'txt' | 'span' | 'img') => {
+        const cloneEl = el.closest('[data-cms-clone-id]');
+        const prefix = cloneEl ? `${secKey}::clone-${cloneEl.getAttribute('data-cms-clone-id')}` : secKey;
+        const counterId = `${prefix}|${kind}`;
+        const n = keyCounters.get(counterId) ?? 0;
+        keyCounters.set(counterId, n + 1);
+        return `${prefix}::${kind}-${n}`;
+      };
+
       const applyEditableText = (el: Element, key: string) => {
         el.setAttribute('data-cms-text-key', key);
         if (!el.hasAttribute('data-cms-orig-html')) {
@@ -375,51 +408,79 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
         }
         if (activeEditableElRef.current === el) return;
 
-        const override = activePage.text_overrides[key];
+        let override = activePage.text_overrides[key];
+        // Safeguard: if this edit remembers the original text it replaced and the element
+        // at this key now holds something different, the page layout changed. Skip it
+        // instead of overwriting the wrong element.
+        if (override?.orig !== undefined) {
+          const currentOrig = plainTextOfHtml(el.getAttribute('data-cms-orig-html') ?? '');
+          if (currentOrig !== override.orig) {
+            console.warn(`[CMS] Skipped edit "${key}": original text no longer matches.`);
+            override = undefined as unknown as typeof override;
+          }
+        }
         const targetHtml = override
           ? (override.html ?? override.text)
           : (el.getAttribute('data-cms-orig-html') ?? '');
         if (el.innerHTML !== targetHtml) {
           el.innerHTML = targetHtml;
         }
+        // Tag everything we just inserted so key counting ignores it
+        if (override) {
+          el.querySelectorAll('*').forEach((n) => n.setAttribute('data-cms-injected', '1'));
+        }
+        // Remember the font the CODE gave this element (e.g. signature fonts) so we never wipe it
+        const htmlEl = el as HTMLElement;
+        if (!htmlEl.hasAttribute('data-cms-orig-font')) {
+          htmlEl.setAttribute('data-cms-orig-font', htmlEl.style.fontFamily);
+        }
         if (override?.fontFamily) {
           ensureGoogleFontLoaded(override.fontFamily);
-          (el as HTMLElement).style.fontFamily = override.fontFamily;
+          htmlEl.style.fontFamily = override.fontFamily;
         } else {
-          (el as HTMLElement).style.fontFamily = '';
+          htmlEl.style.fontFamily = htmlEl.getAttribute('data-cms-orig-font') ?? '';
         }
       };
 
-      const textEls = Array.from(sec.querySelectorAll(TEXT_SELECTOR)).filter((el) => {
+      // Structural exclusions shared by text, span and image discovery
+      const isEditableCandidate = (el: Element) => {
         if (el.closest('[data-cms-ignore]') || el.closest('[data-cms-ui]')) return false;
         if (el.closest('[data-cms-canvas-el]')) return false;
         if (el.closest('button') || el.closest('header, nav')) return false;
         if (el.closest('[aria-hidden="true"]')) return false;
+        if (isCmsInjected(el)) return false;
+        return true;
+      };
+
+      // An element that already carries a key was counted on a previous pass of the PRISTINE
+      // page, so it keeps counting even if its text was edited to empty or its HTML changed.
+      const textEls = Array.from(sec.querySelectorAll(TEXT_SELECTOR)).filter((el) => {
+        if (!isEditableCandidate(el)) return false;
+        if (el.hasAttribute('data-cms-text-key')) return true;
         if (el.querySelector(BLOCK_CHILD_SELECTOR)) return false;
         return (el.textContent ?? '').trim().length > 0;
       });
-      textEls.forEach((el, tIdx) => applyEditableText(el, `${secKey}::txt-${tIdx}`));
+      textEls.forEach((el) => applyEditableText(el, nextKey(el, 'txt')));
 
       // Standalone <span> numbers/labels get their own namespace (`::span-N`) so they NEVER shift `::txt-N` indices
       const spanEls = Array.from(sec.querySelectorAll(SPAN_SELECTOR)).filter((el) => {
-        if (el.closest('[data-cms-ignore]') || el.closest('[data-cms-ui]')) return false;
-        if (el.closest('[data-cms-canvas-el]')) return false;
-        if (el.closest('button') || el.closest('header, nav')) return false;
-        if (el.closest('[aria-hidden="true"]')) return false;
+        if (!isEditableCandidate(el)) return false;
+        if (el.hasAttribute('data-cms-text-key')) return true;
         if (el.parentElement?.closest(INLINE_PARENT_SELECTOR)) return false;
         if (el.querySelector(BLOCK_CHILD_SELECTOR)) return false;
         return (el.textContent ?? '').trim().length > 0;
       });
-      spanEls.forEach((el, sIdx) => applyEditableText(el, `${secKey}::span-${sIdx}`));
+      spanEls.forEach((el) => applyEditableText(el, nextKey(el, 'span')));
 
       const imgEls = Array.from(sec.querySelectorAll('img')).filter(
         (el) =>
           !el.closest('[data-cms-ignore]') &&
           !el.closest('[data-cms-ui]') &&
-          !el.closest('[data-cms-canvas-el]')
+          !el.closest('[data-cms-canvas-el]') &&
+          !el.closest('[data-cms-added-item-img]')
       );
-      imgEls.forEach((img, iIdx) => {
-        const key = `${secKey}::img-${iIdx}`;
+      imgEls.forEach((img) => {
+        const key = nextKey(img, 'img');
         img.setAttribute('data-cms-img-key', key);
         if (!img.hasAttribute('data-cms-orig-src')) {
           img.setAttribute('data-cms-orig-src', img.getAttribute('src') ?? '');
@@ -903,6 +964,7 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
       n.removeAttribute('data-cms-orig-src');
       n.removeAttribute('data-cms-orig-alt');
     });
+    cloneEl.querySelectorAll('[data-cms-injected]').forEach((n) => n.removeAttribute('data-cms-injected'));
     const newId = `cl-${Date.now().toString(36)}`;
     updateDraft((prev) => ({
       ...prev,
