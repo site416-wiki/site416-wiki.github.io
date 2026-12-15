@@ -184,27 +184,26 @@ export async function deletePermission(discordId: string): Promise<void> {
 // Pages & Immutable Revisions (1-Click Rollback)
 // ============================================================================
 export async function fetchAllPages(): Promise<CmsPageRecord[]> {
-  if (supabase) {
-    const { data, error } = await supabase.from('cms_pages').select('*');
-    if (error) throw error;
-    return ((data ?? []) as CmsPageRecord[]).map((p) => ({
-      ...p,
-      canvas_elements: p.canvas_elements ?? [],
-      custom_sections: p.custom_sections ?? [],
-      hidden_sections: p.hidden_sections ?? [],
-      text_overrides: p.text_overrides ?? {},
-      image_overrides: p.image_overrides ?? {},
-    }));
-  }
-  const map = readJson<Record<string, CmsPageRecord>>(LS_PAGES, {});
-  return Object.values(map).map((p) => ({
+  const normalize = (p: CmsPageRecord): CmsPageRecord => ({
     ...p,
     canvas_elements: p.canvas_elements ?? [],
     custom_sections: p.custom_sections ?? [],
     hidden_sections: p.hidden_sections ?? [],
+    section_order: p.section_order ?? [],
+    section_styles: p.section_styles ?? {},
+    hidden_items: p.hidden_items ?? [],
+    cloned_items: p.cloned_items ?? [],
     text_overrides: p.text_overrides ?? {},
     image_overrides: p.image_overrides ?? {},
-  }));
+  });
+
+  if (supabase) {
+    const { data, error } = await supabase.from('cms_pages').select('*');
+    if (error) throw error;
+    return ((data ?? []) as CmsPageRecord[]).map(normalize);
+  }
+  const map = readJson<Record<string, CmsPageRecord>>(LS_PAGES, {});
+  return Object.values(map).map(normalize);
 }
 
 export async function savePageWithRevision(

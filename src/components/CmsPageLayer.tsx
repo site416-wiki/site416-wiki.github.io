@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   Bold,
   Check,
+  Copy,
   Eye,
   EyeOff,
   FilePlus,
@@ -20,6 +21,7 @@ import {
   RotateCcw,
   Save,
   Shield,
+  SlidersHorizontal,
   Strikethrough,
   Trash2,
   Type,
@@ -33,6 +35,7 @@ import { CmsSectionRenderer } from './CmsSectionRenderer';
 import { CmsSectionEditorModal } from './CmsSectionEditorModal';
 import { CmsCanvasOverlay } from './CmsCanvasOverlay';
 import { CmsElementInspector } from './CmsElementInspector';
+import { MonotoneColorPicker } from './MonotoneColorPicker';
 import { getPageTheme } from '../lib/pageThemes';
 import { fetchRevisions, savePageWithRevision, uploadCmsImage } from '../lib/cmsStore';
 import {
@@ -40,6 +43,7 @@ import {
   type CmsCanvasElement,
   type CmsCustomSection,
   type CmsRevision,
+  type CmsSectionStyle,
 } from '../types/cms';
 
 const TEXT_SELECTOR = 'h1, h2, h3, h4, p, li, blockquote, figcaption, td, th';
@@ -100,6 +104,17 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
 
   // Selected freeform canvas element (Textbox or Image Container)
   const [selectedCanvasId, setSelectedCanvasId] = useState<string | null>(null);
+
+  // Selected coded section for restyling (background, border, padding)
+  const [stylingSectionKey, setStylingSectionKey] = useState<string | null>(null);
+
+  // Hovered repeating item inside an existing coded section (for Duplicate / Remove)
+  const [hoveredItem, setHoveredItem] = useState<{
+    itemKey: string;
+    cloneId?: string;
+    top: number;
+    left: number;
+  } | null>(null);
 
   // Draggable Outline panel coordinates
   const [outlineOpen, setOutlineOpen] = useState(false);
@@ -178,20 +193,24 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
       commitActiveInline();
       setOutlineOpen(false);
       setSelectedCanvasId(null);
+      setStylingSectionKey(null);
+      setHoveredItem(null);
     }
   }, [commitActiveInline, editMode]);
 
   // Clear selection when changing routes
   useEffect(() => {
     setSelectedCanvasId(null);
+    setStylingSectionKey(null);
+    setHoveredItem(null);
   }, [activeRoute]);
 
-  // Hydrate text/image overrides & hidden sections onto the live DOM
+  // Hydrate text/image overrides, section order, section styles, hidden items & cloned items onto the live DOM
   useEffect(() => {
     const root = containerRef.current;
     if (!root || activeRoute === '/admin') return;
 
-    const mainEl = root.querySelector('main') ?? root;
+    const mainEl = (root.querySelector('main') ?? root) as HTMLElement;
     let sections = Array.from(
       mainEl.querySelectorAll(':scope > section, :scope > article, :scope > footer')
     ).filter((el) => !el.hasAttribute('data-cms-custom-section') && !el.closest('[data-cms-ui]'));
@@ -201,9 +220,20 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
       );
     }
 
+    // Apply React-safe section reordering via flexbox order
+    const orderList = activePage.section_order ?? [];
+    if (orderList.length > 0) {
+      mainEl.style.display = 'flex';
+      mainEl.style.flexDirection = 'column';
+    } else {
+      mainEl.style.display = '';
+      mainEl.style.flexDirection = '';
+    }
+
     const discovered: Array<{ key: string; label: string }> = [];
 
     sections.forEach((sec, secIdx) => {
+      const secEl = sec as HTMLElement;
       const secKey = sec.id || `sec-${secIdx}`;
       sec.setAttribute('data-cms-sec-key', secKey);
       const heading =
@@ -212,8 +242,85 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
         `Section ${secIdx + 1}`;
       discovered.push({ key: secKey, label: heading.slice(0, 44) });
 
+      // Apply section order
+      if (orderList.length > 0) {
+        const idx = orderList.indexOf(secKey);
+        secEl.style.order = String(idx >= 0 ? idx : orderList.length + secIdx);
+      } else {
+        secEl.style.order = '';
+      }
+
+      // Apply section visibility
       const isHidden = activePage.hidden_sections.includes(secKey);
-      (sec as HTMLElement).style.display = isHidden ? 'none' : '';
+      secEl.style.display = isHidden ? 'none' : '';
+
+      // Apply section style overrides (background, border, vertical padding)
+      const secStyle = activePage.section_styles?.[secKey];
+      secEl.style.backgroundColor = secStyle?.bgColor || '';
+      if (secStyle?.borderWidth && secStyle.borderWidth > 0) {
+        secEl.style.borderTopWidth = `${secStyle.borderWidth}px`;
+        secEl.style.borderBottomWidth = `${secStyle.borderWidth}px`;
+        secEl.style.borderTopStyle = 'solid';
+        secEl.style.borderBottomStyle = 'solid';
+        secEl.style.borderColor = secStyle.borderColor || 'rgba(255,255,255,0.14)';
+      } else {
+        secEl.style.borderTopWidth = '';
+        secEl.style.borderBottomWidth = '';
+        secEl.style.borderTopStyle = '';
+        secEl.style.borderBottomStyle = '';
+        secEl.style.borderColor = '';
+      }
+      if (secStyle?.paddingY !== undefined) {
+        secEl.style.paddingTop = `${secStyle.paddingY}px`;
+        secEl.style.paddingBottom = `${secStyle.paddingY}px`;
+      } else {
+        secEl.style.paddingTop = '';
+        secEl.style.paddingBottom = '';
+      }
+
+      // Clean previously injected clones before re-syncing
+      sec.querySelectorAll('[data-cms-clone-id]').forEach((n) => n.remove());
+
+      // Discover repeating coded items (divide-y / grid containers with 2+ children)
+      const listContainers = Array.from(
+        sec.querySelectorAll('[class*="divide-y"], [class*="grid"]')
+      ).filter((c) => {
+        if (c.closest('[data-cms-ui]') || c.closest('[data-cms-ignore]')) return false;
+        const kids = Array.from(c.children).filter(
+          (k) => !k.hasAttribute('data-cms-clone-id') && k.tagName !== 'BUTTON'
+        );
+        return kids.length >= 2 && kids.length <= 24;
+      });
+
+      listContainers.forEach((container, lIdx) => {
+        const kids = Array.from(container.children).filter(
+          (k) => !k.hasAttribute('data-cms-clone-id') && k.tagName !== 'BUTTON'
+        );
+        kids.forEach((item, iIdx) => {
+          const itemKey = `${secKey}::list-${lIdx}::item-${iIdx}`;
+          item.setAttribute('data-cms-item-key', itemKey);
+          const itemHidden = (activePage.hidden_items ?? []).includes(itemKey);
+          (item as HTMLElement).style.display = itemHidden ? 'none' : '';
+
+          // Inject any cloned items right after their source item
+          const clones = (activePage.cloned_items ?? []).filter(
+            (cl) => cl.sourceItemKey === itemKey
+          );
+          let anchor: Element = item;
+          clones.forEach((cl) => {
+            const temp = document.createElement('div');
+            temp.innerHTML = cl.html;
+            const node = temp.firstElementChild as HTMLElement | null;
+            if (node) {
+              node.setAttribute('data-cms-clone-id', cl.id);
+              node.setAttribute('data-cms-item-key', `${itemKey}::clone-${cl.id}`);
+              node.style.display = '';
+              anchor.insertAdjacentElement('afterend', node);
+              anchor = node;
+            }
+          });
+        });
+      });
 
       const textEls = Array.from(sec.querySelectorAll(TEXT_SELECTOR)).filter((el) => {
         if (el.closest('[data-cms-ignore]') || el.closest('[data-cms-ui]')) return false;
@@ -569,6 +676,116 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
     });
   };
 
+  // Track hovered repeating item inside coded sections in Edit Mode for Duplicate / Remove controls
+  useEffect(() => {
+    const root = containerRef.current;
+    if (!root || !editMode || !canEdit) {
+      setHoveredItem(null);
+      return;
+    }
+
+    const onMouseMove = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      if (target.closest('[data-cms-ui]')) return;
+      const itemEl = target.closest<HTMLElement>('[data-cms-item-key]');
+      if (!itemEl || itemEl.closest('[data-cms-canvas-el]')) {
+        setHoveredItem(null);
+        return;
+      }
+      const itemKey = itemEl.getAttribute('data-cms-item-key')!;
+      const cloneId = itemEl.getAttribute('data-cms-clone-id') || undefined;
+      const rect = itemEl.getBoundingClientRect();
+      setHoveredItem((prev) => {
+        if (prev && prev.itemKey === itemKey && Math.abs(prev.top - rect.top) < 4) return prev;
+        return {
+          itemKey,
+          cloneId,
+          top: Math.max(72, rect.top + 6),
+          left: Math.min(window.innerWidth - 160, Math.max(16, rect.right - 138)),
+        };
+      });
+    };
+
+    root.addEventListener('mousemove', onMouseMove);
+    return () => root.removeEventListener('mousemove', onMouseMove);
+  }, [canEdit, editMode]);
+
+  const orderedCodedSections = useMemo(() => {
+    const order = activePage.section_order ?? [];
+    if (order.length === 0) return codedSections;
+    return [...codedSections].sort((a, b) => {
+      const ia = order.indexOf(a.key);
+      const ib = order.indexOf(b.key);
+      return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+    });
+  }, [activePage.section_order, codedSections]);
+
+  const moveCodedSection = (secKey: string, delta: -1 | 1) => {
+    const keys = orderedCodedSections.map((s) => s.key);
+    const idx = keys.indexOf(secKey);
+    const nextIdx = idx + delta;
+    if (idx < 0 || nextIdx < 0 || nextIdx >= keys.length) return;
+    [keys[idx], keys[nextIdx]] = [keys[nextIdx], keys[idx]];
+    updateDraft((prev) => ({ ...prev, section_order: keys }));
+  };
+
+  const updateSectionStyle = (secKey: string, patch: Partial<CmsSectionStyle> | null) => {
+    updateDraft((prev) => {
+      const styles = { ...(prev.section_styles ?? {}) };
+      if (patch === null) {
+        delete styles[secKey];
+      } else {
+        styles[secKey] = { ...(styles[secKey] ?? {}), ...patch };
+      }
+      return { ...prev, section_styles: styles };
+    });
+  };
+
+  const duplicateCodedItem = (itemKey: string) => {
+    const root = containerRef.current;
+    if (!root) return;
+    const el = root.querySelector<HTMLElement>(`[data-cms-item-key="${itemKey}"]`);
+    if (!el) return;
+    const baseSourceKey = itemKey.split('::clone-')[0];
+    const cloneEl = el.cloneNode(true) as HTMLElement;
+    cloneEl.removeAttribute('data-cms-item-key');
+    cloneEl.removeAttribute('data-cms-clone-id');
+    cloneEl.querySelectorAll('[data-cms-text-key]').forEach((n) => {
+      n.removeAttribute('data-cms-text-key');
+      n.removeAttribute('data-cms-orig-html');
+    });
+    cloneEl.querySelectorAll('[data-cms-img-key]').forEach((n) => {
+      n.removeAttribute('data-cms-img-key');
+      n.removeAttribute('data-cms-orig-src');
+      n.removeAttribute('data-cms-orig-alt');
+    });
+    const newId = `cl-${Date.now().toString(36)}`;
+    updateDraft((prev) => ({
+      ...prev,
+      cloned_items: [
+        ...(prev.cloned_items ?? []),
+        { id: newId, sourceItemKey: baseSourceKey, html: cloneEl.outerHTML },
+      ],
+    }));
+    showToast('Duplicated item — click inside to edit its text or image');
+  };
+
+  const removeCodedItem = (itemKey: string, cloneId?: string) => {
+    if (cloneId) {
+      updateDraft((prev) => ({
+        ...prev,
+        cloned_items: (prev.cloned_items ?? []).filter((c) => c.id !== cloneId),
+      }));
+    } else {
+      updateDraft((prev) => ({
+        ...prev,
+        hidden_items: Array.from(new Set([...(prev.hidden_items ?? []), itemKey])),
+      }));
+    }
+    setHoveredItem(null);
+  };
+
   const scrollToSection = (secKey: string) => {
     const el = containerRef.current?.querySelector(`[data-cms-sec-key="${secKey}"]`);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -662,6 +879,116 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
             />
           ))}
         </div>
+      ) : null}
+
+      {/* Floating Duplicate / Remove Pill for Repeating Items Inside Existing Coded Sections */}
+      {editMode && canEdit && hoveredItem ? (
+        <div
+          data-cms-ui="true"
+          style={{ top: `${hoveredItem.top}px`, left: `${hoveredItem.left}px` }}
+          className="fixed z-[112] flex items-center gap-1 rounded-full border border-white/15 bg-[#121214]/95 px-2 py-1 text-[10px] font-medium text-white shadow-xl backdrop-blur-xl"
+        >
+          <button
+            type="button"
+            onClick={() => duplicateCodedItem(hoveredItem.itemKey)}
+            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-white/85 hover:bg-white/15 hover:text-white"
+          >
+            <Copy className="h-3 w-3" aria-hidden="true" />
+            Duplicate
+          </button>
+          <button
+            type="button"
+            onClick={() => removeCodedItem(hoveredItem.itemKey, hoveredItem.cloneId)}
+            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-white/65 hover:bg-white/15 hover:text-white"
+          >
+            <Trash2 className="h-3 w-3" aria-hidden="true" />
+            Remove
+          </button>
+        </div>
+      ) : null}
+
+      {/* Existing Coded Section Style Inspector */}
+      {editMode && canEdit && stylingSectionKey && !selectedCanvasElement ? (
+        <aside
+          data-cms-ui="true"
+          className="fixed top-20 right-4 z-[115] w-80 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214]/95 text-white shadow-2xl backdrop-blur-xl"
+        >
+          <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3.5">
+            <div>
+              <div className="text-xs font-semibold text-white">Section Style</div>
+              <div className="font-mono text-[10px] text-[#75757d]">{stylingSectionKey}</div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setStylingSectionKey(null)}
+              className="rounded-lg p-1 text-white/55 hover:bg-white/10 hover:text-white"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+          <div className="space-y-4 p-4 text-xs">
+            <div className="grid grid-cols-2 gap-2">
+              <MonotoneColorPicker
+                label="Background"
+                value={activePage.section_styles?.[stylingSectionKey]?.bgColor ?? 'transparent'}
+                allowTransparent
+                quickSwatches={[pageTheme.bg, pageTheme.surface, pageTheme.accent]}
+                onChange={(c) => updateSectionStyle(stylingSectionKey, { bgColor: c })}
+              />
+              <MonotoneColorPicker
+                label="Border"
+                value={activePage.section_styles?.[stylingSectionKey]?.borderColor || pageTheme.accent}
+                allowTransparent
+                quickSwatches={[pageTheme.accent, pageTheme.border, '#ffffff']}
+                onChange={(c) =>
+                  updateSectionStyle(stylingSectionKey, {
+                    borderColor: c,
+                    borderWidth: activePage.section_styles?.[stylingSectionKey]?.borderWidth || 1,
+                  })
+                }
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#1c1c1f] px-3 py-1.5">
+                <span className="text-[11px] text-white/50">Border px</span>
+                <input
+                  type="number"
+                  min={0}
+                  max={8}
+                  value={activePage.section_styles?.[stylingSectionKey]?.borderWidth ?? 0}
+                  onChange={(e) =>
+                    updateSectionStyle(stylingSectionKey, {
+                      borderWidth: Number(e.target.value) || 0,
+                    })
+                  }
+                  className="w-12 bg-transparent text-right font-mono text-xs text-white outline-none"
+                />
+              </label>
+              <label className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#1c1c1f] px-3 py-1.5">
+                <span className="text-[11px] text-white/50">Pad Y</span>
+                <input
+                  type="number"
+                  min={0}
+                  max={180}
+                  value={activePage.section_styles?.[stylingSectionKey]?.paddingY ?? 64}
+                  onChange={(e) =>
+                    updateSectionStyle(stylingSectionKey, {
+                      paddingY: Number(e.target.value) || 0,
+                    })
+                  }
+                  className="w-12 bg-transparent text-right font-mono text-xs text-white outline-none"
+                />
+              </label>
+            </div>
+            <button
+              type="button"
+              onClick={() => updateSectionStyle(stylingSectionKey, null)}
+              className="w-full rounded-full border border-white/12 bg-white/5 py-2 text-xs font-medium text-white/75 hover:bg-white/10 hover:text-white"
+            >
+              Reset Section Style
+            </button>
+          </div>
+        </aside>
       ) : null}
 
       {/* Visual Inspector for Selected Text Box / Image Container */}
@@ -1000,46 +1327,93 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
               </div>
             ) : null}
 
-            {/* Coded Sections */}
+            {/* Coded Sections (Reorder, Style, Hide/Show) */}
             <div>
-              <div className="mb-1.5 px-1 text-[10px] font-semibold tracking-wider text-white/40 uppercase">
-                Page Sections
+              <div className="mb-1.5 flex items-center justify-between px-1">
+                <span className="text-[10px] font-semibold tracking-wider text-white/40 uppercase">
+                  Page Sections
+                </span>
+                {(activePage.hidden_items ?? []).length > 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => updateDraft((prev) => ({ ...prev, hidden_items: [] }))}
+                    className="text-[10px] text-white/60 underline hover:text-white"
+                  >
+                    Restore {(activePage.hidden_items ?? []).length} items
+                  </button>
+                ) : null}
               </div>
               <div className="space-y-1">
-                {codedSections.map((sec) => {
+                {orderedCodedSections.map((sec, idx) => {
                   const hidden = activePage.hidden_sections.includes(sec.key);
                   return (
                     <div
                       key={sec.key}
-                      className="flex items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 hover:bg-white/5"
+                      className={`flex items-center justify-between gap-1 rounded-xl px-2 py-1.5 hover:bg-white/5 ${
+                        stylingSectionKey === sec.key ? 'bg-white/10' : ''
+                      }`}
                     >
                       <button
                         type="button"
                         onClick={() => scrollToSection(sec.key)}
-                        className={`truncate text-left ${
+                        className={`min-w-0 flex-1 truncate text-left ${
                           hidden ? 'text-white/35 line-through' : 'text-white/85 hover:text-white'
                         }`}
                       >
                         {sec.label}
                       </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          updateDraft((prev) => ({
-                            ...prev,
-                            hidden_sections: hidden
-                              ? prev.hidden_sections.filter((k) => k !== sec.key)
-                              : [...prev.hidden_sections, sec.key],
-                          }))
-                        }
-                        className="shrink-0 rounded-lg p-1 text-white/45 hover:bg-white/10 hover:text-white"
-                      >
-                        {hidden ? (
-                          <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
-                        ) : (
-                          <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                        )}
-                      </button>
+                      <div className="flex shrink-0 items-center gap-0.5">
+                        <button
+                          type="button"
+                          disabled={idx === 0}
+                          onClick={() => moveCodedSection(sec.key, -1)}
+                          title="Move section up"
+                          className="rounded p-1 text-white/45 hover:bg-white/10 hover:text-white disabled:opacity-20"
+                        >
+                          <ArrowUp className="h-3 w-3" aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={idx === orderedCodedSections.length - 1}
+                          onClick={() => moveCodedSection(sec.key, 1)}
+                          title="Move section down"
+                          className="rounded p-1 text-white/45 hover:bg-white/10 hover:text-white disabled:opacity-20"
+                        >
+                          <ArrowDown className="h-3 w-3" aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedCanvasId(null);
+                            setStylingSectionKey((cur) => (cur === sec.key ? null : sec.key));
+                          }}
+                          title="Style section (background, border, padding)"
+                          className={`rounded p-1 hover:bg-white/10 hover:text-white ${
+                            stylingSectionKey === sec.key ? 'text-white' : 'text-white/45'
+                          }`}
+                        >
+                          <SlidersHorizontal className="h-3 w-3" aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            updateDraft((prev) => ({
+                              ...prev,
+                              hidden_sections: hidden
+                                ? prev.hidden_sections.filter((k) => k !== sec.key)
+                                : [...prev.hidden_sections, sec.key],
+                            }))
+                          }
+                          title={hidden ? 'Restore section' : 'Hide section'}
+                          className="rounded p-1 text-white/45 hover:bg-white/10 hover:text-white"
+                        >
+                          {hidden ? (
+                            <EyeOff className="h-3 w-3" aria-hidden="true" />
+                          ) : (
+                            <Eye className="h-3 w-3" aria-hidden="true" />
+                          )}
+                        </button>
+                      </div>
                     </div>
                   );
                 })}

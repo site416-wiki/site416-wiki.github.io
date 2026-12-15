@@ -110,6 +110,19 @@ export interface CmsTextOverride {
   href?: string;
 }
 
+export interface CmsSectionStyle {
+  bgColor?: string;
+  borderColor?: string;
+  borderWidth?: number;
+  paddingY?: number;
+}
+
+export interface CmsClonedItem {
+  id: string;
+  sourceItemKey: string;
+  html: string;
+}
+
 export interface CmsPageRecord {
   route: string;
   parent_route?: string | null;
@@ -123,6 +136,10 @@ export interface CmsPageRecord {
   text_overrides: Record<string, CmsTextOverride>;
   image_overrides: Record<string, CmsImageOverride>;
   hidden_sections: string[];
+  section_order: string[];
+  section_styles: Record<string, CmsSectionStyle>;
+  hidden_items: string[];
+  cloned_items: CmsClonedItem[];
   custom_sections: CmsCustomSection[];
   canvas_elements: CmsCanvasElement[];
   updated_by_discord_id?: string | null;
@@ -245,6 +262,10 @@ export function createEmptyPageRecord(route: string): CmsPageRecord {
     text_overrides: {},
     image_overrides: {},
     hidden_sections: [],
+    section_order: [],
+    section_styles: {},
+    hidden_items: [],
+    cloned_items: [],
     custom_sections: [],
     canvas_elements: [],
   };
