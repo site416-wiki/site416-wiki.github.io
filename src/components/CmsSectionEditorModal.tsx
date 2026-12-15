@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Plus, Trash2, Upload, X } from 'lucide-react';
 import type { CmsCustomSection, CmsSectionType } from '../types/cms';
-import { uploadCmsImage } from '../lib/cmsStore';
+import { mirrorExternalImageUrl, uploadCmsImage } from '../lib/cmsStore';
 
 const SECTION_TYPES: Array<{ type: CmsSectionType; label: string; desc: string }> = [
   { type: 'rich-text', label: 'Rich Text / Lore', desc: 'Heading, paragraphs, and optional quote' },
@@ -408,10 +408,33 @@ export function CmsSectionEditorModal({
           <button
             type="button"
             disabled={uploading}
-            onClick={() => onSave(section)}
+            onClick={async () => {
+              setUploading(true);
+              try {
+                const next = { ...section };
+                if (next.imageUrl && /^https?:\/\//i.test(next.imageUrl)) {
+                  const res = await mirrorExternalImageUrl(next.imageUrl, route);
+                  next.imageUrl = res.url;
+                }
+                if (next.items && next.items.length > 0) {
+                  next.items = await Promise.all(
+                    next.items.map(async (it) => {
+                      if (it.imageUrl && /^https?:\/\//i.test(it.imageUrl)) {
+                        const res = await mirrorExternalImageUrl(it.imageUrl, route);
+                        return { ...it, imageUrl: res.url };
+                      }
+                      return it;
+                    })
+                  );
+                }
+                onSave(next);
+              } finally {
+                setUploading(false);
+              }
+            }}
             className="rounded-full bg-[#efefef] px-5 py-2 text-xs font-semibold text-[#0b0b0c] transition hover:bg-white disabled:opacity-50"
           >
-            {initial ? 'Update Section' : 'Insert Section'}
+            {uploading ? 'Mirroring Images...' : initial ? 'Update Section' : 'Insert Section'}
           </button>
         </div>
       </div>

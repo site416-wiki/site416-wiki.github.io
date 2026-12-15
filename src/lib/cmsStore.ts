@@ -498,3 +498,45 @@ export async function restoreUniversalBackup(
   writeJson(LS_PAGES, map);
   writeJson(LS_PERMS, backup.permissions);
 }
+
+// ============================================================================
+// Auto-Mirror Pasted External Image URLs into Supabase Storage (prevents link rot / Discord CDN expiry)
+// ============================================================================
+export async function mirrorExternalImageUrl(url: string, routeSlug: string): Promise<{
+  url: string;
+  mirrored: boolean;
+}> {
+  const trimmed = url.trim();
+  if (!trimmed || !/^https?:\/\//i.test(trimmed)) {
+    return { url: trimmed, mirrored: false };
+  }
+  // Already stored in our Supabase Storage or on our own wiki origin
+  if (
+    (SUPABASE_URL && trimmed.startsWith(SUPABASE_URL)) ||
+    trimmed.startsWith(window.location.origin)
+  ) {
+    return { url: trimmed, mirrored: false };
+  }
+
+  try {
+    const res = await fetch(trimmed, { mode: 'cors' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = await res.blob();
+    if (!blob.type.startsWith('image/')) {
+      return { url: trimmed, mirrored: false };
+    }
+    const extMap: Record<string, string> = {
+      'image/png': 'png',
+      'image/jpeg': 'jpg',
+      'image/webp': 'webp',
+      'image/gif': 'gif',
+    };
+    const ext = extMap[blob.type] || 'png';
+    const file = new File([blob], `mirrored-${Date.now()}.${ext}`, { type: blob.type });
+    const storedUrl = await uploadCmsImage(file, routeSlug);
+    return { url: storedUrl, mirrored: true };
+  } catch {
+    // Graceful fallback if remote host blocks browser CORS
+    return { url: trimmed, mirrored: false };
+  }
+}

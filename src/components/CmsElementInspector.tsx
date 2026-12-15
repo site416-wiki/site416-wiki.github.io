@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import type { CmsCanvasElement, CmsTextboxStylePreset } from '../types/cms';
 import { THEME_PRESETS, getPageTheme } from '../lib/pageThemes';
-import { uploadCmsImage } from '../lib/cmsStore';
+import { mirrorExternalImageUrl, uploadCmsImage } from '../lib/cmsStore';
 import { MonotoneSelect } from './MonotoneSelect';
 import { MonotoneColorPicker } from './MonotoneColorPicker';
 
@@ -176,7 +176,18 @@ export function CmsElementInspector({
               type="text"
               value={element.imageUrl || ''}
               onChange={(e) => onChange({ imageUrl: e.target.value })}
-              placeholder="Or paste image URL..."
+              onBlur={async (e) => {
+                const raw = e.target.value.trim();
+                if (!raw || !/^https?:\/\//i.test(raw)) return;
+                setUploading(true);
+                try {
+                  const res = await mirrorExternalImageUrl(raw, route);
+                  if (res.mirrored) onChange({ imageUrl: res.url });
+                } finally {
+                  setUploading(false);
+                }
+              }}
+              placeholder="Paste image URL (auto-saves to Supabase)..."
               className="w-full rounded-full border border-white/[0.08] bg-[#1e1e22] px-3.5 py-2 text-xs text-white outline-none"
             />
             <div className="flex gap-1.5">

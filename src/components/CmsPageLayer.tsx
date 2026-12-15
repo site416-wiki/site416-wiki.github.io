@@ -37,7 +37,12 @@ import { CmsCanvasOverlay } from './CmsCanvasOverlay';
 import { CmsElementInspector } from './CmsElementInspector';
 import { MonotoneColorPicker } from './MonotoneColorPicker';
 import { getPageTheme } from '../lib/pageThemes';
-import { fetchRevisions, savePageWithRevision, uploadCmsImage } from '../lib/cmsStore';
+import {
+  fetchRevisions,
+  mirrorExternalImageUrl,
+  savePageWithRevision,
+  uploadCmsImage,
+} from '../lib/cmsStore';
 import {
   createEmptyPageRecord,
   type CmsCanvasElement,
@@ -1641,23 +1646,36 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 disabled={imgUploading}
-                onClick={() => {
-                  updateDraft((prev) => ({
-                    ...prev,
-                    image_overrides: {
-                      ...prev.image_overrides,
-                      [editingImage.key]: {
-                        src: editingImage.src,
-                        alt: editingImage.alt,
-                        hidden: editingImage.hidden,
+                onClick={async () => {
+                  setImgUploading(true);
+                  try {
+                    let finalSrc = editingImage.src;
+                    if (finalSrc && !editingImage.hidden) {
+                      const res = await mirrorExternalImageUrl(finalSrc, activeRoute);
+                      finalSrc = res.url;
+                      if (res.mirrored) {
+                        showToast('Saved permanent image copy to Supabase Storage');
+                      }
+                    }
+                    updateDraft((prev) => ({
+                      ...prev,
+                      image_overrides: {
+                        ...prev.image_overrides,
+                        [editingImage.key]: {
+                          src: finalSrc,
+                          alt: editingImage.alt,
+                          hidden: editingImage.hidden,
+                        },
                       },
-                    },
-                  }));
-                  setEditingImage(null);
+                    }));
+                    setEditingImage(null);
+                  } finally {
+                    setImgUploading(false);
+                  }
                 }}
-                className="rounded-full bg-[#efefef] px-5 py-2 text-xs font-semibold text-[#0b0b0c] hover:bg-white"
+                className="rounded-full bg-[#efefef] px-5 py-2 text-xs font-semibold text-[#0b0b0c] hover:bg-white disabled:opacity-50"
               >
-                Apply
+                {imgUploading ? 'Saving...' : 'Apply'}
               </button>
             </div>
           </div>
