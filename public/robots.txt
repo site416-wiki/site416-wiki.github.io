@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://site416-wiki.github.io/sitemap.xml
