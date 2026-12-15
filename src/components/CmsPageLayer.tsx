@@ -52,7 +52,8 @@ import {
   type CmsSectionStyle,
 } from '../types/cms';
 
-const TEXT_SELECTOR = 'h1, h2, h3, h4, p, li, blockquote, figcaption, td, th';
+const TEXT_SELECTOR = 'h1, h2, h3, h4, p, li, blockquote, figcaption, td, th, span';
+const INLINE_PARENT_SELECTOR = 'h1, h2, h3, h4, p, li, blockquote, figcaption, td, th, a, button';
 const BLOCK_CHILD_SELECTOR = 'h1, h2, h3, h4, p, ul, ol, div, section, article, table, blockquote';
 
 function sanitizeInlineHtml(raw: string): string {
@@ -339,10 +340,35 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
         });
       });
 
+      // Inject any FM-added images inside repeating items (stored in image_overrides under 'add::<itemKey>')
+      sec.querySelectorAll('[data-cms-added-item-img]').forEach((n) => n.remove());
+      sec.querySelectorAll<HTMLElement>('[data-cms-item-key]').forEach((itemEl) => {
+        const ik = itemEl.getAttribute('data-cms-item-key')!;
+        const added = activePage.image_overrides[`add::${ik}`];
+        if (added && added.src && !added.hidden) {
+          const wrap = document.createElement('div');
+          wrap.setAttribute('data-cms-added-item-img', ik);
+          wrap.className = 'col-span-full mt-4 overflow-hidden rounded-xl border border-white/10';
+          const img = document.createElement('img');
+          img.src = added.src;
+          img.alt = added.alt || '';
+          img.setAttribute('data-cms-img-key', `add::${ik}`);
+          img.setAttribute('data-cms-orig-src', added.src);
+          img.className = 'max-h-[420px] w-full object-cover';
+          wrap.appendChild(img);
+          itemEl.appendChild(wrap);
+        }
+      });
+
       const textEls = Array.from(sec.querySelectorAll(TEXT_SELECTOR)).filter((el) => {
         if (el.closest('[data-cms-ignore]') || el.closest('[data-cms-ui]')) return false;
         if (el.closest('[data-cms-canvas-el]')) return false;
         if (el.closest('button')) return false;
+        if (el.getAttribute('aria-hidden') === 'true') return false;
+        // For <span>, only allow standalone spans (not inline spans nested inside p/h1-h4/li/a/button)
+        if (el.tagName === 'SPAN' && el.parentElement?.closest(INLINE_PARENT_SELECTOR)) {
+          return false;
+        }
         if (el.querySelector(BLOCK_CHILD_SELECTOR)) return false;
         return (el.textContent ?? '').trim().length > 0;
       });
@@ -1056,6 +1082,25 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
               <div className="px-2.5 py-1 text-[10px] font-semibold tracking-wider text-white/40 uppercase">
                 List / Grid Item
               </div>
+              <button
+                type="button"
+                onClick={() => {
+                  const key = `add::${contextMenu.itemKey!}`;
+                  const existing = activePage.image_overrides[key];
+                  setEditingImage({
+                    key,
+                    originalSrc: existing?.src || '',
+                    src: existing?.src || '',
+                    alt: existing?.alt || '',
+                    hidden: existing?.hidden ?? false,
+                  });
+                  setContextMenu(null);
+                }}
+                className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-white/85 hover:bg-white/10 hover:text-white"
+              >
+                <ImageIcon className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+                Add / Edit Item Image
+              </button>
               <button
                 type="button"
                 onClick={() => {
