@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ArrowRight, ChevronDown, ChevronRight, ExternalLink, Search } from 'lucide-react';
 import coeData from './data/coe-structured.json';
 import FadSubpage from './pages/FadSubpage';
@@ -34,8 +34,12 @@ import RossPage from './pages/RossPage';
 import GcfPage from './pages/GcfPage';
 import OwlPage from './pages/OwlPage';
 import SotaPage from './pages/SotaPage';
+import AdminPage from './pages/AdminPage';
+import DynamicCmsPage from './pages/DynamicCmsPage';
 import HomePage from './pages/HomePage';
 import { DiagonalTransitionProvider, usePageFlip } from './components/DiagonalTransition';
+import { CmsProvider } from './components/CmsProvider';
+import { CmsPageLayer } from './components/CmsPageLayer';
 import { CORE_DEPARTMENTS } from './components/DepartmentsDropdown';
 
 function highlightMatch(text: string, query: string) {
@@ -834,45 +838,50 @@ function EthicsCommitteeHome() {
 export function App() {
   return (
     <BrowserRouter>
-      <DiagonalTransitionProvider>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/ec" element={<EthicsCommitteeHome />} />
-          <Route path="/ec/fad" element={<FadSubpage />} />
-          <Route path="/ica" element={<IcaPage />} />
-          <Route path="/cdrp" element={<CdrpPage />} />
-          <Route path="/cdrp/tsb" element={<TsbSubpage />} />
-          <Route path="/cdrp/tbb" element={<TbbSubpage />} />
-          <Route path="/cdrp/tpr" element={<TprSubpage />} />
-          <Route path="/dri" element={<DriPage />} />
-          <Route path="/ami" element={<AmiPage />} />
-          <Route path="/raisa" element={<RaisaPage />} />
-          <Route path="/ipb" element={<IpbPage />} />
-          <Route path="/ettra" element={<EttraPage />} />
-          <Route path="/nrc" element={<NrcPage />} />
-          <Route path="/oota" element={<OotaPage />} />
-          <Route path="/ssf" element={<SsfPage />} />
-          <Route path="/ssf/mp" element={<SsfMpSubpage />} />
-          <Route path="/mtf/lambda-88" element={<Lambda88Page />} />
-          <Route path="/mtf/zulu-9" element={<Zulu9Page />} />
-          <Route path="/et" element={<EtPage />} />
-          <Route path="/subfactions/iota-4" element={<Iota4Page />} />
-          <Route path="/subfactions/ungoc" element={<UngocPage />} />
-          <Route path="/subfactions/ungoc/psyche" element={<UngocPsycheSubpage />} />
-          <Route path="/subfactions/angus" element={<AngusPage />} />
-          <Route path="/subfactions/asc" element={<AscPage />} />
-          <Route path="/subfactions/conas" element={<ConasPage />} />
-          <Route path="/subfactions/virux" element={<ViruxPage />} />
-          <Route path="/subfactions/furoshiwa" element={<FuroshiwaPage />} />
-          <Route path="/subfactions/ambrose" element={<AmbrosePage />} />
-          <Route path="/subfactions/awcy" element={<AwcyPage />} />
-          <Route path="/subfactions/ross" element={<RossPage />} />
-          <Route path="/subfactions/gcf" element={<GcfPage />} />
-          <Route path="/subfactions/owl" element={<OwlPage />} />
-          <Route path="/subfactions/sota" element={<SotaPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </DiagonalTransitionProvider>
+      <CmsProvider>
+        <DiagonalTransitionProvider>
+          <CmsPageLayer>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/admin" element={<AdminPage />} />
+              <Route path="/ec" element={<EthicsCommitteeHome />} />
+              <Route path="/ec/fad" element={<FadSubpage />} />
+              <Route path="/ica" element={<IcaPage />} />
+              <Route path="/cdrp" element={<CdrpPage />} />
+              <Route path="/cdrp/tsb" element={<TsbSubpage />} />
+              <Route path="/cdrp/tbb" element={<TbbSubpage />} />
+              <Route path="/cdrp/tpr" element={<TprSubpage />} />
+              <Route path="/dri" element={<DriPage />} />
+              <Route path="/ami" element={<AmiPage />} />
+              <Route path="/raisa" element={<RaisaPage />} />
+              <Route path="/ipb" element={<IpbPage />} />
+              <Route path="/ettra" element={<EttraPage />} />
+              <Route path="/nrc" element={<NrcPage />} />
+              <Route path="/oota" element={<OotaPage />} />
+              <Route path="/ssf" element={<SsfPage />} />
+              <Route path="/ssf/mp" element={<SsfMpSubpage />} />
+              <Route path="/mtf/lambda-88" element={<Lambda88Page />} />
+              <Route path="/mtf/zulu-9" element={<Zulu9Page />} />
+              <Route path="/et" element={<EtPage />} />
+              <Route path="/subfactions/iota-4" element={<Iota4Page />} />
+              <Route path="/subfactions/ungoc" element={<UngocPage />} />
+              <Route path="/subfactions/ungoc/psyche" element={<UngocPsycheSubpage />} />
+              <Route path="/subfactions/angus" element={<AngusPage />} />
+              <Route path="/subfactions/asc" element={<AscPage />} />
+              <Route path="/subfactions/conas" element={<ConasPage />} />
+              <Route path="/subfactions/virux" element={<ViruxPage />} />
+              <Route path="/subfactions/furoshiwa" element={<FuroshiwaPage />} />
+              <Route path="/subfactions/ambrose" element={<AmbrosePage />} />
+              <Route path="/subfactions/awcy" element={<AwcyPage />} />
+              <Route path="/subfactions/ross" element={<RossPage />} />
+              <Route path="/subfactions/gcf" element={<GcfPage />} />
+              <Route path="/subfactions/owl" element={<OwlPage />} />
+              <Route path="/subfactions/sota" element={<SotaPage />} />
+              <Route path="*" element={<DynamicCmsPage />} />
+            </Routes>
+          </CmsPageLayer>
+        </DiagonalTransitionProvider>
+      </CmsProvider>
     </BrowserRouter>
   );
 }

@@ -277,7 +277,7 @@ export default function NrcPage() {
             </a>
 
             {openMenu === 'departments' ? (
-              <div className="absolute top-full left-1/2 mt-2.5 grid w-[440px] -translate-x-1/2 grid-cols-2 gap-1 rounded-2xl border border-[#58b8a4]/20 bg-[#0b1212]/95 p-2 shadow-2xl backdrop-blur-xl">
+              <div className="absolute top-full left-1/2 mt-2.5 grid w-[490px] -translate-x-1/2 grid-cols-2 gap-1 rounded-2xl border border-[#58b8a4]/20 bg-[#0b1212]/95 p-2 shadow-2xl backdrop-blur-xl">
                 {CORE_DEPARTMENTS.map((dept) => {
                   const isActive = dept.path === '/nrc';
                   return (
@@ -288,11 +288,9 @@ export default function NrcPage() {
                         setOpenMenu(null);
                         if (!isActive) flipTo(dept.path);
                       }}
-                      className={`block w-full rounded-xl px-3 py-2 text-left text-xs transition-colors ${
-                        isActive ? dept.activeClass : dept.colorClass
-                      }`}
-                    >
-                      {dept.label}
+                      className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs transition-colors ${isActive ? dept.activeClass : dept.colorClass}`}>
+                      <img src={dept.logo} alt="" width={20} height={20} className="h-5 w-5 shrink-0 rounded-sm object-contain" />
+                      <span className="truncate">{dept.label}</span>
                     </button>
                   );
                 })}

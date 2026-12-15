@@ -454,7 +454,7 @@ export default function HomePage() {
               </button>
 
               {openMenu === 'departments' ? (
-                <div className="absolute top-full left-1/2 mt-2.5 grid w-[440px] -translate-x-1/2 grid-cols-2 gap-1 rounded-2xl border border-white/15 bg-[#101218]/95 p-2.5 shadow-2xl backdrop-blur-xl">
+                <div className="absolute top-full left-1/2 mt-2.5 grid w-[490px] max-w-[92vw] -translate-x-1/2 grid-cols-2 gap-1 rounded-2xl border border-white/15 bg-[#101218]/95 p-2.5 shadow-2xl backdrop-blur-xl">
                   {CORE_DEPARTMENTS.map((dept) => {
                   const isActive = dept.path === '/';
                   return (
@@ -465,11 +465,18 @@ export default function HomePage() {
                         setOpenMenu(null);
                         if (!isActive) flipTo(dept.path);
                       }}
-                      className={`block w-full rounded-xl px-3 py-2 text-left text-xs transition-colors ${
+                      className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs transition-colors ${
                         isActive ? dept.activeClass : dept.colorClass
                       }`}
                     >
-                      {dept.label}
+                      <img
+                        src={dept.logo}
+                        alt=""
+                        width={20}
+                        height={20}
+                        className="h-5 w-5 shrink-0 rounded-sm object-contain"
+                      />
+                      <span className="truncate">{dept.label}</span>
                     </button>
                   );
                 })}
@@ -812,15 +819,24 @@ export default function HomePage() {
               Subpages
             </span>
           </div>
-          <a
-            href="https://discord.gg/site416"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-xs font-semibold text-[#111111] transition-colors hover:bg-neutral-200 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
-          >
-            Join Site-416 Discord
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => flipTo('/admin')}
+              className="rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-white/60 transition-colors hover:border-white/30 hover:text-white"
+            >
+              FM Portal
+            </button>
+            <a
+              href="https://discord.gg/site416"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-xs font-semibold text-[#111111] transition-colors hover:bg-neutral-200 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+            >
+              Join Site-416 Discord
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </footer>
     </div>

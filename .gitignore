@@ -4,6 +4,8 @@ dist/
 .env.*
 GEMINI.md
 scraped-data/
+scripts/*
+!scripts/generate-route-pages.mjs
 *.log
 .DS_Store
 Thumbs.db

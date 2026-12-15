@@ -28,6 +28,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Build
+        env:
+          VITE_SUPABASE_URL: https://epophbfakokezttltugg.supabase.co
+          VITE_SUPABASE_ANON_KEY: sb_publishable_-atluB9CS8PiJQEl5FWxpw_zp0Rl4_O
         run: npm run build
       - name: Setup Pages
         uses: actions/configure-pages@v5

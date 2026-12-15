@@ -1,0 +1,1436 @@
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpRight,
+  Bold,
+  Check,
+  Eye,
+  EyeOff,
+  FilePlus,
+  GripHorizontal,
+  History,
+  Image as ImageIcon,
+  Italic,
+  Layers,
+  Link2,
+  Pencil,
+  Plus,
+  Redo2,
+  RotateCcw,
+  Save,
+  Shield,
+  Strikethrough,
+  Trash2,
+  Type,
+  Undo2,
+  Upload,
+  X,
+} from 'lucide-react';
+import { useCms } from './CmsProvider';
+import { usePageFlip } from './DiagonalTransition';
+import { CmsSectionRenderer } from './CmsSectionRenderer';
+import { CmsSectionEditorModal } from './CmsSectionEditorModal';
+import { CmsCanvasOverlay } from './CmsCanvasOverlay';
+import { CmsElementInspector } from './CmsElementInspector';
+import { getPageTheme } from '../lib/pageThemes';
+import { fetchRevisions, savePageWithRevision, uploadCmsImage } from '../lib/cmsStore';
+import {
+  createEmptyPageRecord,
+  type CmsCanvasElement,
+  type CmsCustomSection,
+  type CmsRevision,
+} from '../types/cms';
+
+const TEXT_SELECTOR = 'h1, h2, h3, h4, p, li, blockquote, figcaption, td, th';
+const BLOCK_CHILD_SELECTOR = 'h1, h2, h3, h4, p, ul, ol, div, section, article, table, blockquote';
+
+function sanitizeInlineHtml(raw: string): string {
+  const doc = new DOMParser().parseFromString(`<div>${raw}</div>`, 'text/html');
+  const root = doc.body.firstElementChild;
+  if (!root) return '';
+  root.querySelectorAll('script, style, iframe, object, embed').forEach((el) => el.remove());
+  root.querySelectorAll('*').forEach((el) => {
+    for (const attr of Array.from(el.attributes)) {
+      if (
+        attr.name.startsWith('on') ||
+        (attr.name === 'href' && attr.value.trim().toLowerCase().startsWith('javascript:'))
+      ) {
+        el.removeAttribute(attr.name);
+      }
+    }
+  });
+  return root.innerHTML;
+}
+
+export function CmsPageLayer({ children }: { children: ReactNode }) {
+  const { flipTo } = usePageFlip();
+  const {
+    user,
+    activeRoute,
+    activePage,
+    customPages,
+    canEditRoute,
+    isFmEditSession,
+    enterFmEditSession,
+    editMode,
+    setEditMode,
+    isDirty,
+    canUndo,
+    canRedo,
+    undo,
+    redo,
+    beginTransaction,
+    endTransaction,
+    updateDraft,
+    discardDraft,
+    publishDraft,
+    rollbackToRevision,
+    refreshPages,
+  } = useCms();
+
+  const containerRef = useRef<HTMLDivElement>(null);
+  const activeEditableElRef = useRef<HTMLElement | null>(null);
+  const canEdit = isFmEditSession && canEditRoute(activeRoute) && activeRoute !== '/admin';
+  const pageTheme = useMemo(() => getPageTheme(activeRoute), [activeRoute]);
+
+  // Direct-on-canvas inline text editing state
+  const [activeInlineKey, setActiveInlineKey] = useState<string | null>(null);
+  const [toolbarPos, setToolbarPos] = useState<{ top: number; left: number } | null>(null);
+
+  // Selected freeform canvas element (Textbox or Image Container)
+  const [selectedCanvasId, setSelectedCanvasId] = useState<string | null>(null);
+
+  // Draggable Outline panel coordinates
+  const [outlineOpen, setOutlineOpen] = useState(false);
+  const [outlinePos, setOutlinePos] = useState({ x: 16, y: 84 });
+
+  // Existing coded image replacement modal
+  const [editingImage, setEditingImage] = useState<{
+    key: string;
+    originalSrc: string;
+    src: string;
+    alt: string;
+    hidden: boolean;
+  } | null>(null);
+  const [imgUploading, setImgUploading] = useState(false);
+
+  // Section Builder modal
+  const [sectionModal, setSectionModal] = useState<{
+    open: boolean;
+    editing: CmsCustomSection | null;
+  }>({ open: false, editing: null });
+
+  // Subpage Creator modal
+  const [subpageModalOpen, setSubpageModalOpen] = useState(false);
+  const [subpageTitle, setSubpageTitle] = useState('');
+  const [subpageSlug, setSubpageSlug] = useState('');
+  const [subpageSubtitle, setSubpageSubtitle] = useState('');
+
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [revisions, setRevisions] = useState<CmsRevision[]>([]);
+  const [codedSections, setCodedSections] = useState<Array<{ key: string; label: string }>>([]);
+
+  const [saving, setSaving] = useState(false);
+  const [saveSummary, setSaveSummary] = useState('');
+  const [publishModalOpen, setPublishModalOpen] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+
+  const showToast = (msg: string) => {
+    setToast(msg);
+    window.setTimeout(() => setToast(null), 3200);
+  };
+
+  // Child subpages created under the current route
+  const childSubpages = useMemo(
+    () =>
+      customPages.filter(
+        (p) =>
+          p.parent_route === activeRoute ||
+          (activeRoute !== '/' && p.route.startsWith(activeRoute + '/'))
+      ),
+    [activeRoute, customPages]
+  );
+
+  // Commit the currently active contentEditable element into the draft
+  const commitActiveInline = useCallback(() => {
+    const el = activeEditableElRef.current;
+    if (!el || !activeInlineKey) return;
+    const html = sanitizeInlineHtml(el.innerHTML);
+    const text = el.textContent ?? '';
+    el.contentEditable = 'false';
+    el.removeAttribute('data-cms-editing-now');
+    activeEditableElRef.current = null;
+    setActiveInlineKey(null);
+    setToolbarPos(null);
+
+    updateDraft((prev) => ({
+      ...prev,
+      text_overrides: {
+        ...prev.text_overrides,
+        [activeInlineKey]: { text, html },
+      },
+    }));
+  }, [activeInlineKey, updateDraft]);
+
+  useEffect(() => {
+    if (!editMode) {
+      commitActiveInline();
+      setOutlineOpen(false);
+      setSelectedCanvasId(null);
+    }
+  }, [commitActiveInline, editMode]);
+
+  // Clear selection when changing routes
+  useEffect(() => {
+    setSelectedCanvasId(null);
+  }, [activeRoute]);
+
+  // Hydrate text/image overrides & hidden sections onto the live DOM
+  useEffect(() => {
+    const root = containerRef.current;
+    if (!root || activeRoute === '/admin') return;
+
+    const mainEl = root.querySelector('main') ?? root;
+    let sections = Array.from(
+      mainEl.querySelectorAll(':scope > section, :scope > article, :scope > footer')
+    ).filter((el) => !el.hasAttribute('data-cms-custom-section') && !el.closest('[data-cms-ui]'));
+    if (sections.length === 0) {
+      sections = Array.from(mainEl.children).filter(
+        (el) => !el.hasAttribute('data-cms-custom-section') && !el.closest('[data-cms-ui]')
+      );
+    }
+
+    const discovered: Array<{ key: string; label: string }> = [];
+
+    sections.forEach((sec, secIdx) => {
+      const secKey = sec.id || `sec-${secIdx}`;
+      sec.setAttribute('data-cms-sec-key', secKey);
+      const heading =
+        sec.querySelector('h1, h2, h3')?.textContent?.trim() ||
+        sec.getAttribute('aria-label') ||
+        `Section ${secIdx + 1}`;
+      discovered.push({ key: secKey, label: heading.slice(0, 44) });
+
+      const isHidden = activePage.hidden_sections.includes(secKey);
+      (sec as HTMLElement).style.display = isHidden ? 'none' : '';
+
+      const textEls = Array.from(sec.querySelectorAll(TEXT_SELECTOR)).filter((el) => {
+        if (el.closest('[data-cms-ignore]') || el.closest('[data-cms-ui]')) return false;
+        if (el.closest('[data-cms-canvas-el]')) return false;
+        if (el.closest('button')) return false;
+        if (el.querySelector(BLOCK_CHILD_SELECTOR)) return false;
+        return (el.textContent ?? '').trim().length > 0;
+      });
+
+      textEls.forEach((el, tIdx) => {
+        const key = `${secKey}::txt-${tIdx}`;
+        el.setAttribute('data-cms-text-key', key);
+        if (!el.hasAttribute('data-cms-orig-html')) {
+          el.setAttribute('data-cms-orig-html', el.innerHTML);
+        }
+        if (activeEditableElRef.current === el) return;
+
+        const override = activePage.text_overrides[key];
+        const targetHtml = override
+          ? (override.html ?? override.text)
+          : (el.getAttribute('data-cms-orig-html') ?? '');
+        if (el.innerHTML !== targetHtml) {
+          el.innerHTML = targetHtml;
+        }
+      });
+
+      const imgEls = Array.from(sec.querySelectorAll('img')).filter(
+        (el) =>
+          !el.closest('[data-cms-ignore]') &&
+          !el.closest('[data-cms-ui]') &&
+          !el.closest('[data-cms-canvas-el]')
+      );
+      imgEls.forEach((img, iIdx) => {
+        const key = `${secKey}::img-${iIdx}`;
+        img.setAttribute('data-cms-img-key', key);
+        if (!img.hasAttribute('data-cms-orig-src')) {
+          img.setAttribute('data-cms-orig-src', img.getAttribute('src') ?? '');
+          img.setAttribute('data-cms-orig-alt', img.getAttribute('alt') ?? '');
+        }
+        const override = activePage.image_overrides[key];
+        if (override) {
+          if (override.hidden) {
+            img.style.display = 'none';
+          } else {
+            img.style.display = '';
+            if (override.src && img.getAttribute('src') !== override.src) {
+              img.setAttribute('src', override.src);
+            }
+            if (override.alt !== undefined) {
+              img.setAttribute('alt', override.alt);
+            }
+          }
+        } else {
+          img.style.display = '';
+          const origSrc = img.getAttribute('data-cms-orig-src');
+          const origAlt = img.getAttribute('data-cms-orig-alt');
+          if (origSrc && img.getAttribute('src') !== origSrc) {
+            img.setAttribute('src', origSrc);
+          }
+          if (origAlt !== null) img.setAttribute('alt', origAlt);
+        }
+      });
+    });
+
+    setCodedSections(discovered);
+  }, [activeRoute, activePage, children]);
+
+  // Direct-on-canvas click handler for existing coded text & images
+  useEffect(() => {
+    const root = containerRef.current;
+    if (!root || !editMode || !canEdit) return;
+
+    const onClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target || target.closest('[data-cms-ui]') || target.closest('[data-cms-canvas-el]')) {
+        return;
+      }
+
+      if (activeEditableElRef.current && activeEditableElRef.current.contains(target)) {
+        return;
+      }
+
+      if (activeEditableElRef.current) {
+        commitActiveInline();
+      }
+      setSelectedCanvasId(null);
+
+      const img = target.closest<HTMLImageElement>('img[data-cms-img-key]');
+      if (img) {
+        e.preventDefault();
+        e.stopPropagation();
+        const key = img.getAttribute('data-cms-img-key')!;
+        const origSrc = img.getAttribute('data-cms-orig-src') || img.src;
+        const existing = activePage.image_overrides[key];
+        setEditingImage({
+          key,
+          originalSrc: origSrc,
+          src: existing?.src || origSrc,
+          alt: existing?.alt ?? img.alt ?? '',
+          hidden: existing?.hidden ?? false,
+        });
+        return;
+      }
+
+      const txt = target.closest<HTMLElement>('[data-cms-text-key]');
+      if (txt) {
+        e.preventDefault();
+        e.stopPropagation();
+        const key = txt.getAttribute('data-cms-text-key')!;
+        txt.contentEditable = 'true';
+        txt.setAttribute('data-cms-editing-now', 'true');
+        txt.focus();
+        activeEditableElRef.current = txt;
+        setActiveInlineKey(key);
+
+        const rect = txt.getBoundingClientRect();
+        const minLeft = outlineOpen ? outlinePos.x + 304 : 16;
+        setToolbarPos({
+          top: Math.max(76, rect.top - 48),
+          left: Math.min(window.innerWidth - 310, Math.max(minLeft, rect.left)),
+        });
+      }
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (activeEditableElRef.current) commitActiveInline();
+        setSelectedCanvasId(null);
+      }
+    };
+
+    root.addEventListener('click', onClick, true);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      root.removeEventListener('click', onClick, true);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [activePage.image_overrides, canEdit, commitActiveInline, editMode]);
+
+  // Drag Outline Panel smoothly anywhere on screen
+  const startDragOutline = (e: React.PointerEvent) => {
+    e.preventDefault();
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const origX = outlinePos.x;
+    const origY = outlinePos.y;
+
+    const onMove = (ev: PointerEvent) => {
+      const nx = Math.min(window.innerWidth - 296, Math.max(8, origX + (ev.clientX - startX)));
+      const ny = Math.min(window.innerHeight - 160, Math.max(64, origY + (ev.clientY - startY)));
+      setOutlinePos({ x: nx, y: ny });
+    };
+    const onUp = () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+    };
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+  };
+
+  // Add a page-theme-matched Text Box or Image Container to the live canvas (staggered so they never collide)
+  const addCanvasElement = (kind: 'textbox' | 'image') => {
+    const id = `el-${Date.now().toString(36)}`;
+    const existing = activePage.canvas_elements ?? [];
+    const maxZ = existing.reduce((m, e) => Math.max(m, e.zIndex), 10);
+    const stagger = (existing.length % 5) * 36;
+    const baseY = Math.round(window.scrollY + 140 + stagger);
+    const baseX = Math.max(310, Math.round(window.innerWidth / 2 - 210 + stagger));
+
+    const newEl: CmsCanvasElement =
+      kind === 'textbox'
+        ? {
+            id,
+            kind: 'textbox',
+            x: baseX,
+            y: baseY,
+            width: 420,
+            height: 140,
+            zIndex: maxZ + 1,
+            rotation: 0,
+            opacity: 100,
+            preset: pageTheme.defaultTextboxPreset,
+            themeOverride: 'auto',
+            bgColor: pageTheme.surface,
+            leftBarWidth: pageTheme.defaultTextboxPreset === 'vertical-bar' ? 3 : 0,
+            leftBarColor: pageTheme.accent,
+            borderWidth: pageTheme.defaultTextboxPreset === 'nordic-stone' || pageTheme.defaultTextboxPreset === 'tactical' ? 1 : 0,
+            borderStyle: 'solid',
+            padding: 18,
+            heading: 'New Text Box',
+            html: 'Click directly inside to edit this text box, drag the handle above to position it anywhere, or customize stroke, borders, and layering in the Inspector.',
+            shadow: 'subtle',
+          }
+        : {
+            id,
+            kind: 'image',
+            x: baseX + 24,
+            y: baseY + 24,
+            width: 420,
+            height: 250,
+            zIndex: maxZ + 1,
+            rotation: 0,
+            opacity: 100,
+            preset: 'borderless',
+            themeOverride: 'auto',
+            imageUrl: '',
+            imageAlt: '',
+            objectFit: 'cover',
+            borderWidth: 1,
+            borderStyle: 'solid',
+            borderRadius: 8,
+            padding: 0,
+            shadow: 'subtle',
+          };
+
+    updateDraft((prev) => ({
+      ...prev,
+      canvas_elements: [...(prev.canvas_elements ?? []), newEl],
+    }));
+    setSelectedCanvasId(id);
+  };
+
+  const updateCanvasElement = (
+    id: string,
+    patch: Partial<CmsCanvasElement>,
+    recordHistory = true
+  ) => {
+    updateDraft(
+      (prev) => ({
+        ...prev,
+        canvas_elements: (prev.canvas_elements ?? []).map((el) =>
+          el.id === id ? { ...el, ...patch } : el
+        ),
+      }),
+      { recordHistory }
+    );
+  };
+
+  const duplicateCanvasElement = (el: CmsCanvasElement) => {
+    const id = `el-${Date.now().toString(36)}`;
+    const clone: CmsCanvasElement = {
+      ...structuredClone(el),
+      id,
+      x: el.x + 28,
+      y: el.y + 28,
+      zIndex: el.zIndex + 1,
+    };
+    updateDraft((prev) => ({
+      ...prev,
+      canvas_elements: [...(prev.canvas_elements ?? []), clone],
+    }));
+    setSelectedCanvasId(id);
+  };
+
+  const deleteCanvasElement = (id: string) => {
+    updateDraft((prev) => ({
+      ...prev,
+      canvas_elements: (prev.canvas_elements ?? []).filter((el) => el.id !== id),
+    }));
+    if (selectedCanvasId === id) setSelectedCanvasId(null);
+  };
+
+  const handleCreateSubpage = async () => {
+    if (!user || !subpageTitle.trim() || !subpageSlug.trim()) return;
+    const cleanSlug = subpageSlug
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9-]/g, '-')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '');
+    const base = activeRoute === '/' ? '/custom' : activeRoute;
+    const route = `${base}/${cleanSlug}`;
+
+    const record = {
+      ...createEmptyPageRecord(route),
+      parent_route: activeRoute,
+      title: subpageTitle.trim(),
+      category: 'custom' as const,
+      is_custom_page: true,
+      theme_preset: pageTheme.id,
+      logo_url: '/images/ec-official-seal.png',
+      hero_image_url: '/images/site416-hero.jpg',
+      hero_subtitle: subpageSubtitle.trim(),
+    };
+
+    await savePageWithRevision(record, user, `Created subpage under ${activeRoute}: ${record.title}`);
+    await refreshPages();
+    setSubpageModalOpen(false);
+    setSubpageTitle('');
+    setSubpageSlug('');
+    setSubpageSubtitle('');
+    showToast(`Created subpage ${route}`);
+    enterFmEditSession(route);
+    window.setTimeout(() => flipTo(route), 450);
+  };
+
+  const applyFormat = (cmd: string, value?: string) => {
+    document.execCommand(cmd, false, value);
+    activeEditableElRef.current?.focus();
+  };
+
+  const resetActiveInline = () => {
+    const el = activeEditableElRef.current;
+    if (!el || !activeInlineKey) return;
+    const origHtml = el.getAttribute('data-cms-orig-html') ?? '';
+    el.innerHTML = origHtml;
+    el.contentEditable = 'false';
+    el.removeAttribute('data-cms-editing-now');
+    activeEditableElRef.current = null;
+    const keyToClear = activeInlineKey;
+    setActiveInlineKey(null);
+    setToolbarPos(null);
+
+    updateDraft((prev) => {
+      const next = { ...prev.text_overrides };
+      delete next[keyToClear];
+      return { ...prev, text_overrides: next };
+    });
+  };
+
+  const openHistory = async () => {
+    setHistoryOpen(true);
+    try {
+      const list = await fetchRevisions(activeRoute);
+      setRevisions(list);
+    } catch {
+      setRevisions([]);
+    }
+  };
+
+  const handlePublish = async () => {
+    if (activeEditableElRef.current) commitActiveInline();
+    setSaving(true);
+    try {
+      const rev = await publishDraft(saveSummary || 'Page content update');
+      setPublishModalOpen(false);
+      setSaveSummary('');
+      showToast(`Published v${rev.version_num} · Backup snapshot saved`);
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Save failed');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const moveCustomSection = (idx: number, delta: -1 | 1) => {
+    updateDraft((prev) => {
+      const arr = [...prev.custom_sections];
+      const nextIdx = idx + delta;
+      if (nextIdx < 0 || nextIdx >= arr.length) return prev;
+      [arr[idx], arr[nextIdx]] = [arr[nextIdx], arr[idx]];
+      return { ...prev, custom_sections: arr };
+    });
+  };
+
+  const scrollToSection = (secKey: string) => {
+    const el = containerRef.current?.querySelector(`[data-cms-sec-key="${secKey}"]`);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const selectedCanvasElement =
+    (activePage.canvas_elements ?? []).find((e) => e.id === selectedCanvasId) ?? null;
+
+  return (
+    <div className={`relative ${editMode ? 'cms-edit-active' : ''}`}>
+      <div ref={containerRef}>{children}</div>
+
+      {/* Freeform Draggable/Resizable Textboxes & Image Containers Layer */}
+      {activeRoute !== '/admin' ? (
+        <CmsCanvasOverlay
+          route={activeRoute}
+          elements={activePage.canvas_elements ?? []}
+          editMode={editMode && canEdit}
+          selectedId={selectedCanvasId}
+          onSelect={setSelectedCanvasId}
+          onChange={updateCanvasElement}
+          onDuplicate={duplicateCanvasElement}
+          onDragStart={beginTransaction}
+          onDragEnd={endTransaction}
+        />
+      ) : null}
+
+      {/* Child Subpages Strip (Auto-rendered when FM creates subpages under this route) */}
+      {activeRoute !== '/admin' && childSubpages.length > 0 ? (
+        <section
+          style={{
+            backgroundColor: pageTheme.bg,
+            color: pageTheme.text,
+            borderColor: pageTheme.border,
+          }}
+          className="border-t px-6 py-14 sm:px-10"
+        >
+          <div className="mx-auto max-w-6xl">
+            <h2
+              style={{ fontFamily: pageTheme.displayFont }}
+              className="text-xl font-bold tracking-tight sm:text-2xl"
+            >
+              Subpages
+            </h2>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {childSubpages.map((sp) => (
+                <button
+                  key={sp.route}
+                  type="button"
+                  onClick={() => flipTo(sp.route)}
+                  style={{
+                    borderColor: pageTheme.border,
+                    backgroundColor: pageTheme.surface,
+                  }}
+                  className="flex items-center justify-between border px-4 py-3.5 text-left transition hover:opacity-90"
+                >
+                  <div>
+                    <div className="text-sm font-semibold">{sp.title}</div>
+                    {sp.hero_subtitle ? (
+                      <div className="mt-0.5 text-xs opacity-65">{sp.hero_subtitle}</div>
+                    ) : null}
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 opacity-60" aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {/* Custom CMS Sections (Automatically inheriting active page theme!) */}
+      {activeRoute !== '/admin' && activePage.custom_sections.length > 0 ? (
+        <div>
+          {activePage.custom_sections.map((sec, idx) => (
+            <CmsSectionRenderer
+              key={sec.id}
+              route={activeRoute}
+              section={sec}
+              editMode={editMode && canEdit}
+              canMoveUp={idx > 0}
+              canMoveDown={idx < activePage.custom_sections.length - 1}
+              onMoveUp={() => moveCustomSection(idx, -1)}
+              onMoveDown={() => moveCustomSection(idx, 1)}
+              onEdit={() => setSectionModal({ open: true, editing: sec })}
+              onDelete={() =>
+                updateDraft((prev) => ({
+                  ...prev,
+                  custom_sections: prev.custom_sections.filter((s) => s.id !== sec.id),
+                }))
+              }
+            />
+          ))}
+        </div>
+      ) : null}
+
+      {/* Visual Inspector for Selected Text Box / Image Container */}
+      {editMode && canEdit && selectedCanvasElement ? (
+        <CmsElementInspector
+          route={activeRoute}
+          element={selectedCanvasElement}
+          onChange={(patch) => updateCanvasElement(selectedCanvasElement.id, patch)}
+          onDuplicate={() => duplicateCanvasElement(selectedCanvasElement)}
+          onDelete={() => deleteCanvasElement(selectedCanvasElement.id)}
+          onClose={() => setSelectedCanvasId(null)}
+        />
+      ) : null}
+
+      {/* Monotone Floating Inline Formatting Bar */}
+      {activeInlineKey && toolbarPos ? (
+        <div
+          data-cms-ui="true"
+          style={{ top: toolbarPos.top, left: toolbarPos.left }}
+          className="fixed z-[135] flex items-center gap-1 rounded-full border border-white/15 bg-[#121214]/95 px-2.5 py-1.5 text-xs text-white shadow-2xl backdrop-blur-xl"
+        >
+          <button
+            type="button"
+            onMouseDown={(e) => {
+              e.preventDefault();
+              applyFormat('bold');
+            }}
+            title="Bold"
+            className="rounded-full p-1.5 text-white/80 hover:bg-white/10 hover:text-white"
+          >
+            <Bold className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onMouseDown={(e) => {
+              e.preventDefault();
+              applyFormat('italic');
+            }}
+            title="Italic"
+            className="rounded-full p-1.5 text-white/80 hover:bg-white/10 hover:text-white"
+          >
+            <Italic className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onMouseDown={(e) => {
+              e.preventDefault();
+              applyFormat('strikeThrough');
+            }}
+            title="Strikethrough"
+            className="rounded-full p-1.5 text-white/80 hover:bg-white/10 hover:text-white"
+          >
+            <Strikethrough className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onMouseDown={(e) => {
+              e.preventDefault();
+              const url = window.prompt('Enter link URL (https://...)');
+              if (url) applyFormat('createLink', url);
+            }}
+            title="Add Link"
+            className="rounded-full p-1.5 text-white/80 hover:bg-white/10 hover:text-white"
+          >
+            <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+          <span className="mx-1 h-4 w-px bg-white/15" />
+          <button
+            type="button"
+            onMouseDown={(e) => {
+              e.preventDefault();
+              resetActiveInline();
+            }}
+            className="rounded-full px-2.5 py-1 text-[11px] text-white/60 hover:bg-white/10 hover:text-white"
+          >
+            Reset
+          </button>
+          <button
+            type="button"
+            onMouseDown={(e) => {
+              e.preventDefault();
+              commitActiveInline();
+            }}
+            className="inline-flex items-center gap-1 rounded-full bg-[#efefef] px-3 py-1 text-[11px] font-semibold text-[#0b0b0c] hover:bg-white"
+          >
+            <Check className="h-3 w-3" aria-hidden="true" />
+            Done
+          </button>
+        </div>
+      ) : null}
+
+      {/* Monotone Toast */}
+      {toast ? (
+        <div
+          data-cms-ui="true"
+          className="fixed bottom-20 left-1/2 z-[130] -translate-x-1/2 rounded-full border border-white/15 bg-[#121214]/95 px-5 py-2 text-xs font-medium text-white shadow-2xl backdrop-blur-xl"
+        >
+          {toast}
+        </div>
+      ) : null}
+
+      {/* Monotone Floating FM Edit Dock */}
+      {canEdit ? (
+        <div
+          data-cms-ui="true"
+          className="fixed right-4 bottom-4 z-[110] flex flex-nowrap items-center gap-1 overflow-x-auto rounded-full border border-white/[0.08] bg-[#121214]/95 px-2 py-1.5 text-[11px] text-white shadow-2xl backdrop-blur-xl"
+        >
+          <button
+            type="button"
+            onClick={() => {
+              const next = !editMode;
+              setEditMode(next);
+              if (next) setOutlineOpen(true);
+            }}
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-semibold transition ${
+              editMode
+                ? 'bg-[#efefef] text-[#0b0b0c]'
+                : 'bg-white/10 text-white hover:bg-white/15'
+            }`}
+          >
+            <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+            {editMode ? 'Editing' : 'Edit Page'}
+          </button>
+
+          {editMode ? (
+            <>
+              <button
+                type="button"
+                onClick={undo}
+                disabled={!canUndo}
+                title="Undo (Ctrl+Z)"
+                className="rounded-full p-1.5 text-white/75 transition hover:bg-white/10 hover:text-white disabled:opacity-30"
+              >
+                <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={redo}
+                disabled={!canRedo}
+                title="Redo (Ctrl+Shift+Z)"
+                className="rounded-full p-1.5 text-white/75 transition hover:bg-white/10 hover:text-white disabled:opacity-30"
+              >
+                <Redo2 className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setOutlineOpen((v) => !v)}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium transition ${
+                  outlineOpen
+                    ? 'bg-white/15 text-white'
+                    : 'text-white/75 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                Outline
+              </button>
+
+              <button
+                type="button"
+                onClick={() => addCanvasElement('textbox')}
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-white/85 transition hover:bg-white/10 hover:text-white"
+              >
+                <Type className="h-3.5 w-3.5" aria-hidden="true" />
+                + Text Box
+              </button>
+
+              <button
+                type="button"
+                onClick={() => addCanvasElement('image')}
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-white/85 transition hover:bg-white/10 hover:text-white"
+              >
+                <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                + Image
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setSubpageModalOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-white/85 transition hover:bg-white/10 hover:text-white"
+              >
+                <FilePlus className="h-3.5 w-3.5" aria-hidden="true" />
+                + Subpage
+              </button>
+
+              {isDirty ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (activeEditableElRef.current) commitActiveInline();
+                      discardDraft();
+                    }}
+                    className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-white/60 transition hover:bg-white/10 hover:text-white"
+                  >
+                    <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    Discard
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (activeEditableElRef.current) commitActiveInline();
+                      setPublishModalOpen(true);
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#efefef] px-4 py-1.5 font-semibold text-[#0b0b0c] transition hover:bg-white"
+                  >
+                    <Save className="h-3.5 w-3.5" aria-hidden="true" />
+                    Publish
+                  </button>
+                </>
+              ) : null}
+            </>
+          ) : null}
+
+          <button
+            type="button"
+            onClick={() => void openHistory()}
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-white/75 transition hover:bg-white/10 hover:text-white"
+          >
+            <History className="h-3.5 w-3.5" aria-hidden="true" />
+            Backups
+          </button>
+
+          <button
+            type="button"
+            onClick={() => flipTo('/admin')}
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-white/75 transition hover:bg-white/10 hover:text-white"
+          >
+            <Shield className="h-3.5 w-3.5" aria-hidden="true" />
+            Portal
+          </button>
+        </div>
+      ) : null}
+
+      {/* Draggable Floating Page Outline Panel (Consistent #121214 surface) */}
+      {editMode && outlineOpen ? (
+        <aside
+          data-cms-ui="true"
+          style={{ left: `${outlinePos.x}px`, top: `${outlinePos.y}px` }}
+          className="fixed z-[105] flex max-h-[72vh] w-72 flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214]/95 text-white shadow-2xl backdrop-blur-xl"
+        >
+          <div
+            onPointerDown={startDragOutline}
+            title="Drag to move Outline anywhere"
+            className="flex cursor-grab items-center justify-between border-b border-white/10 px-4 py-3 select-none active:cursor-grabbing"
+          >
+            <div className="flex items-center gap-2">
+              <GripHorizontal className="h-3.5 w-3.5 text-white/45" aria-hidden="true" />
+              <div>
+                <div className="text-xs font-semibold text-white">Page Outline</div>
+                <div className="font-mono text-[10px] text-white/45">
+                  Theme: {pageTheme.label}
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setOutlineOpen(false)}
+              className="rounded-lg p-1 text-white/50 hover:bg-white/10 hover:text-white"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="flex-1 space-y-4 overflow-y-auto p-3 text-xs">
+            {/* Quick Insert Actions */}
+            <div className="grid grid-cols-2 gap-1.5">
+              <button
+                type="button"
+                onClick={() => addCanvasElement('textbox')}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-[#1a1a1e] py-2 text-[11px] font-medium text-white hover:bg-white/15"
+              >
+                <Type className="h-3.5 w-3.5" aria-hidden="true" />
+                Text Box
+              </button>
+              <button
+                type="button"
+                onClick={() => addCanvasElement('image')}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-[#1a1a1e] py-2 text-[11px] font-medium text-white hover:bg-white/15"
+              >
+                <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                Image Box
+              </button>
+              <button
+                type="button"
+                onClick={() => setSectionModal({ open: true, editing: null })}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-[#1a1a1e] py-2 text-[11px] font-medium text-white hover:bg-white/15"
+              >
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                Section
+              </button>
+              <button
+                type="button"
+                onClick={() => setSubpageModalOpen(true)}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-[#1a1a1e] py-2 text-[11px] font-medium text-white hover:bg-white/15"
+              >
+                <FilePlus className="h-3.5 w-3.5" aria-hidden="true" />
+                Subpage
+              </button>
+            </div>
+
+            {/* Canvas Layers (Text Boxes & Image Containers) */}
+            {(activePage.canvas_elements ?? []).length > 0 ? (
+              <div>
+                <div className="mb-1.5 px-1 text-[10px] font-semibold tracking-wider text-white/40 uppercase">
+                  Canvas Layers ({activePage.canvas_elements.length})
+                </div>
+                <div className="space-y-1">
+                  {activePage.canvas_elements.map((el) => (
+                    <div
+                      key={el.id}
+                      className={`flex items-center justify-between gap-2 rounded-xl px-2.5 py-2 ${
+                        selectedCanvasId === el.id ? 'bg-white/15 text-white' : 'bg-white/[0.03] text-white/80 hover:bg-white/10'
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedCanvasId(el.id);
+                          window.scrollTo({ top: Math.max(0, el.y - 140), behavior: 'smooth' });
+                        }}
+                        className="flex min-w-0 items-center gap-2 truncate text-left"
+                      >
+                        {el.kind === 'image' ? (
+                          <ImageIcon className="h-3.5 w-3.5 shrink-0 opacity-65" aria-hidden="true" />
+                        ) : (
+                          <Type className="h-3.5 w-3.5 shrink-0 opacity-65" aria-hidden="true" />
+                        )}
+                        <span className="truncate">
+                          {el.kind === 'image' ? el.imageAlt || 'Image Container' : el.heading || 'Text Box'}
+                        </span>
+                      </button>
+                      <span className="font-mono text-[10px] text-white/40">z{el.zIndex}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            {/* Coded Sections */}
+            <div>
+              <div className="mb-1.5 px-1 text-[10px] font-semibold tracking-wider text-white/40 uppercase">
+                Page Sections
+              </div>
+              <div className="space-y-1">
+                {codedSections.map((sec) => {
+                  const hidden = activePage.hidden_sections.includes(sec.key);
+                  return (
+                    <div
+                      key={sec.key}
+                      className="flex items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 hover:bg-white/5"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => scrollToSection(sec.key)}
+                        className={`truncate text-left ${
+                          hidden ? 'text-white/35 line-through' : 'text-white/85 hover:text-white'
+                        }`}
+                      >
+                        {sec.label}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateDraft((prev) => ({
+                            ...prev,
+                            hidden_sections: hidden
+                              ? prev.hidden_sections.filter((k) => k !== sec.key)
+                              : [...prev.hidden_sections, sec.key],
+                          }))
+                        }
+                        className="shrink-0 rounded-lg p-1 text-white/45 hover:bg-white/10 hover:text-white"
+                      >
+                        {hidden ? (
+                          <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : (
+                          <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Custom Flow Sections */}
+            {activePage.custom_sections.length > 0 ? (
+              <div>
+                <div className="mb-1.5 px-1 text-[10px] font-semibold tracking-wider text-white/40 uppercase">
+                  Added Sections
+                </div>
+                <div className="space-y-1">
+                  {activePage.custom_sections.map((sec, idx) => (
+                    <div
+                      key={sec.id}
+                      className="flex items-center justify-between gap-1 rounded-xl bg-white/[0.04] px-2.5 py-1.5"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setSectionModal({ open: true, editing: sec })}
+                        className="truncate text-left text-white/90 hover:text-white"
+                      >
+                        {sec.heading || sec.type}
+                      </button>
+                      <div className="flex shrink-0 items-center gap-0.5">
+                        <button
+                          type="button"
+                          disabled={idx === 0}
+                          onClick={() => moveCustomSection(idx, -1)}
+                          className="rounded p-1 text-white/50 hover:bg-white/10 hover:text-white disabled:opacity-25"
+                        >
+                          <ArrowUp className="h-3 w-3" aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={idx === activePage.custom_sections.length - 1}
+                          onClick={() => moveCustomSection(idx, 1)}
+                          className="rounded p-1 text-white/50 hover:bg-white/10 hover:text-white disabled:opacity-25"
+                        >
+                          <ArrowDown className="h-3 w-3" aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            updateDraft((prev) => ({
+                              ...prev,
+                              custom_sections: prev.custom_sections.filter((s) => s.id !== sec.id),
+                            }))
+                          }
+                          className="rounded p-1 text-white/45 hover:bg-white/10 hover:text-white"
+                        >
+                          <Trash2 className="h-3 w-3" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+          </div>
+        </aside>
+      ) : null}
+
+      {/* Create Subpage Modal */}
+      {subpageModalOpen ? (
+        <div
+          data-cms-ui="true"
+          className="fixed inset-0 z-[125] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+        >
+          <div className="w-full max-w-md rounded-3xl border border-white/10 bg-[#121214] p-6 text-white shadow-2xl">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-semibold">Add Subpage</h3>
+              <button
+                type="button"
+                onClick={() => setSubpageModalOpen(false)}
+                className="rounded-lg p-1 text-white/50 hover:bg-white/10"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+            <p className="mt-1 text-xs text-[#8a8a93]">
+              Inherits the <strong>{pageTheme.label}</strong> style automatically under{' '}
+              <code className="text-white/80">{activeRoute}</code>.
+            </p>
+            <div className="mt-4 space-y-3 text-xs">
+              <input
+                type="text"
+                value={subpageTitle}
+                onChange={(e) => setSubpageTitle(e.target.value)}
+                placeholder="Subpage Title (e.g. Rituals & Relics)"
+                className="w-full rounded-full border border-white/10 bg-[#1e1e22] px-4 py-2.5 text-white outline-none"
+              />
+              <input
+                type="text"
+                value={subpageSlug}
+                onChange={(e) => setSubpageSlug(e.target.value)}
+                placeholder="url-slug (e.g. rituals)"
+                className="w-full rounded-full border border-white/10 bg-[#1e1e22] px-4 py-2.5 font-mono text-white outline-none"
+              />
+              <input
+                type="text"
+                value={subpageSubtitle}
+                onChange={(e) => setSubpageSubtitle(e.target.value)}
+                placeholder="Optional motto or subtitle"
+                className="w-full rounded-full border border-white/10 bg-[#1e1e22] px-4 py-2.5 text-white outline-none"
+              />
+            </div>
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setSubpageModalOpen(false)}
+                className="rounded-full border border-white/15 px-4 py-2 text-xs text-white/75 hover:bg-white/10"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={!subpageTitle.trim() || !subpageSlug.trim()}
+                onClick={() => void handleCreateSubpage()}
+                className="rounded-full bg-[#efefef] px-5 py-2 text-xs font-semibold text-[#0b0b0c] hover:bg-white disabled:opacity-40"
+              >
+                Create Subpage
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Monotone Coded Image Replacement Modal */}
+      {editingImage ? (
+        <div
+          data-cms-ui="true"
+          className="fixed inset-0 z-[125] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+        >
+          <div className="w-full max-w-md rounded-3xl border border-white/10 bg-[#121214] p-6 text-white shadow-2xl">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-semibold">Replace Image</h3>
+              <button
+                type="button"
+                onClick={() => setEditingImage(null)}
+                className="rounded-lg p-1 text-white/50 hover:bg-white/10 hover:text-white"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="mt-4 space-y-3 text-xs">
+              <div className="flex items-center gap-2">
+                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#efefef] px-4 py-2 font-semibold text-[#0b0b0c] hover:bg-white">
+                  <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+                  {imgUploading ? 'Uploading...' : 'Upload Image'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={async (e) => {
+                      const f = e.target.files?.[0];
+                      if (!f) return;
+                      setImgUploading(true);
+                      try {
+                        const url = await uploadCmsImage(f, activeRoute);
+                        setEditingImage((im) => (im ? { ...im, src: url, hidden: false } : null));
+                      } finally {
+                        setImgUploading(false);
+                      }
+                    }}
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setEditingImage((im) => (im ? { ...im, hidden: !im.hidden } : null))
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-2 text-white/80 hover:bg-white/10"
+                >
+                  {editingImage.hidden ? (
+                    <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                  {editingImage.hidden ? 'Hidden' : 'Hide'}
+                </button>
+              </div>
+              <input
+                type="text"
+                value={editingImage.src}
+                onChange={(e) =>
+                  setEditingImage((im) => (im ? { ...im, src: e.target.value } : null))
+                }
+                placeholder="Image URL"
+                className="w-full rounded-full border border-white/10 bg-[#1c1c1f] px-4 py-2.5 text-xs text-white outline-none focus:border-white/30"
+              />
+              <input
+                type="text"
+                value={editingImage.alt}
+                onChange={(e) =>
+                  setEditingImage((im) => (im ? { ...im, alt: e.target.value } : null))
+                }
+                placeholder="Alt description"
+                className="w-full rounded-full border border-white/10 bg-[#1c1c1f] px-4 py-2.5 text-xs text-white outline-none focus:border-white/30"
+              />
+              {editingImage.src && !editingImage.hidden ? (
+                <img
+                  src={editingImage.src}
+                  alt={editingImage.alt}
+                  className="max-h-44 w-full rounded-xl border border-white/10 object-cover"
+                />
+              ) : null}
+            </div>
+            <div className="mt-5 flex items-center justify-between">
+              <button
+                type="button"
+                onClick={() => {
+                  updateDraft((prev) => {
+                    const next = { ...prev.image_overrides };
+                    delete next[editingImage.key];
+                    return { ...prev, image_overrides: next };
+                  });
+                  setEditingImage(null);
+                }}
+                className="text-xs text-white/55 hover:text-white"
+              >
+                Restore Original
+              </button>
+              <button
+                type="button"
+                disabled={imgUploading}
+                onClick={() => {
+                  updateDraft((prev) => ({
+                    ...prev,
+                    image_overrides: {
+                      ...prev.image_overrides,
+                      [editingImage.key]: {
+                        src: editingImage.src,
+                        alt: editingImage.alt,
+                        hidden: editingImage.hidden,
+                      },
+                    },
+                  }));
+                  setEditingImage(null);
+                }}
+                className="rounded-full bg-[#efefef] px-5 py-2 text-xs font-semibold text-[#0b0b0c] hover:bg-white"
+              >
+                Apply
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Publish Confirmation Modal */}
+      {publishModalOpen ? (
+        <div
+          data-cms-ui="true"
+          className="fixed inset-0 z-[125] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+        >
+          <div className="w-full max-w-md rounded-3xl border border-white/10 bg-[#121214] p-6 text-white shadow-2xl">
+            <h3 className="text-base font-semibold">Publish Changes</h3>
+            <p className="mt-1.5 text-xs text-white/55">
+              A versioned backup snapshot is automatically recorded so you can restore in one click.
+            </p>
+            <input
+              type="text"
+              value={saveSummary}
+              onChange={(e) => setSaveSummary(e.target.value)}
+              placeholder="Summary of changes"
+              className="mt-4 w-full rounded-full border border-white/10 bg-[#1c1c1f] px-4 py-2.5 text-xs text-white outline-none focus:border-white/30"
+            />
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setPublishModalOpen(false)}
+                className="rounded-full border border-white/15 px-4 py-2 text-xs text-white/75 hover:bg-white/10"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={saving}
+                onClick={() => void handlePublish()}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#efefef] px-5 py-2 text-xs font-semibold text-[#0b0b0c] hover:bg-white disabled:opacity-50"
+              >
+                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                {saving ? 'Publishing...' : 'Publish'}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Backup History Drawer */}
+      {historyOpen ? (
+        <div
+          data-cms-ui="true"
+          className="fixed inset-0 z-[125] flex justify-end bg-black/65 backdrop-blur-sm"
+        >
+          <div className="flex h-full w-full max-w-md flex-col border-l border-white/10 bg-[#111113] text-white shadow-2xl">
+            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+              <div>
+                <h3 className="text-sm font-semibold">Backup History</h3>
+                <div className="font-mono text-[11px] text-white/45">{activeRoute}</div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setHistoryOpen(false)}
+                className="rounded-lg p-1 text-white/50 hover:bg-white/10 hover:text-white"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="flex-1 space-y-2.5 overflow-y-auto p-5 text-xs">
+              {revisions.length === 0 ? (
+                <p className="text-white/50">
+                  No backup snapshots recorded for this page yet. Publish an edit to create the
+                  first snapshot.
+                </p>
+              ) : (
+                revisions.map((rev) => (
+                  <div
+                    key={rev.id}
+                    className="space-y-2 rounded-xl border border-white/10 bg-[#18181b] p-4"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono font-semibold text-white">v{rev.version_num}</span>
+                      <span className="text-[11px] text-white/45">
+                        {new Date(rev.created_at).toLocaleString()}
+                      </span>
+                    </div>
+                    <p className="text-white/85">{rev.change_summary}</p>
+                    <div className="flex items-center justify-between pt-1">
+                      <span className="font-mono text-[11px] text-white/45">
+                        {rev.editor_name}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          await rollbackToRevision(rev);
+                          const updated = await fetchRevisions(activeRoute);
+                          setRevisions(updated);
+                          showToast(`Restored page to v${rev.version_num}`);
+                        }}
+                        className="inline-flex items-center gap-1 rounded-full bg-[#efefef] px-3 py-1 text-[11px] font-semibold text-[#0b0b0c] hover:bg-white"
+                      >
+                        <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                        Restore
+                      </button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+            <div className="border-t border-white/10 p-4">
+              <button
+                type="button"
+                onClick={async () => {
+                  updateDraft(() => createEmptyPageRecord(activeRoute));
+                  setHistoryOpen(false);
+                  showToast('Staged clean reset: click Publish to restore original code');
+                }}
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/5 py-2 text-xs font-medium text-white/80 hover:bg-white/15 hover:text-white"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                Reset Page to Original Default
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Section Builder Modal */}
+      {sectionModal.open ? (
+        <div data-cms-ui="true">
+          <CmsSectionEditorModal
+            route={activeRoute}
+            initial={sectionModal.editing}
+            onClose={() => setSectionModal({ open: false, editing: null })}
+            onSave={(sec) => {
+              updateDraft((prev) => {
+                const exists = prev.custom_sections.some((s) => s.id === sec.id);
+                return {
+                  ...prev,
+                  custom_sections: exists
+                    ? prev.custom_sections.map((s) => (s.id === sec.id ? sec : s))
+                    : [...prev.custom_sections, sec],
+                };
+              });
+              setSectionModal({ open: false, editing: null });
+            }}
+          />
+        </div>
+      ) : null}
+    </div>
+  );
+}
