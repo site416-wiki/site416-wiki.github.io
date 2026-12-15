@@ -115,12 +115,17 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
   // Selected coded section for restyling (background, border, padding)
   const [stylingSectionKey, setStylingSectionKey] = useState<string | null>(null);
 
-  // Hovered repeating item inside an existing coded section (for Duplicate / Remove)
-  const [hoveredItem, setHoveredItem] = useState<{
-    itemKey: string;
+  // Custom Right-Click Context Menu for FM in Edit Mode (replaces disappearing hover pill!)
+  const [contextMenu, setContextMenu] = useState<{
+    x: number;
+    y: number;
+    pageX: number;
+    pageY: number;
+    canvasElId?: string;
+    itemKey?: string;
     cloneId?: string;
-    top: number;
-    left: number;
+    imgKey?: string;
+    secKey?: string;
   } | null>(null);
 
   // Draggable Outline panel coordinates
@@ -201,7 +206,7 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
       setOutlineOpen(false);
       setSelectedCanvasId(null);
       setStylingSectionKey(null);
-      setHoveredItem(null);
+      setContextMenu(null);
     }
   }, [commitActiveInline, editMode]);
 
@@ -209,7 +214,7 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
   useEffect(() => {
     setSelectedCanvasId(null);
     setStylingSectionKey(null);
-    setHoveredItem(null);
+    setContextMenu(null);
   }, [activeRoute]);
 
   // Hydrate text/image overrides, section order, section styles, hidden items & cloned items onto the live DOM
@@ -488,14 +493,19 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
     window.addEventListener('pointerup', onUp);
   };
 
-  // Add a page-theme-matched Text Box, Image Container, or Divider to the live canvas
-  const addCanvasElement = (kind: 'textbox' | 'image' | 'divider') => {
+  // Add a page-theme-matched Text Box, Image Container, or Divider (at right-click coords if provided)
+  const addCanvasElement = (
+    kind: 'textbox' | 'image' | 'divider',
+    coords?: { x: number; y: number }
+  ) => {
     const id = `el-${Date.now().toString(36)}`;
     const existing = activePage.canvas_elements ?? [];
     const maxZ = existing.reduce((m, e) => Math.max(m, e.zIndex), 10);
     const stagger = (existing.length % 5) * 32;
-    const baseY = Math.round(window.scrollY + 150 + stagger);
-    const baseX = Math.max(310, Math.round(window.innerWidth / 2 - 210 + stagger));
+    const baseY = coords ? Math.max(0, Math.round(coords.y)) : Math.round(window.scrollY + 150 + stagger);
+    const baseX = coords
+      ? Math.max(16, Math.round(coords.x))
+      : Math.max(310, Math.round(window.innerWidth / 2 - 210 + stagger));
 
     const newEl: CmsCanvasElement =
       kind === 'divider'
@@ -711,39 +721,61 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
     });
   };
 
-  // Track hovered repeating item inside coded sections in Edit Mode for Duplicate / Remove controls
+  // Custom Right-Click Context Menu listener in Edit Mode (stays open until clicked or dismissed)
   useEffect(() => {
-    const root = containerRef.current;
-    if (!root || !editMode || !canEdit) {
-      setHoveredItem(null);
+    if (!editMode || !canEdit) {
+      setContextMenu(null);
       return;
     }
 
-    const onMouseMove = (e: MouseEvent) => {
+    const onContextMenu = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
-      if (!target) return;
-      if (target.closest('[data-cms-ui]')) return;
+      if (!target || target.closest('[data-cms-ui]')) return;
+      // Allow native browser context menu if user is actively selecting text inside contentEditable
+      if (target.closest('[data-cms-editing-now="true"]')) return;
+
+      e.preventDefault();
+      const canvasEl = target.closest<HTMLElement>('[data-cms-canvas-el]');
       const itemEl = target.closest<HTMLElement>('[data-cms-item-key]');
-      if (!itemEl || itemEl.closest('[data-cms-canvas-el]')) {
-        setHoveredItem(null);
-        return;
-      }
-      const itemKey = itemEl.getAttribute('data-cms-item-key')!;
-      const cloneId = itemEl.getAttribute('data-cms-clone-id') || undefined;
-      const rect = itemEl.getBoundingClientRect();
-      setHoveredItem((prev) => {
-        if (prev && prev.itemKey === itemKey && Math.abs(prev.top - rect.top) < 4) return prev;
-        return {
-          itemKey,
-          cloneId,
-          top: Math.max(72, rect.top + 6),
-          left: Math.min(window.innerWidth - 160, Math.max(16, rect.right - 138)),
-        };
+      const imgEl = target.closest<HTMLImageElement>('img[data-cms-img-key]');
+      const secEl = target.closest<HTMLElement>('[data-cms-sec-key]');
+
+      const menuW = 236;
+      const menuH = 320;
+      const clampedX = Math.min(window.innerWidth - menuW - 12, Math.max(12, e.clientX));
+      const clampedY = Math.min(window.innerHeight - menuH - 12, Math.max(12, e.clientY));
+
+      setContextMenu({
+        x: clampedX,
+        y: clampedY,
+        pageX: e.pageX,
+        pageY: e.pageY,
+        canvasElId: canvasEl?.getAttribute('data-cms-canvas-el') || undefined,
+        itemKey: itemEl?.getAttribute('data-cms-item-key') || undefined,
+        cloneId: itemEl?.getAttribute('data-cms-clone-id') || undefined,
+        imgKey: imgEl?.getAttribute('data-cms-img-key') || undefined,
+        secKey: secEl?.getAttribute('data-cms-sec-key') || undefined,
       });
     };
 
-    root.addEventListener('mousemove', onMouseMove);
-    return () => root.removeEventListener('mousemove', onMouseMove);
+    const onClose = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('[data-cms-context-menu]')) return;
+      setContextMenu(null);
+    };
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setContextMenu(null);
+    };
+
+    document.addEventListener('contextmenu', onContextMenu);
+    document.addEventListener('mousedown', onClose);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('contextmenu', onContextMenu);
+      document.removeEventListener('mousedown', onClose);
+      document.removeEventListener('keydown', onKey);
+    };
   }, [canEdit, editMode]);
 
   const orderedCodedSections = useMemo(() => {
@@ -835,7 +867,7 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
         hidden_items: Array.from(new Set([...(prev.hidden_items ?? []), itemKey])),
       }));
     }
-    setHoveredItem(null);
+    setContextMenu(null);
   };
 
   const scrollToSection = (secKey: string) => {
@@ -934,49 +966,239 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
         </div>
       ) : null}
 
-      {/* Floating Reorder / Duplicate / Remove Pill for Repeating Items Inside Existing Coded Sections */}
-      {editMode && canEdit && hoveredItem ? (
+      {/* Custom Right-Click Context Menu for FM (stays open at cursor until action or outside click) */}
+      {editMode && canEdit && contextMenu ? (
         <div
           data-cms-ui="true"
-          style={{ top: `${hoveredItem.top}px`, left: `${hoveredItem.left}px` }}
-          className="fixed z-[112] flex items-center gap-0.5 rounded-full border border-white/15 bg-[#121214]/95 px-2 py-1 text-[10px] font-medium text-white shadow-xl backdrop-blur-xl"
+          data-cms-context-menu="true"
+          style={{ top: `${contextMenu.y}px`, left: `${contextMenu.x}px` }}
+          className="fixed z-[165] w-60 rounded-2xl border border-white/12 bg-[#161619]/98 p-1.5 text-xs text-white shadow-2xl backdrop-blur-xl"
         >
-          {hoveredItem.cloneId ? (
-            <>
+          {/* Canvas Element Actions */}
+          {contextMenu.canvasElId ? (() => {
+            const el = (activePage.canvas_elements ?? []).find(
+              (c) => c.id === contextMenu.canvasElId
+            );
+            if (!el) return null;
+            return (
+              <div className="space-y-0.5 pb-1">
+                <div className="px-2.5 py-1 text-[10px] font-semibold tracking-wider text-white/40 uppercase">
+                  {el.kind === 'image' ? 'Image Container' : el.kind === 'divider' ? 'Divider' : 'Text Box'}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCanvasId(el.id);
+                    setContextMenu(null);
+                  }}
+                  className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-white/85 hover:bg-white/10 hover:text-white"
+                >
+                  <SlidersHorizontal className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+                  Inspect &amp; Style
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    duplicateCanvasElement(el);
+                    setContextMenu(null);
+                  }}
+                  className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-white/85 hover:bg-white/10 hover:text-white"
+                >
+                  <Copy className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+                  Duplicate
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    updateCanvasElement(el.id, { zIndex: el.zIndex + 1 });
+                    setContextMenu(null);
+                  }}
+                  className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-white/85 hover:bg-white/10 hover:text-white"
+                >
+                  <ArrowUp className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+                  Bring Forward (z{el.zIndex + 1})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    updateCanvasElement(el.id, { zIndex: Math.max(1, el.zIndex - 1) });
+                    setContextMenu(null);
+                  }}
+                  className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-white/85 hover:bg-white/10 hover:text-white"
+                >
+                  <ArrowDown className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+                  Send Backward
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    deleteCanvasElement(el.id);
+                    setContextMenu(null);
+                  }}
+                  className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-red-300 hover:bg-red-500/15"
+                >
+                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  Delete Element
+                </button>
+                <div className="my-1 border-t border-white/10" />
+              </div>
+            );
+          })() : null}
+
+          {/* Coded Repeating Item Actions */}
+          {contextMenu.itemKey && !contextMenu.canvasElId ? (
+            <div className="space-y-0.5 pb-1">
+              <div className="px-2.5 py-1 text-[10px] font-semibold tracking-wider text-white/40 uppercase">
+                List / Grid Item
+              </div>
               <button
                 type="button"
-                onClick={() => moveClonedItem(hoveredItem.cloneId!, -1)}
-                title="Move cloned item up"
-                className="rounded-full p-1 text-white/75 hover:bg-white/15 hover:text-white"
+                onClick={() => {
+                  duplicateCodedItem(contextMenu.itemKey!);
+                  setContextMenu(null);
+                }}
+                className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-white/85 hover:bg-white/10 hover:text-white"
               >
-                <ArrowUp className="h-3 w-3" aria-hidden="true" />
+                <Copy className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+                Duplicate Item
               </button>
+              {contextMenu.cloneId ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      moveClonedItem(contextMenu.cloneId!, -1);
+                      setContextMenu(null);
+                    }}
+                    className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-white/85 hover:bg-white/10 hover:text-white"
+                  >
+                    <ArrowUp className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+                    Move Item Up
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      moveClonedItem(contextMenu.cloneId!, 1);
+                      setContextMenu(null);
+                    }}
+                    className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-white/85 hover:bg-white/10 hover:text-white"
+                  >
+                    <ArrowDown className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+                    Move Item Down
+                  </button>
+                </>
+              ) : null}
               <button
                 type="button"
-                onClick={() => moveClonedItem(hoveredItem.cloneId!, 1)}
-                title="Move cloned item down"
-                className="rounded-full p-1 text-white/75 hover:bg-white/15 hover:text-white"
+                onClick={() => removeCodedItem(contextMenu.itemKey!, contextMenu.cloneId)}
+                className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-red-300 hover:bg-red-500/15"
               >
-                <ArrowDown className="h-3 w-3" aria-hidden="true" />
+                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                {contextMenu.cloneId ? 'Delete Clone' : 'Hide Item'}
               </button>
-            </>
+              <div className="my-1 border-t border-white/10" />
+            </div>
           ) : null}
-          <button
-            type="button"
-            onClick={() => duplicateCodedItem(hoveredItem.itemKey)}
-            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-white/85 hover:bg-white/15 hover:text-white"
-          >
-            <Copy className="h-3 w-3" aria-hidden="true" />
-            Duplicate
-          </button>
-          <button
-            type="button"
-            onClick={() => removeCodedItem(hoveredItem.itemKey, hoveredItem.cloneId)}
-            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-white/65 hover:bg-white/15 hover:text-white"
-          >
-            <Trash2 className="h-3 w-3" aria-hidden="true" />
-            Remove
-          </button>
+
+          {/* Coded Section Actions */}
+          {contextMenu.secKey ? (
+            <div className="space-y-0.5 pb-1">
+              <div className="px-2.5 py-1 text-[10px] font-semibold tracking-wider text-white/40 uppercase">
+                Section · {contextMenu.secKey}
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCanvasId(null);
+                  setStylingSectionKey(contextMenu.secKey!);
+                  setContextMenu(null);
+                }}
+                className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-white/85 hover:bg-white/10 hover:text-white"
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+                Style Section
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  moveCodedSection(contextMenu.secKey!, -1);
+                  setContextMenu(null);
+                }}
+                className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-white/85 hover:bg-white/10 hover:text-white"
+              >
+                <ArrowUp className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+                Move Section Up
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  moveCodedSection(contextMenu.secKey!, 1);
+                  setContextMenu(null);
+                }}
+                className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-white/85 hover:bg-white/10 hover:text-white"
+              >
+                <ArrowDown className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+                Move Section Down
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  updateDraft((prev) => ({
+                    ...prev,
+                    hidden_sections: Array.from(
+                      new Set([...prev.hidden_sections, contextMenu.secKey!])
+                    ),
+                  }));
+                  setContextMenu(null);
+                }}
+                className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-white/65 hover:bg-white/10 hover:text-white"
+              >
+                <EyeOff className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+                Hide Section
+              </button>
+              <div className="my-1 border-t border-white/10" />
+            </div>
+          ) : null}
+
+          {/* Insert Here Actions */}
+          <div className="space-y-0.5">
+            <div className="px-2.5 py-1 text-[10px] font-semibold tracking-wider text-white/40 uppercase">
+              Insert Here
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                addCanvasElement('textbox', { x: contextMenu.pageX, y: contextMenu.pageY });
+                setContextMenu(null);
+              }}
+              className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-white/85 hover:bg-white/10 hover:text-white"
+            >
+              <Type className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+              Add Text Box Here
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                addCanvasElement('image', { x: contextMenu.pageX, y: contextMenu.pageY });
+                setContextMenu(null);
+              }}
+              className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-white/85 hover:bg-white/10 hover:text-white"
+            >
+              <ImageIcon className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+              Add Image Here
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                addCanvasElement('divider', { x: contextMenu.pageX, y: contextMenu.pageY });
+                setContextMenu(null);
+              }}
+              className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-white/85 hover:bg-white/10 hover:text-white"
+            >
+              <Minus className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+              Add Divider Here
+            </button>
+          </div>
         </div>
       ) : null}
 
