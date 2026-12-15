@@ -293,11 +293,16 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
       // Clean previously injected clones before re-syncing
       sec.querySelectorAll('[data-cms-clone-id]').forEach((n) => n.remove());
 
-      // Discover repeating coded items (divide-y / grid containers with 2+ children)
+      // Discover ONLY true vertical repeating lists (divide-y, ul, ol) or symmetric multi-card grids
+      // Explicitly exclude asymmetric layout grids (grid-cols-[...], grid-cols-12) so columns never duplicate sideways!
       const listContainers = Array.from(
-        sec.querySelectorAll('[class*="divide-y"], [class*="grid"]')
+        sec.querySelectorAll('[class*="divide-y"], ul, ol, [class*="grid-cols-2"], [class*="grid-cols-3"], [class*="grid-cols-4"]')
       ).filter((c) => {
         if (c.closest('[data-cms-ui]') || c.closest('[data-cms-ignore]')) return false;
+        const cls = typeof c.className === 'string' ? c.className : '';
+        if (cls.includes('grid-cols-[') || cls.includes('grid-cols-12')) return false;
+        // Skip nested grids inside an already-tracked repeating row (e.g. a grid row inside divide-y)
+        if (c.parentElement?.closest('[class*="divide-y"]')) return false;
         const kids = Array.from(c.children).filter(
           (k) => !k.hasAttribute('data-cms-clone-id') && k.tagName !== 'BUTTON'
         );
