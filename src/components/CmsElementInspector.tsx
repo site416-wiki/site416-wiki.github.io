@@ -112,7 +112,12 @@ export function CmsElementInspector({
       <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3.5">
         <div>
           <div className="text-xs font-semibold text-white">
-            {element.kind === 'image' ? 'Image Container' : 'Text Box'} Inspector
+            {element.kind === 'image'
+              ? 'Image Container'
+              : element.kind === 'divider'
+                ? 'Divider'
+                : 'Text Box'}{' '}
+            Inspector
           </div>
           <div className="font-mono text-[10px] text-[#75757d]">
             {element.x}, {element.y} · {element.width}×{element.height}
@@ -146,8 +151,67 @@ export function CmsElementInspector({
       </div>
 
       <div className="flex-1 space-y-5 overflow-y-auto p-4 text-xs">
-        {/* Image Upload or Textbox Style Presets */}
-        {element.kind === 'image' ? (
+        {/* Divider, Image Upload, or Textbox Style Presets */}
+        {element.kind === 'divider' ? (
+          <div className="space-y-3">
+            <div className="text-[10px] font-semibold tracking-wider text-white/45 uppercase">
+              Divider Line
+            </div>
+            <div className="flex gap-1.5">
+              {(['horizontal', 'vertical'] as const).map((orient) => (
+                <button
+                  key={orient}
+                  type="button"
+                  onClick={() => {
+                    const swapping = (element.dividerOrientation ?? 'horizontal') !== orient;
+                    onChange({
+                      dividerOrientation: orient,
+                      ...(swapping
+                        ? {
+                            width: orient === 'vertical' ? 24 : Math.max(240, element.height),
+                            height: orient === 'vertical' ? Math.max(180, element.width) : 24,
+                          }
+                        : {}),
+                    });
+                  }}
+                  className={`flex-1 rounded-full py-1.5 text-[11px] font-medium capitalize ${
+                    (element.dividerOrientation ?? 'horizontal') === orient
+                      ? 'bg-[#efefef] text-[#0b0b0c]'
+                      : 'border border-white/[0.08] bg-[#1e1e22] text-white/75'
+                  }`}
+                >
+                  {orient}
+                </button>
+              ))}
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#1c1c1f] px-3 py-1.5">
+                <span className="text-[11px] text-white/50">Thickness</span>
+                <input
+                  type="number"
+                  min={1}
+                  max={12}
+                  value={element.dividerThickness ?? 1}
+                  onChange={(e) => onChange({ dividerThickness: Math.max(1, Number(e.target.value) || 1) })}
+                  className="w-12 bg-transparent text-right font-mono text-xs text-white outline-none"
+                />
+              </label>
+              <MonotoneSelect
+                value={element.borderStyle === 'none' ? 'solid' : (element.borderStyle ?? 'solid')}
+                options={BORDER_STYLE_OPTIONS.filter((o) => o.value !== 'none')}
+                onChange={(val) =>
+                  onChange({ borderStyle: val as CmsCanvasElement['borderStyle'] })
+                }
+              />
+            </div>
+            <MonotoneColorPicker
+              label="Divider Color"
+              value={element.borderColor || activeTheme.accent}
+              quickSwatches={pageSwatches}
+              onChange={(c) => onChange({ borderColor: c })}
+            />
+          </div>
+        ) : element.kind === 'image' ? (
           <div className="space-y-2.5">
             <div className="text-[10px] font-semibold tracking-wider text-white/45 uppercase">
               Image Source

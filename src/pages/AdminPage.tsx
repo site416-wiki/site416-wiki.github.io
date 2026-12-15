@@ -50,6 +50,8 @@ export default function AdminPage() {
     isOwner,
     isFmAdmin,
     canManageAccess,
+    localTestEditAsFm,
+    setLocalTestEditAsFm,
     enterFmEditSession,
     exitFmEditSession,
     customPages,
@@ -72,7 +74,7 @@ export default function AdminPage() {
   const [newDiscordId, setNewDiscordId] = useState('');
   const [newLabel, setNewLabel] = useState('');
   const [newRole, setNewRole] = useState<CmsRole>('fm');
-  const [selectedRoutes, setSelectedRoutes] = useState<string[]>(['/subfactions/sota']);
+  const [selectedRoutes, setSelectedRoutes] = useState<string[]>([]);
 
   // Site-wide backups state
   const [revisions, setRevisions] = useState<CmsRevision[]>([]);
@@ -396,6 +398,32 @@ export default function AdminPage() {
                     <History className="h-3.5 w-3.5" aria-hidden="true" />
                     Universal Backups ({universalBackups.length})
                   </button>
+                  {typeof window !== 'undefined' &&
+                  (window.location.hostname === 'localhost' ||
+                    window.location.hostname === '127.0.0.1') ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const next = !localTestEditAsFm;
+                        setLocalTestEditAsFm(next);
+                        if (next) {
+                          enterFmEditSession('/ami');
+                          notify('Localhost FM Edit Test enabled: opening /ami');
+                          window.setTimeout(() => flipTo('/ami'), 350);
+                        } else {
+                          exitFmEditSession();
+                          notify('Localhost FM Edit Test disabled');
+                        }
+                      }}
+                      className={`ml-auto inline-flex items-center gap-1.5 rounded-full px-4 py-2 transition ${
+                        localTestEditAsFm
+                          ? 'bg-[#efefef] font-semibold text-[#0b0b0c]'
+                          : 'border border-white/15 bg-[#1a1a1d] text-white/85 hover:bg-white/10'
+                      }`}
+                    >
+                      {localTestEditAsFm ? 'Local FM Test: ON' : 'Test Edit Mode (Localhost Only)'}
+                    </button>
+                  ) : null}
                 </div>
 
                 {ownerTab === 'universal' ? (

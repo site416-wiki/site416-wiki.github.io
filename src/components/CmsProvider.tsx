@@ -40,6 +40,8 @@ interface CmsContextValue {
   isFmAdmin: boolean;
   canManageAccess: boolean;
   canEditRoute: (route: string) => boolean;
+  localTestEditAsFm: boolean;
+  setLocalTestEditAsFm: (v: boolean) => void;
   isFmEditSession: boolean;
   enterFmEditSession: (route?: string) => void;
   exitFmEditSession: () => void;
@@ -89,6 +91,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<CmsUser | null>(null);
   const [permission, setPermission] = useState<CmsPermission | null>(null);
   const [pagesByRoute, setPagesByRoute] = useState<Record<string, CmsPageRecord>>({});
+  const [localTestEditAsFm, setLocalTestEditAsFm] = useState(false);
   const [isFmEditSession, setIsFmEditSession] = useState(false);
   const [editMode, setEditModeState] = useState(false);
   const [draftPage, setDraftPage] = useState<CmsPageRecord | null>(null);
@@ -168,15 +171,21 @@ export function CmsProvider({ children }: { children: ReactNode }) {
   const isFmAdmin = permission?.role === 'fm';
   const canManageAccess = isOwner || isFmAdmin;
 
+  const isLocalhost =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
   const canEditRoute = useCallback(
     (route: string) => {
       if (!user) return false;
-      if (user.discordId === OWNER_DISCORD_ID) return false;
+      if (user.discordId === OWNER_DISCORD_ID) {
+        return isLocalhost && localTestEditAsFm;
+      }
       if (!permission) return false;
       if (permission.role === 'fm') return true;
       return routeMatchesScope(route, permission.allowed_routes);
     },
-    [permission, user]
+    [isLocalhost, localTestEditAsFm, permission, user]
   );
 
   useEffect(() => {
@@ -365,6 +374,8 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       isFmAdmin,
       canManageAccess,
       canEditRoute,
+      localTestEditAsFm,
+      setLocalTestEditAsFm,
       isFmEditSession,
       enterFmEditSession,
       exitFmEditSession,
@@ -400,6 +411,8 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       isFmAdmin,
       canManageAccess,
       canEditRoute,
+      localTestEditAsFm,
+      setLocalTestEditAsFm,
       isFmEditSession,
       enterFmEditSession,
       exitFmEditSession,

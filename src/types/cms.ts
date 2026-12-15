@@ -30,7 +30,7 @@ export type CmsTextboxStylePreset =
 
 export interface CmsCanvasElement {
   id: string;
-  kind: 'textbox' | 'image';
+  kind: 'textbox' | 'image' | 'divider';
   x: number;
   y: number;
   width: number;
@@ -47,6 +47,9 @@ export interface CmsCanvasElement {
   imageUrl?: string;
   imageAlt?: string;
   objectFit?: 'cover' | 'contain';
+  // Divider fields
+  dividerOrientation?: 'horizontal' | 'vertical';
+  dividerThickness?: number;
   // Full visual styling overrides
   bgColor?: string;
   textColor?: string;

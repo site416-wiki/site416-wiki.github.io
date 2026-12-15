@@ -15,8 +15,9 @@ import {
   Italic,
   Layers,
   Link2,
+  Magnet,
+  Minus,
   Pencil,
-  Plus,
   Redo2,
   RotateCcw,
   Save,
@@ -107,8 +108,9 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
   const [activeInlineKey, setActiveInlineKey] = useState<string | null>(null);
   const [toolbarPos, setToolbarPos] = useState<{ top: number; left: number } | null>(null);
 
-  // Selected freeform canvas element (Textbox or Image Container)
+  // Selected freeform canvas element (Textbox, Image Container, or Divider)
   const [selectedCanvasId, setSelectedCanvasId] = useState<string | null>(null);
+  const [snapEnabled, setSnapEnabled] = useState(true);
 
   // Selected coded section for restyling (background, border, padding)
   const [stylingSectionKey, setStylingSectionKey] = useState<string | null>(null);
@@ -486,60 +488,88 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
     window.addEventListener('pointerup', onUp);
   };
 
-  // Add a page-theme-matched Text Box or Image Container to the live canvas (staggered so they never collide)
-  const addCanvasElement = (kind: 'textbox' | 'image') => {
+  // Add a page-theme-matched Text Box, Image Container, or Divider to the live canvas
+  const addCanvasElement = (kind: 'textbox' | 'image' | 'divider') => {
     const id = `el-${Date.now().toString(36)}`;
     const existing = activePage.canvas_elements ?? [];
     const maxZ = existing.reduce((m, e) => Math.max(m, e.zIndex), 10);
-    const stagger = (existing.length % 5) * 36;
-    const baseY = Math.round(window.scrollY + 140 + stagger);
+    const stagger = (existing.length % 5) * 32;
+    const baseY = Math.round(window.scrollY + 150 + stagger);
     const baseX = Math.max(310, Math.round(window.innerWidth / 2 - 210 + stagger));
 
     const newEl: CmsCanvasElement =
-      kind === 'textbox'
+      kind === 'divider'
         ? {
             id,
-            kind: 'textbox',
+            kind: 'divider',
             x: baseX,
             y: baseY,
-            width: 420,
-            height: 140,
-            zIndex: maxZ + 1,
-            rotation: 0,
-            opacity: 100,
-            preset: pageTheme.defaultTextboxPreset,
-            themeOverride: 'auto',
-            bgColor: pageTheme.surface,
-            leftBarWidth: pageTheme.defaultTextboxPreset === 'vertical-bar' ? 3 : 0,
-            leftBarColor: pageTheme.accent,
-            borderWidth: pageTheme.defaultTextboxPreset === 'nordic-stone' || pageTheme.defaultTextboxPreset === 'tactical' ? 1 : 0,
-            borderStyle: 'solid',
-            padding: 18,
-            heading: 'New Text Box',
-            html: 'Click directly inside to edit this text box, drag the handle above to position it anywhere, or customize stroke, borders, and layering in the Inspector.',
-            shadow: 'subtle',
-          }
-        : {
-            id,
-            kind: 'image',
-            x: baseX + 24,
-            y: baseY + 24,
-            width: 420,
-            height: 250,
+            width: 520,
+            height: 24,
             zIndex: maxZ + 1,
             rotation: 0,
             opacity: 100,
             preset: 'borderless',
             themeOverride: 'auto',
-            imageUrl: '',
-            imageAlt: '',
-            objectFit: 'cover',
-            borderWidth: 1,
+            dividerOrientation: 'horizontal',
+            dividerThickness: 1,
             borderStyle: 'solid',
-            borderRadius: 8,
+            borderColor: pageTheme.border,
             padding: 0,
-            shadow: 'subtle',
-          };
+            shadow: 'none',
+          }
+        : kind === 'textbox'
+          ? {
+              id,
+              kind: 'textbox',
+              x: baseX,
+              y: baseY,
+              width: 420,
+              height: 140,
+              zIndex: maxZ + 1,
+              rotation: 0,
+              opacity: 100,
+              preset: pageTheme.defaultTextboxPreset,
+              themeOverride: 'auto',
+              bgColor:
+                pageTheme.defaultTextboxPreset === 'vertical-bar' ||
+                pageTheme.defaultTextboxPreset === 'divider-ledger'
+                  ? 'transparent'
+                  : pageTheme.surface,
+              leftBarWidth: pageTheme.defaultTextboxPreset === 'vertical-bar' ? 2 : 0,
+              leftBarColor: pageTheme.accent,
+              borderWidth:
+                pageTheme.defaultTextboxPreset === 'nordic-stone' ||
+                pageTheme.defaultTextboxPreset === 'tactical'
+                  ? 1
+                  : 0,
+              borderStyle: 'solid',
+              padding: 18,
+              heading: 'New Text Box',
+              html: 'Click directly inside to edit this text box, drag the handle above to position it anywhere, or customize stroke, borders, and layering in the Inspector.',
+              shadow: 'none',
+            }
+          : {
+              id,
+              kind: 'image',
+              x: baseX + 24,
+              y: baseY + 24,
+              width: 420,
+              height: 250,
+              zIndex: maxZ + 1,
+              rotation: 0,
+              opacity: 100,
+              preset: 'borderless',
+              themeOverride: 'auto',
+              imageUrl: '',
+              imageAlt: '',
+              objectFit: 'cover',
+              borderWidth: 1,
+              borderStyle: 'solid',
+              borderRadius: 8,
+              padding: 0,
+              shadow: 'subtle',
+            };
 
     updateDraft((prev) => ({
       ...prev,
@@ -776,6 +806,23 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
     showToast('Duplicated item — click inside to edit its text or image');
   };
 
+  const moveClonedItem = (cloneId: string, delta: -1 | 1) => {
+    updateDraft((prev) => {
+      const list = [...(prev.cloned_items ?? [])];
+      const idx = list.findIndex((c) => c.id === cloneId);
+      if (idx < 0) return prev;
+      const srcKey = list[idx].sourceItemKey;
+      // Swap with nearest sibling clone belonging to the same sourceItemKey
+      let targetIdx = idx + delta;
+      while (targetIdx >= 0 && targetIdx < list.length && list[targetIdx].sourceItemKey !== srcKey) {
+        targetIdx += delta;
+      }
+      if (targetIdx < 0 || targetIdx >= list.length) return prev;
+      [list[idx], list[targetIdx]] = [list[targetIdx], list[idx]];
+      return { ...prev, cloned_items: list };
+    });
+  };
+
   const removeCodedItem = (itemKey: string, cloneId?: string) => {
     if (cloneId) {
       updateDraft((prev) => ({
@@ -803,12 +850,13 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
     <div className={`relative ${editMode ? 'cms-edit-active' : ''}`}>
       <div ref={containerRef}>{children}</div>
 
-      {/* Freeform Draggable/Resizable Textboxes & Image Containers Layer */}
+      {/* Freeform Draggable/Resizable Textboxes, Image Containers & Dividers Layer */}
       {activeRoute !== '/admin' ? (
         <CmsCanvasOverlay
           route={activeRoute}
           elements={activePage.canvas_elements ?? []}
           editMode={editMode && canEdit}
+          snapEnabled={snapEnabled}
           selectedId={selectedCanvasId}
           onSelect={setSelectedCanvasId}
           onChange={updateCanvasElement}
@@ -886,13 +934,33 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
         </div>
       ) : null}
 
-      {/* Floating Duplicate / Remove Pill for Repeating Items Inside Existing Coded Sections */}
+      {/* Floating Reorder / Duplicate / Remove Pill for Repeating Items Inside Existing Coded Sections */}
       {editMode && canEdit && hoveredItem ? (
         <div
           data-cms-ui="true"
           style={{ top: `${hoveredItem.top}px`, left: `${hoveredItem.left}px` }}
-          className="fixed z-[112] flex items-center gap-1 rounded-full border border-white/15 bg-[#121214]/95 px-2 py-1 text-[10px] font-medium text-white shadow-xl backdrop-blur-xl"
+          className="fixed z-[112] flex items-center gap-0.5 rounded-full border border-white/15 bg-[#121214]/95 px-2 py-1 text-[10px] font-medium text-white shadow-xl backdrop-blur-xl"
         >
+          {hoveredItem.cloneId ? (
+            <>
+              <button
+                type="button"
+                onClick={() => moveClonedItem(hoveredItem.cloneId!, -1)}
+                title="Move cloned item up"
+                className="rounded-full p-1 text-white/75 hover:bg-white/15 hover:text-white"
+              >
+                <ArrowUp className="h-3 w-3" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => moveClonedItem(hoveredItem.cloneId!, 1)}
+                title="Move cloned item down"
+                className="rounded-full p-1 text-white/75 hover:bg-white/15 hover:text-white"
+              >
+                <ArrowDown className="h-3 w-3" aria-hidden="true" />
+              </button>
+            </>
+          ) : null}
           <button
             type="button"
             onClick={() => duplicateCodedItem(hoveredItem.itemKey)}
@@ -1153,17 +1221,31 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
 
               <button
                 type="button"
+                onClick={() => setSnapEnabled((v) => !v)}
+                title={snapEnabled ? 'Smart Snap Guides: ON (hold Alt to bypass)' : 'Smart Snap Guides: OFF'}
+                className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 font-medium transition ${
+                  snapEnabled
+                    ? 'bg-white/15 text-white'
+                    : 'text-white/50 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                <Magnet className="h-3.5 w-3.5" aria-hidden="true" />
+                Snap
+              </button>
+
+              <button
+                type="button"
                 onClick={() => addCanvasElement('textbox')}
-                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-white/85 transition hover:bg-white/10 hover:text-white"
+                className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 font-medium text-white/85 transition hover:bg-white/10 hover:text-white"
               >
                 <Type className="h-3.5 w-3.5" aria-hidden="true" />
-                + Text Box
+                + Text
               </button>
 
               <button
                 type="button"
                 onClick={() => addCanvasElement('image')}
-                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-white/85 transition hover:bg-white/10 hover:text-white"
+                className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 font-medium text-white/85 transition hover:bg-white/10 hover:text-white"
               >
                 <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 + Image
@@ -1171,8 +1253,17 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
 
               <button
                 type="button"
+                onClick={() => addCanvasElement('divider')}
+                className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 font-medium text-white/85 transition hover:bg-white/10 hover:text-white"
+              >
+                <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+                + Divider
+              </button>
+
+              <button
+                type="button"
                 onClick={() => setSubpageModalOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-white/85 transition hover:bg-white/10 hover:text-white"
+                className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 font-medium text-white/85 transition hover:bg-white/10 hover:text-white"
               >
                 <FilePlus className="h-3.5 w-3.5" aria-hidden="true" />
                 + Subpage
@@ -1278,11 +1369,11 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
               </button>
               <button
                 type="button"
-                onClick={() => setSectionModal({ open: true, editing: null })}
+                onClick={() => addCanvasElement('divider')}
                 className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-[#1a1a1e] py-2 text-[11px] font-medium text-white hover:bg-white/15"
               >
-                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                Section
+                <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+                Divider
               </button>
               <button
                 type="button"

@@ -6,12 +6,13 @@ import { getPageTheme } from '../lib/pageThemes';
 const NOTCH_CLIP =
   'polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px)';
 
-const SNAP_THRESHOLD = 7;
+const SNAP_THRESHOLD = 10;
 
 interface CmsCanvasOverlayProps {
   route: string;
   elements: CmsCanvasElement[];
   editMode: boolean;
+  snapEnabled: boolean;
   selectedId: string | null;
   onSelect: (id: string | null) => void;
   onChange: (id: string, patch: Partial<CmsCanvasElement>, recordHistory?: boolean) => void;
@@ -24,6 +25,7 @@ export function CmsCanvasOverlay({
   route,
   elements,
   editMode,
+  snapEnabled,
   selectedId,
   onSelect,
   onChange,
@@ -67,7 +69,31 @@ export function CmsCanvasOverlay({
     };
 
     const others = elements.filter((o) => o.id !== el.id);
-    const pageCenterX = Math.round(window.innerWidth / 2);
+    const vw = window.innerWidth;
+    const pageCenterX = Math.round(vw / 2);
+    const containerHalf = Math.min(vw - 48, 1280) / 2;
+    const containerLeft = Math.round(pageCenterX - containerHalf);
+    const containerRight = Math.round(pageCenterX + containerHalf);
+
+    // Also collect visible coded section & image edges as snap targets (Adobe Smart Guides!)
+    const domXTargets: number[] = [pageCenterX, containerLeft, containerRight];
+    const domYTargets: number[] = [];
+    document
+      .querySelectorAll<HTMLElement>('[data-cms-sec-key], img[data-cms-img-key]')
+      .forEach((node) => {
+        const r = node.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) return;
+        const absTop = Math.round(r.top + window.scrollY);
+        const absBottom = Math.round(r.bottom + window.scrollY);
+        domYTargets.push(absTop, absBottom);
+        if (node.tagName === 'IMG') {
+          domXTargets.push(
+            Math.round(r.left),
+            Math.round(r.left + r.width / 2),
+            Math.round(r.right)
+          );
+        }
+      });
 
     const onMove = (ev: PointerEvent) => {
       const st = dragState.current;
@@ -84,50 +110,51 @@ export function CmsCanvasOverlay({
         const vLines: number[] = [];
         const hLines: number[] = [];
 
-        // Snap X targets: page center + sibling Left / Center / Right
-        const xTargets: number[] = [pageCenterX];
-        for (const o of others) {
-          xTargets.push(o.x, Math.round(o.x + o.width / 2), o.x + o.width);
-        }
-        const myXPoints = [
-          { offset: 0, val: nx },
-          { offset: Math.round(w / 2), val: nx + Math.round(w / 2) },
-          { offset: w, val: nx + w },
-        ];
-        let snappedX = false;
-        for (const pt of myXPoints) {
-          for (const t of xTargets) {
-            if (Math.abs(pt.val - t) <= SNAP_THRESHOLD) {
-              nx = Math.max(0, t - pt.offset);
-              vLines.push(t);
-              snappedX = true;
-              break;
-            }
+        // Snap active unless toggled OFF or user holds Alt (Adobe shortcut)
+        if (snapEnabled && !ev.altKey) {
+          const xTargets: number[] = [...domXTargets];
+          for (const o of others) {
+            xTargets.push(o.x, Math.round(o.x + o.width / 2), o.x + o.width);
           }
-          if (snappedX) break;
-        }
+          const myXPoints = [
+            { offset: 0, val: nx },
+            { offset: Math.round(w / 2), val: nx + Math.round(w / 2) },
+            { offset: w, val: nx + w },
+          ];
+          let snappedX = false;
+          for (const pt of myXPoints) {
+            for (const t of xTargets) {
+              if (Math.abs(pt.val - t) <= SNAP_THRESHOLD) {
+                nx = Math.max(0, t - pt.offset);
+                vLines.push(t);
+                snappedX = true;
+                break;
+              }
+            }
+            if (snappedX) break;
+          }
 
-        // Snap Y targets: sibling Top / Middle / Bottom
-        const yTargets: number[] = [];
-        for (const o of others) {
-          yTargets.push(o.y, Math.round(o.y + o.height / 2), o.y + o.height);
-        }
-        const myYPoints = [
-          { offset: 0, val: ny },
-          { offset: Math.round(h / 2), val: ny + Math.round(h / 2) },
-          { offset: h, val: ny + h },
-        ];
-        let snappedY = false;
-        for (const pt of myYPoints) {
-          for (const t of yTargets) {
-            if (Math.abs(pt.val - t) <= SNAP_THRESHOLD) {
-              ny = Math.max(0, t - pt.offset);
-              hLines.push(t);
-              snappedY = true;
-              break;
-            }
+          const yTargets: number[] = [...domYTargets];
+          for (const o of others) {
+            yTargets.push(o.y, Math.round(o.y + o.height / 2), o.y + o.height);
           }
-          if (snappedY) break;
+          const myYPoints = [
+            { offset: 0, val: ny },
+            { offset: Math.round(h / 2), val: ny + Math.round(h / 2) },
+            { offset: h, val: ny + h },
+          ];
+          let snappedY = false;
+          for (const pt of myYPoints) {
+            for (const t of yTargets) {
+              if (Math.abs(pt.val - t) <= SNAP_THRESHOLD) {
+                ny = Math.max(0, t - pt.offset);
+                hLines.push(t);
+                snappedY = true;
+                break;
+              }
+            }
+            if (snappedY) break;
+          }
         }
 
         setGuides({ v: vLines, h: hLines });
@@ -136,8 +163,8 @@ export function CmsCanvasOverlay({
         onChange(
           st.id,
           {
-            width: Math.max(140, Math.round(st.origW + dx)),
-            height: Math.max(60, Math.round(st.origH + dy)),
+            width: Math.max(el.kind === 'divider' ? 16 : 140, Math.round(st.origW + dx)),
+            height: Math.max(el.kind === 'divider' ? 16 : 60, Math.round(st.origH + dy)),
           },
           false
         );
@@ -389,7 +416,7 @@ export function CmsCanvasOverlay({
                   className="inline-flex cursor-grab items-center gap-1 pr-1 active:cursor-grabbing"
                 >
                   <GripHorizontal className="h-3 w-3" aria-hidden="true" />
-                  {el.kind === 'image' ? 'Image' : 'Text Box'} · z{el.zIndex}
+                  {el.kind === 'image' ? 'Image' : el.kind === 'divider' ? 'Divider' : 'Text Box'} · z{el.zIndex}
                 </span>
                 <button
                   type="button"
@@ -406,7 +433,32 @@ export function CmsCanvasOverlay({
             ) : null}
 
             {/* Element Body */}
-            {el.kind === 'image' ? (
+            {el.kind === 'divider' ? (
+              <div
+                style={{ height: `${el.height}px` }}
+                className="flex w-full items-center justify-center"
+              >
+                {(el.dividerOrientation ?? 'horizontal') === 'horizontal' ? (
+                  <div
+                    style={{
+                      width: '100%',
+                      borderTopWidth: `${el.dividerThickness ?? 1}px`,
+                      borderTopStyle: el.borderStyle === 'none' ? 'solid' : (el.borderStyle ?? 'solid'),
+                      borderTopColor: el.borderColor || theme.border,
+                    }}
+                  />
+                ) : (
+                  <div
+                    style={{
+                      height: '100%',
+                      borderLeftWidth: `${el.dividerThickness ?? 1}px`,
+                      borderLeftStyle: el.borderStyle === 'none' ? 'solid' : (el.borderStyle ?? 'solid'),
+                      borderLeftColor: el.borderColor || theme.border,
+                    }}
+                  />
+                )}
+              </div>
+            ) : el.kind === 'image' ? (
               el.imageUrl ? (
                 <img
                   src={el.imageUrl}
