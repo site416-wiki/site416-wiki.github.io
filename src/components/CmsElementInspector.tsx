@@ -18,6 +18,7 @@ import {
 import type { CmsCanvasElement, CmsTextboxStylePreset } from '../types/cms';
 import { THEME_PRESETS, getPageTheme } from '../lib/pageThemes';
 import { mirrorExternalImageUrl, uploadCmsImage } from '../lib/cmsStore';
+import { ensureGoogleFontLoaded } from '../lib/googleFonts';
 import { MonotoneSelect } from './MonotoneSelect';
 import { MonotoneColorPicker } from './MonotoneColorPicker';
 
@@ -73,6 +74,7 @@ export function CmsElementInspector({
   onClose,
 }: CmsElementInspectorProps) {
   const [uploading, setUploading] = useState(false);
+  const [customFontInput, setCustomFontInput] = useState('');
   const activeTheme = getPageTheme(route, element.themeOverride);
 
   const themeOptions = [
@@ -649,10 +651,36 @@ export function CmsElementInspector({
               Typography
             </div>
             <MonotoneSelect
-              value={element.fontFamily || 'auto'}
+              value={
+                FONT_OPTIONS.some((f) => f.value === (element.fontFamily || 'auto'))
+                  ? (element.fontFamily || 'auto')
+                  : 'auto'
+              }
               options={FONT_OPTIONS}
               onChange={(val) => onChange({ fontFamily: val })}
             />
+            <div className="flex items-center gap-1.5">
+              <input
+                type="text"
+                value={customFontInput}
+                onChange={(e) => setCustomFontInput(e.target.value)}
+                placeholder="Google Font name or URL..."
+                className="min-w-0 flex-1 rounded-full border border-white/[0.08] bg-[#1e1e22] px-3 py-1.5 text-[11px] text-white outline-none focus:border-white/25"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  const cssFamily = ensureGoogleFontLoaded(customFontInput);
+                  if (cssFamily) {
+                    onChange({ fontFamily: cssFamily });
+                    setCustomFontInput('');
+                  }
+                }}
+                className="shrink-0 rounded-full bg-[#efefef] px-3 py-1.5 text-[11px] font-semibold text-[#0b0b0c] hover:bg-white"
+              >
+                Load
+              </button>
+            </div>
             <div className="flex items-center gap-2">
               <label className="flex flex-1 items-center justify-between rounded-xl border border-white/[0.06] bg-[#1c1c1f] px-3 py-1.5">
                 <span className="text-[11px] text-white/50">Size</span>

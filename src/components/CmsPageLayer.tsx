@@ -39,11 +39,13 @@ import { CmsElementInspector } from './CmsElementInspector';
 import { MonotoneColorPicker } from './MonotoneColorPicker';
 import { getPageTheme } from '../lib/pageThemes';
 import {
+  deleteCustomPage,
   fetchRevisions,
   mirrorExternalImageUrl,
   savePageWithRevision,
   uploadCmsImage,
 } from '../lib/cmsStore';
+import { ensureGoogleFontLoaded } from '../lib/googleFonts';
 import {
   createEmptyPageRecord,
   type CmsCanvasElement,
@@ -196,7 +198,11 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
       ...prev,
       text_overrides: {
         ...prev.text_overrides,
-        [activeInlineKey]: { text, html },
+        [activeInlineKey]: {
+          ...prev.text_overrides[activeInlineKey],
+          text,
+          html,
+        },
       },
     }));
   }, [activeInlineKey, updateDraft]);
@@ -388,6 +394,12 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
         if (el.innerHTML !== targetHtml) {
           el.innerHTML = targetHtml;
         }
+        if (override?.fontFamily) {
+          ensureGoogleFontLoaded(override.fontFamily);
+          (el as HTMLElement).style.fontFamily = override.fontFamily;
+        } else {
+          (el as HTMLElement).style.fontFamily = '';
+        }
       });
 
       const imgEls = Array.from(sec.querySelectorAll('img')).filter(
@@ -429,6 +441,13 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
     });
 
     setCodedSections(discovered);
+
+    // Ensure any custom Google Fonts used by canvas elements are loaded for all visitors
+    (activePage.canvas_elements ?? []).forEach((el) => {
+      if (el.fontFamily && el.fontFamily !== 'auto') {
+        ensureGoogleFontLoaded(el.fontFamily);
+      }
+    });
   }, [activeRoute, activePage, children]);
 
   // Direct-on-canvas click handler for existing coded text & images
@@ -948,24 +967,50 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
             </h2>
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {childSubpages.map((sp) => (
-                <button
+                <div
                   key={sp.route}
-                  type="button"
-                  onClick={() => flipTo(sp.route)}
                   style={{
                     borderColor: pageTheme.border,
                     backgroundColor: pageTheme.surface,
                   }}
-                  className="flex items-center justify-between border px-4 py-3.5 text-left transition hover:opacity-90"
+                  className="flex items-center justify-between gap-2 border px-4 py-3.5 text-left transition"
                 >
-                  <div>
-                    <div className="text-sm font-semibold">{sp.title}</div>
+                  <button
+                    type="button"
+                    onClick={() => flipTo(sp.route)}
+                    className="min-w-0 flex-1 text-left hover:opacity-85"
+                  >
+                    <div className="truncate text-sm font-semibold">{sp.title}</div>
                     {sp.hero_subtitle ? (
-                      <div className="mt-0.5 text-xs opacity-65">{sp.hero_subtitle}</div>
+                      <div className="mt-0.5 truncate text-xs opacity-65">{sp.hero_subtitle}</div>
                     ) : null}
+                  </button>
+                  <div className="flex shrink-0 items-center gap-1">
+                    {editMode && canEdit ? (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          if (!window.confirm(`Delete subpage "${sp.title}" (${sp.route})?`)) return;
+                          await deleteCustomPage(sp.route);
+                          await refreshPages();
+                          showToast(`Deleted subpage ${sp.title}`);
+                        }}
+                        title="Delete subpage"
+                        className="rounded-lg p-1.5 text-red-300 hover:bg-red-500/15"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    ) : null}
+                    <button
+                      type="button"
+                      onClick={() => flipTo(sp.route)}
+                      aria-label={`Open ${sp.title}`}
+                      className="rounded-lg p-1 opacity-60 hover:opacity-100"
+                    >
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 opacity-60" aria-hidden="true" />
-                </button>
+                </div>
               ))}
             </div>
           </div>
@@ -1399,6 +1444,37 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
             className="rounded-full p-1.5 text-white/80 hover:bg-white/10 hover:text-white"
           >
             <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onMouseDown={(e) => {
+              e.preventDefault();
+              const input = window.prompt(
+                'Enter Google Font name or link (e.g. Playfair Display, Orbitron, or https://fonts.google.com/specimen/...):'
+              );
+              if (!input || !activeInlineKey) return;
+              const cssFamily = ensureGoogleFontLoaded(input);
+              if (!cssFamily) return;
+              if (activeEditableElRef.current) {
+                activeEditableElRef.current.style.fontFamily = cssFamily;
+              }
+              updateDraft((prev) => ({
+                ...prev,
+                text_overrides: {
+                  ...prev.text_overrides,
+                  [activeInlineKey]: {
+                    text: activeEditableElRef.current?.textContent ?? '',
+                    html: sanitizeInlineHtml(activeEditableElRef.current?.innerHTML ?? ''),
+                    fontFamily: cssFamily,
+                  },
+                },
+              }));
+              showToast(`Loaded Google Font: ${cssFamily.split(',')[0].replace(/'/g, '')}`);
+            }}
+            title="Set Google Font (name or URL)"
+            className="rounded-full px-2 py-1 text-[11px] font-medium text-white/80 hover:bg-white/10 hover:text-white"
+          >
+            Font
           </button>
           <span className="mx-1 h-4 w-px bg-white/15" />
           <button
@@ -1904,7 +1980,7 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
                 onClick={() => void handleCreateSubpage()}
                 className="rounded-full bg-[#efefef] px-5 py-2 text-xs font-semibold text-[#0b0b0c] hover:bg-white disabled:opacity-40"
               >
-                Create Subpage
+                Create &amp; Publish Subpage
               </button>
             </div>
           </div>

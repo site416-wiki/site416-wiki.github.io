@@ -111,6 +111,7 @@ export interface CmsTextOverride {
   text: string;
   html?: string;
   href?: string;
+  fontFamily?: string;
 }
 
 export interface CmsSectionStyle {
