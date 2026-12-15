@@ -266,6 +266,42 @@ const ROUTES = [
     favicon: '/images/awcy-logo.png',
     color: '#090507',
   },
+  {
+    route: 'subfactions/ross',
+    title: 'Ross & Co. · Attorneys at Law · Site-416',
+    description:
+      'Advocates of Your Interests. Law firm behind the Veil operating Legal Defense Department, Security and Compliance Bureau, and The Black Veil.',
+    og: 'og-ross.jpg',
+    favicon: '/images/ross-logo.png',
+    color: '#121620',
+  },
+  {
+    route: 'subfactions/gcf',
+    title: 'Grand Cicada Front · Site-416',
+    description:
+      'Your Word, Our Commitment. Independent paramilitary collective forged from the Aurelian Collapse across Main Force and Cicada External Affairs.',
+    og: 'og-gcf.jpg',
+    favicon: '/images/gcf-logo.png',
+    color: '#060907',
+  },
+  {
+    route: 'subfactions/owl',
+    title: 'Order of the White Lotus · Site-416',
+    description:
+      'Be Informed. Be Enlightened. Established May 2022 across Ground Team Division, Iron Lotus Battalion, The Order’s Mortician Wing, and The Masquerade.',
+    og: 'og-owl.jpg',
+    favicon: '/images/owl-logo.png',
+    color: '#08080b',
+  },
+  {
+    route: 'subfactions/sota',
+    title: 'The Sons of The Allfather · Site-416',
+    description:
+      'Valhöll Bíðr. Norse pagan cult dedicated to The Wanderer across Mímisbrunnr, Mjölnir, Children of Loki, Dragonbane, and Allfather’s Law.',
+    og: 'og-sota.jpg',
+    favicon: '/images/sota-logo.png',
+    color: '#080706',
+  },
 ];
 
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');

@@ -30,6 +30,10 @@ import ViruxPage from './pages/ViruxPage';
 import FuroshiwaPage from './pages/FuroshiwaPage';
 import AmbrosePage from './pages/AmbrosePage';
 import AwcyPage from './pages/AwcyPage';
+import RossPage from './pages/RossPage';
+import GcfPage from './pages/GcfPage';
+import OwlPage from './pages/OwlPage';
+import SotaPage from './pages/SotaPage';
 import HomePage from './pages/HomePage';
 import { DiagonalTransitionProvider, usePageFlip } from './components/DiagonalTransition';
 import { CORE_DEPARTMENTS } from './components/DepartmentsDropdown';
@@ -862,6 +866,10 @@ export function App() {
           <Route path="/subfactions/furoshiwa" element={<FuroshiwaPage />} />
           <Route path="/subfactions/ambrose" element={<AmbrosePage />} />
           <Route path="/subfactions/awcy" element={<AwcyPage />} />
+          <Route path="/subfactions/ross" element={<RossPage />} />
+          <Route path="/subfactions/gcf" element={<GcfPage />} />
+          <Route path="/subfactions/owl" element={<OwlPage />} />
+          <Route path="/subfactions/sota" element={<SotaPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </DiagonalTransitionProvider>

@@ -282,10 +282,6 @@ export default function AwcyPage() {
                 className="h-auto w-full object-cover"
               />
             </div>
-            <figcaption className="mt-3 flex items-center justify-between font-mono text-[11px] text-white/50">
-              <span>PLATE I · RECRUITMENT POSTER</span>
-              <span className="text-red-400/80">MIXED MEDIA</span>
-            </figcaption>
           </figure>
         </div>
 
@@ -326,10 +322,6 @@ export default function AwcyPage() {
                 className="h-72 w-full object-cover"
               />
             </div>
-            <figcaption className="mt-2.5 flex justify-between font-mono text-[11px] text-white/50">
-              <span>PLATE II · ANARTIST &amp; RENA</span>
-              <span>SITE-416</span>
-            </figcaption>
           </figure>
 
           <figure className="rotate-[0.6deg] transition-transform duration-300 hover:rotate-0">
@@ -342,10 +334,6 @@ export default function AwcyPage() {
                 className="h-72 w-full object-cover object-center"
               />
             </div>
-            <figcaption className="mt-2.5 flex justify-between font-mono text-[11px] text-white/50">
-              <span>PLATE III · RENA PERIMETER</span>
-              <span>LIVING PAINTINGS</span>
-            </figcaption>
           </figure>
         </div>
 

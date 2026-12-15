@@ -45,9 +45,29 @@ export const SUBFACTIONS: SubfactionNavItem[] = [
     colorClass: 'text-blue-300 hover:text-blue-200',
   },
   {
+    path: '/subfactions/gcf',
+    label: 'Grand Cicada Front',
+    colorClass: 'text-emerald-300 hover:text-emerald-200',
+  },
+  {
     path: '/subfactions/iota-4',
     label: 'Iota-4 “Veilrunners”',
     colorClass: 'text-violet-300 hover:text-violet-200',
+  },
+  {
+    path: '/subfactions/owl',
+    label: 'Order of the White Lotus',
+    colorClass: 'text-zinc-200 hover:text-white',
+  },
+  {
+    path: '/subfactions/ross',
+    label: 'Ross & Co.',
+    colorClass: 'text-amber-200 hover:text-amber-100',
+  },
+  {
+    path: '/subfactions/sota',
+    label: 'The Sons of The Allfather',
+    colorClass: 'text-orange-300 hover:text-orange-200',
   },
   {
     path: '/subfactions/virux',

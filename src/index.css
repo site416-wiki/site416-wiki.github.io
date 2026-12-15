@@ -62,6 +62,11 @@ html.og-capture section:first-of-type {
   }
 }
 
+#ross-page ::selection {
+  background-color: #121620;
+  color: #f7f4ee;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }

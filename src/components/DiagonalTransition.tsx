@@ -88,6 +88,10 @@ export function DiagonalTransitionProvider({ children }: { children: ReactNode }
       const goingToFuroshiwa = to.includes('/subfactions/furoshiwa');
       const goingToAmbrose = to.includes('/subfactions/ambrose');
       const goingToAwcy = to.includes('/subfactions/awcy');
+      const goingToRoss = to.includes('/subfactions/ross');
+      const goingToGcf = to.includes('/subfactions/gcf');
+      const goingToOwl = to.includes('/subfactions/owl');
+      const goingToSota = to.includes('/subfactions/sota');
       setDirection(
         goingToFad ||
           goingToIca ||
@@ -111,7 +115,11 @@ export function DiagonalTransitionProvider({ children }: { children: ReactNode }
           goingToVirux ||
           goingToFuroshiwa ||
           goingToAmbrose ||
-          goingToAwcy
+          goingToAwcy ||
+          goingToRoss ||
+          goingToGcf ||
+          goingToOwl ||
+          goingToSota
           ? 'forward'
           : 'reverse'
       );
@@ -124,15 +132,15 @@ export function DiagonalTransitionProvider({ children }: { children: ReactNode }
               ? 'blue'
               : goingToTpr
                 ? 'white'
-                : goingToCdrp || goingToMp || goingToL88 || goingToEt || goingToAmbrose
+                : goingToCdrp || goingToMp || goingToL88 || goingToEt || goingToAmbrose || goingToRoss
                   ? 'amber'
-              : goingToDri
+              : goingToDri || goingToGcf
                 ? 'emerald'
                 : goingToAmi || goingToIota4 || goingToAsc
                   ? 'violet'
                   : goingToIpb
                     ? 'vermilion'
-                    : goingToEttra
+                    : goingToEttra || goingToSota
                       ? 'orange'
                       : goingToNrc
                         ? 'fjord'
