@@ -3,6 +3,7 @@ import path from 'node:path';
 
 const DIST = path.resolve(process.cwd(), 'dist');
 const BASE_URL = 'https://site416-wiki.github.io';
+const DYNAMIC_OG_BASE = 'https://epophbfakokezttltugg.supabase.co/functions/v1/og';
 
 const ROUTES = [
   {
@@ -312,7 +313,7 @@ function escapeHtml(str) {
 
 for (const item of ROUTES) {
   const fullUrl = `${BASE_URL}/${item.route}`;
-  const imageUrl = `${BASE_URL}/og/${item.og}`;
+  const imageUrl = `${DYNAMIC_OG_BASE}?route=/${item.route}`;
   const t = escapeHtml(item.title);
   const d = escapeHtml(item.description);
 

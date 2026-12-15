@@ -84,6 +84,7 @@ create table if not exists public.cms_pages (
   is_custom_page boolean not null default false,
   logo_url text not null default '',
   hero_image_url text not null default '',
+  og_image_url text not null default '',
   hero_subtitle text not null default '',
   theme_preset text not null default 'auto',
   text_overrides jsonb not null default '{}'::jsonb,

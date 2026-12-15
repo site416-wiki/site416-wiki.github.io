@@ -64,7 +64,7 @@ interface CmsContextValue {
     opts?: { recordHistory?: boolean }
   ) => void;
   discardDraft: () => void;
-  publishDraft: (summary?: string) => Promise<CmsRevision>;
+  publishDraft: (summary?: string, patch?: Partial<CmsPageRecord>) => Promise<CmsRevision>;
   rollbackToRevision: (rev: CmsRevision) => Promise<void>;
   refreshPages: () => Promise<void>;
   loginDiscord: () => Promise<void>;
@@ -307,9 +307,10 @@ export function CmsProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const publishDraft = useCallback(
-    async (summary?: string) => {
+    async (summary?: string, patch?: Partial<CmsPageRecord>) => {
       if (!user) throw new Error('Not signed in');
-      const target = draftPage ?? savedActivePage;
+      const base = draftPage ?? savedActivePage;
+      const target = patch ? { ...base, ...patch } : base;
       const { page, revision } = await savePageWithRevision(
         target,
         user,

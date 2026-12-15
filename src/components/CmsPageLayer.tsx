@@ -46,6 +46,7 @@ import {
   uploadCmsImage,
 } from '../lib/cmsStore';
 import { ensureGoogleFontLoaded } from '../lib/googleFonts';
+import { captureAndUploadHeroOg, hasHeroOverrides } from '../lib/ogCapture';
 import {
   createEmptyPageRecord,
   type CmsCanvasElement,
@@ -54,7 +55,8 @@ import {
   type CmsSectionStyle,
 } from '../types/cms';
 
-const TEXT_SELECTOR = 'h1, h2, h3, h4, p, li, blockquote, figcaption, td, th, span';
+const TEXT_SELECTOR = 'h1, h2, h3, h4, p, li, blockquote, figcaption, td, th';
+const SPAN_SELECTOR = 'span';
 const INLINE_PARENT_SELECTOR = 'h1, h2, h3, h4, p, li, blockquote, figcaption, td, th, a, button';
 const BLOCK_CHILD_SELECTOR = 'h1, h2, h3, h4, p, ul, ol, div, section, article, table, blockquote';
 
@@ -366,21 +368,7 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
         }
       });
 
-      const textEls = Array.from(sec.querySelectorAll(TEXT_SELECTOR)).filter((el) => {
-        if (el.closest('[data-cms-ignore]') || el.closest('[data-cms-ui]')) return false;
-        if (el.closest('[data-cms-canvas-el]')) return false;
-        if (el.closest('button')) return false;
-        if (el.getAttribute('aria-hidden') === 'true') return false;
-        // For <span>, only allow standalone spans (not inline spans nested inside p/h1-h4/li/a/button)
-        if (el.tagName === 'SPAN' && el.parentElement?.closest(INLINE_PARENT_SELECTOR)) {
-          return false;
-        }
-        if (el.querySelector(BLOCK_CHILD_SELECTOR)) return false;
-        return (el.textContent ?? '').trim().length > 0;
-      });
-
-      textEls.forEach((el, tIdx) => {
-        const key = `${secKey}::txt-${tIdx}`;
+      const applyEditableText = (el: Element, key: string) => {
         el.setAttribute('data-cms-text-key', key);
         if (!el.hasAttribute('data-cms-orig-html')) {
           el.setAttribute('data-cms-orig-html', el.innerHTML);
@@ -400,7 +388,29 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
         } else {
           (el as HTMLElement).style.fontFamily = '';
         }
+      };
+
+      const textEls = Array.from(sec.querySelectorAll(TEXT_SELECTOR)).filter((el) => {
+        if (el.closest('[data-cms-ignore]') || el.closest('[data-cms-ui]')) return false;
+        if (el.closest('[data-cms-canvas-el]')) return false;
+        if (el.closest('button') || el.closest('header, nav')) return false;
+        if (el.closest('[aria-hidden="true"]')) return false;
+        if (el.querySelector(BLOCK_CHILD_SELECTOR)) return false;
+        return (el.textContent ?? '').trim().length > 0;
       });
+      textEls.forEach((el, tIdx) => applyEditableText(el, `${secKey}::txt-${tIdx}`));
+
+      // Standalone <span> numbers/labels get their own namespace (`::span-N`) so they NEVER shift `::txt-N` indices
+      const spanEls = Array.from(sec.querySelectorAll(SPAN_SELECTOR)).filter((el) => {
+        if (el.closest('[data-cms-ignore]') || el.closest('[data-cms-ui]')) return false;
+        if (el.closest('[data-cms-canvas-el]')) return false;
+        if (el.closest('button') || el.closest('header, nav')) return false;
+        if (el.closest('[aria-hidden="true"]')) return false;
+        if (el.parentElement?.closest(INLINE_PARENT_SELECTOR)) return false;
+        if (el.querySelector(BLOCK_CHILD_SELECTOR)) return false;
+        return (el.textContent ?? '').trim().length > 0;
+      });
+      spanEls.forEach((el, sIdx) => applyEditableText(el, `${secKey}::span-${sIdx}`));
 
       const imgEls = Array.from(sec.querySelectorAll('img')).filter(
         (el) =>
@@ -750,10 +760,26 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
     if (activeEditableElRef.current) commitActiveInline();
     setSaving(true);
     try {
-      const rev = await publishDraft(saveSummary || 'Page content update');
+      let ogPatch: { og_image_url: string } | undefined;
+      if (hasHeroOverrides(containerRef.current, activePage)) {
+        try {
+          const ogUrl = await captureAndUploadHeroOg(containerRef.current, activeRoute, activePage);
+          if (ogUrl) ogPatch = { og_image_url: ogUrl };
+        } catch {
+          // Non-fatal: still publish the page even if OG canvas capture fails
+        }
+      } else if (activePage.og_image_url) {
+        // Hero overrides were reverted back to default; clear custom OG so static OG is used again
+        ogPatch = { og_image_url: '' };
+      }
+      const rev = await publishDraft(saveSummary || 'Page content update', ogPatch);
       setPublishModalOpen(false);
       setSaveSummary('');
-      showToast(`Published v${rev.version_num} · Backup snapshot saved`);
+      showToast(
+        ogPatch?.og_image_url
+          ? `Published v${rev.version_num} · OG preview & backup updated`
+          : `Published v${rev.version_num} · Backup snapshot saved`
+      );
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Save failed');
     } finally {

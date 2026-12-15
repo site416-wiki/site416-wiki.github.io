@@ -135,6 +135,7 @@ export interface CmsPageRecord {
   is_custom_page: boolean;
   logo_url: string;
   hero_image_url: string;
+  og_image_url?: string;
   hero_subtitle: string;
   theme_preset: string;
   text_overrides: Record<string, CmsTextOverride>;
@@ -261,6 +262,7 @@ export function createEmptyPageRecord(route: string): CmsPageRecord {
     is_custom_page: false,
     logo_url: '',
     hero_image_url: '',
+    og_image_url: '',
     hero_subtitle: '',
     theme_preset: 'auto',
     text_overrides: {},
