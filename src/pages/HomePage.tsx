@@ -815,7 +815,7 @@ export default function HomePage() {
               className="h-6 w-6 object-contain opacity-85"
             />
             <span className="text-xs text-white/55">
-              Site-416 Wiki · 14 Active Departments · 2 Dedicated Subpages
+              Site-416 Wiki
             </span>
           </div>
           <div className="flex items-center gap-3">
