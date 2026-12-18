@@ -484,42 +484,7 @@ export default function ViruxPage() {
         </div>
 
         {/* CIF OVERVIEW & STAGGERED UNITS */}
-        <div className="space-y-16 border-t border-white/10 pt-16">
-          <div className="max-w-3xl space-y-3">
-            <h3 className="text-2xl font-bold text-white sm:text-3xl">
-              Corporative Intervention Forces (CIF)
-            </h3>
-            <p className="text-sm leading-relaxed text-white/75">
-              Spanning roughly 300 specialized Intervention Forces globally across human security
-              personnel, allied AIs, and core-chipped PROPs, CIF protects PROPDA agents, guards High
-              Command, and neutralizes high-threat PROP incidents. Five primary divisions operate on
-              Site-416 alongside Phobos Shadows.
-            </p>
-          </div>
-
-          {/* IF-000 THE SHADOWS OF ME (LEFT IMAGE, RIGHT TEXT) */}
-          <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-center">
-            <figure className="overflow-hidden border border-cyan-400/20 lg:order-1">
-              <img
-                src="/images/virux-shadows.jpg"
-                alt="IF-000 The Shadows of Me: The Shadows Keep the Light Alive"
-                width={1280}
-                height={494}
-                className="h-auto w-full object-cover"
-              />
-            </figure>
-            <div className="space-y-3 lg:order-2">
-              <p className="font-mono text-xs font-bold tracking-widest text-cyan-400 uppercase">
-                IF-000
-              </p>
-              <h4 className="text-2xl font-bold text-white">“The Shadows of Me”</h4>
-              <p className="text-sm leading-relaxed text-white/78">
-                The elite protective operatives of Virux Corporation &amp; Associates, entrusted
-                with safeguarding “The Representant” and his High Command Council across every
-                deployment.
-              </p>
-            </div>
-          </div>
+        <div>
 
           {/* IF-104 IRON VANGUARD (LEFT TEXT, RIGHT IMAGE) */}
           <div className="grid gap-10 border-t border-white/10 pt-14 lg:grid-cols-[1fr_1.15fr] lg:items-center">
@@ -648,9 +613,8 @@ export default function ViruxPage() {
                 }}
                 type="button"
                 onClick={() => handleSelectProp(idx)}
-                className={`relative z-10 shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold tracking-wider uppercase transition-colors ${
-                  propIdx === idx ? 'text-[#050a0d]' : 'text-white/70 hover:text-white'
-                }`}
+                className={`relative z-10 shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold tracking-wider uppercase transition-colors ${propIdx === idx ? 'text-[#050a0d]' : 'text-white/70 hover:text-white'
+                  }`}
               >
                 {tier.code}
               </button>
