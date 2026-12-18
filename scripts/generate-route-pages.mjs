@@ -337,4 +337,23 @@ for (const item of ROUTES) {
 
 // GitHub Pages SPA fallback
 fs.writeFileSync(path.join(DIST, '404.html'), template, 'utf8');
-console.log(`Generated ${ROUTES.length} clean-URL OG route pages + 404.html in dist/.`);
+
+// Generate sitemap.xml for Google Search Console
+const today = new Date().toISOString().split('T')[0];
+const sitemapUrls = [
+  `${BASE_URL}/`,
+  ...ROUTES.map((r) => `${BASE_URL}/${r.route}`),
+];
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapUrls
+  .map(
+    (u, idx) =>
+      `  <url>\n    <loc>${u}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${idx === 0 ? '1.0' : '0.8'}</priority>\n  </url>`
+  )
+  .join('\n')}
+</urlset>
+`;
+fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemapXml, 'utf8');
+
+console.log(`Generated ${ROUTES.length} clean-URL OG route pages, sitemap.xml, and 404.html in dist/.`);

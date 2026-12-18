@@ -319,7 +319,7 @@ export default function HomePage() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
-    document.title = 'Site-416 · Operations & Governance Wiki';
+    document.title = 'Site-416 Unofficial Wiki';
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
     if (icon) icon.href = '/images/ec-official-seal.png';
 
@@ -815,8 +815,7 @@ export default function HomePage() {
               className="h-6 w-6 object-contain opacity-85"
             />
             <span className="text-xs text-white/55">
-              Site-416 Operations &amp; Governance Wiki · 14 Active Departments · 2 Dedicated
-              Subpages
+              Site-416 Wiki · 14 Active Departments · 2 Dedicated Subpages
             </span>
           </div>
           <div className="flex items-center gap-3">
