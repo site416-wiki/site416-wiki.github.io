@@ -85,7 +85,7 @@ export function useCms(): CmsContextValue {
 
 export function CmsProvider({ children }: { children: ReactNode }) {
   const location = useLocation();
-  const activeRoute = location.pathname || '/';
+  const activeRoute = (location.pathname || '/').replace(/\/+$/, '') || '/';
 
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<CmsUser | null>(null);
