@@ -484,7 +484,7 @@ export default function ViruxPage() {
         </div>
 
         {/* CIF OVERVIEW & STAGGERED UNITS */}
-        <div>
+        <div className="space-y-16">
 
           {/* IF-104 IRON VANGUARD (LEFT TEXT, RIGHT IMAGE) */}
           <div className="grid gap-10 border-t border-white/10 pt-14 lg:grid-cols-[1fr_1.15fr] lg:items-center">
