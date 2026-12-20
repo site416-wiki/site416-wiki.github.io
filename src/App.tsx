@@ -39,6 +39,9 @@ import OrdoDivinusPage from './pages/OrdoDivinusPage';
 import GrupPage from './pages/GrupPage';
 import Rho12Page from './pages/Rho12Page';
 import SerpentsHandPage from './pages/SerpentsHandPage';
+import OcGuidePage from './pages/OcGuidePage';
+import SiteDirectoratePage from './pages/SiteDirectoratePage';
+import PublicAffairsPage from './pages/PublicAffairsPage';
 import AdminPage from './pages/AdminPage';
 import DynamicCmsPage from './pages/DynamicCmsPage';
 import HomePage from './pages/HomePage';
@@ -872,6 +875,9 @@ export function App() {
           <CmsPageLayer>
             <Routes>
               <Route path="/" element={<HomePage />} />
+              <Route path="/oc-guide" element={<OcGuidePage />} />
+              <Route path="/sid" element={<SiteDirectoratePage />} />
+              <Route path="/pa" element={<PublicAffairsPage />} />
               <Route path="/admin" element={<AdminPage />} />
               <Route path="/ec" element={<EthicsCommitteeHome />} />
               <Route path="/ec/fad" element={<FadSubpage />} />

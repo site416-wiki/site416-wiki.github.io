@@ -178,6 +178,9 @@ export interface CmsUniversalBackup {
 
 export const ALL_WIKI_ROUTES: Array<{ route: string; label: string; group: string }> = [
   { route: '/', label: 'Site-416 Home Hub', group: 'Core' },
+  { route: '/sid', label: 'Site Directorate (SiD)', group: 'Core' },
+  { route: '/pa', label: 'Public Teams & Roleplay Credits', group: 'Core' },
+  { route: '/oc-guide', label: 'Hitchhiker’s Guide to OCs', group: 'Core' },
   { route: '/ami', label: 'Archangel Medical Institute', group: 'Departments' },
   { route: '/cdrp', label: 'Class-D Reform Programme', group: 'Departments' },
   { route: '/cdrp/tsb', label: 'The Shark Biters', group: 'Gangs' },
@@ -224,6 +227,9 @@ export const ASSIGNABLE_PARENT_ROUTES: Array<{
   subpagesNote?: string;
 }> = [
   { route: '/', label: 'Site-416 Home Hub' },
+  { route: '/sid', label: 'Site Directorate (SiD)' },
+  { route: '/pa', label: 'Public Teams & Roleplay Credits' },
+  { route: '/oc-guide', label: 'Hitchhiker’s Guide to OCs' },
   { route: '/ami', label: 'Archangel Medical Institute' },
   { route: '/cdrp', label: 'Class-D Reform Programme', subpagesNote: 'Includes TSB, TBB, TPR & subpages' },
   { route: '/dri', label: 'Develon Research Institute' },

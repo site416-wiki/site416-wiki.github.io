@@ -1,0 +1,830 @@
+{
+  "electionBylaws": [
+    {
+      "title": "Article I - General Overview",
+      "sections": [
+        {
+          "heading": "§1 - Bylaws Jurisdiction",
+          "clauses": [
+            {
+              "num": "1.01",
+              "text": "Site Authorities are granted the power to alter this document and its contents in a number of ways in order to ensure its consistency and effectiveness, including but not limited to:\n• Revising the document and/or its format.\n• Rewording or adding bylaws, sections, or articles that this document contains.\n• Updating dates, signatures, publication information, or other integral content."
+            },
+            {
+              "num": "1.02",
+              "text": "Site Authorities are defined by any member of Site-416 in an administrative position that allows them access to documents handled by Administrative Department Command, as well as members of the Elections Committee and anyone in [OOTA/ADC] above its clearance."
+            },
+            {
+              "num": "1.03",
+              "text": "The jurisdiction of these bylaws are limited to the election processes of the Site Director of 416, and does not apply to any other election processes that are held on-site, nor should it be used as a reference for bylaws to abide by once a member of the Site Directorate or the Site Director have already been duly elected and sworn in."
+            }
+          ]
+        },
+        {
+          "heading": "§2 - Bylaws Purpose and Interpretation",
+          "clauses": [
+            {
+              "num": "2.01",
+              "text": "The purpose of this document and its bylaws are to lay out and govern the election processes for the Site Director of 416 and the qualifications necessary to be appointed to a Directorate position, as well as the prerequisites needed for possible suspension/forfeiture."
+            },
+            {
+              "num": "2.02",
+              "text": "No bylaws within this document shall be contradictory with the active guidelines of Site-416, whether they are moderation or roleplay oriented. Such a violation of this bylaw will warrant an immediate amendment to the document."
+            },
+            {
+              "num": "2.03",
+              "text": "The interpretation of this document and its terms solely rest with the involved Site Authorities mentioned in Article 1.2, and may be rectified with any member of Site-416 that wishes to inquire upon the definition of an article further by contacting the Elections Committee."
+            }
+          ]
+        },
+        {
+          "heading": "§3 - Amendment Process",
+          "clauses": [
+            {
+              "num": "3.01",
+              "text": "Any and all amendments to this document must first be approved by both the Elections Committee Chair as well as any other body within the accepted members of Site Authority that hold the power to edit or request edits to this document and its bylaws."
+            },
+            {
+              "num": "3.02",
+              "text": "Should no members of the Elections Committee be available to modify this document or approve amendments after an initial period of 48 hours following the request to modify the document, any member with higher clearance within Administrative Department Command may approve the amendment process in place of the Committee."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Article II - Candidacy Qualification",
+      "sections": [
+        {
+          "heading": "§4 - Site Director",
+          "clauses": [
+            {
+              "num": "4.01",
+              "text": "The term for every Site Director is 4 months, and commences on the day that their official inauguration has taken place. No candidate may apply for candidacy if they have just served a term as the Site Director."
+            },
+            {
+              "num": "4.02",
+              "text": "Any member of the Site-416 community that has met the following criteria may apply for candidacy to be the Site Director, assuming their status does not conflict with any of the other bylaws within this article:\n• 4.02(A): Candidates must have at least 600 messages within the Site-416: Roleplay communications server and may not have more than 1 warning.\n• 4.02(B): Candidates must list “adequate” responses within their application for candidacy at the beginning of every election cycle, which is determined at the Elections Committee’s discretion as well as other Site Authorities.\n• 4.02(C): Candidates must be a member of at least one subfaction or department. Classification of a subfaction (Hostile, Neutral, Foundation) has no impact upon this bylaw. Membership of a trial subfaction does not fulfill this criteria.\n• 4.02(D): Candidates may not be a member of Administrative Department Command nor be in any position among Server Management. This includes Intermediates, Counselors, and any other staff positions that aid the operations of ADC.\n• 4.02(E): If a candidate is a member of the staff team, whether it be moderation or a post that does not include said duties (Anomaly Actor, In-Game Support, E&T, etc.), they are free to apply for candidacy and are also exempt from Bylaw 4.02(C) mentioned above, barring Server Management.\n• 4.02(F): If a Candidate is a Department Head for any Department, they must retire their position as Department Head should they win the election process and become Site Director."
+            },
+            {
+              "num": "4.03",
+              "text": "Applicants may only be referred to as “Site Directorate Candidate” once they have passed the initial application required to be accepted into said candidacy. Any reference to them as a candidate before this mentioned by reputable members of the community, especially those involved in moderation, will be considered actionable to prevent any form of bias."
+            },
+            {
+              "num": "4.04",
+              "text": "The results of the applications for Site Directorate Candidates must be revealed within a reasonable timeframe after the application deadline has passed for any applicants. Should an applicant wish to withdraw their application or suddenly become unable to participate in an election due to outstanding reasons, and their candidacy application would be accepted, they have the choice to forfeit their candidacy. Should a candidate not remain responsive towards inquiries and plans held by the Elections Committee for a period of more than 1 week during the election cycle, they will automatically forfeit their candidacy."
+            }
+          ]
+        },
+        {
+          "heading": "§5 - Site Directorate Staff",
+          "clauses": [
+            {
+              "num": "5.01",
+              "text": "Staff working under the Site Directorate are to be separated under two groups, which defines the nature of their placement and the conditions needed in order to be accepted to said positions associated with the groups. Those two groups are cabinet members and direct staff."
+            },
+            {
+              "num": "5.02",
+              "text": "Members of the Site Director’s direct staff constantly change with every election cycle, as these members are personal to every candidate. As such, they do not receive any personal roles distinguishing them from regular members in the communications server unlike cabinet members. Candidates are not required to have a member fulfilling every direct staff position available. The following positions are considered direct staff:\n• 5.02(A): Directorate Chief of Staff, acting as the primary aid of the Site Director and the operations of the office, and may act on the Site Director’s behalf in certain situations where they cannot be present.\n• 5.02 (B): Directorate Attorney, acts as the counsel to the Site Director and assists in all legal matters related to the operations of the Directorate’s office.\n• 5.02(C): Directorate Press Secretary, acts as the personal PR manager of the Site Director and may make public appearances to respond to any developing situations revolving around the Directorate."
+            },
+            {
+              "num": "5.03",
+              "text": "The Site Director may freely choose any member of the 416 community to work under them as a member of the direct staff, so long as they do not hold more than one warning within the community and are not a member of Administrative Department Command, and abide by Bylaw 5.05 and Bylaw 4.02(D). This also applies to cabinet members below."
+            },
+            {
+              "num": "5.04",
+              "text": "Members of the Site Director’s cabinet, individually known as cabinet members, may change during each election cycle, but are not subject to change should the newly elected Site Director decide that the current cabinet members are adept at their duties. Should the Site Director wish to replace a cabinet member, they must notify the Elections Committee or related parties before the Primary Election begins. Should they win the election, their own candidate will face a confirmation hearing held by the Elections Committee, in which a majority vote shall decide whether they replace the old cabinet member or not. The following positions are considered cabinet members:\n• 5.04(A): Personnel Director, may handle personnel or subfaction and department relations on behalf of the Site Director, and are second in the line of succession should anything occur to the Site Director during their term.\n• 5.04(B): Research Director, in charge of all operations regarding the Scientific Department, and may also liaison with any research interests presented by Foundation subfactions and departments of Groups of Interest.\n• 5.04(C): Security Director, oversees all security measures implemented on-site, and may hold meetings between all security-related departments or subfactions pertinent to the continuity of safety and security within Site-416."
+            },
+            {
+              "num": "5.05",
+              "text": "Members who wish to join either the Site Director’s direct staff or cabinet must have at a minimum, 300 messages within the Site-416: Roleplay communications server."
+            },
+            {
+              "num": "5.06",
+              "text": "Should a cabinet member that a Site Director Candidate appointed suddenly become unavailable, indisposed of, or decide to forfeit their part in the elections of their own accord during the election season, the Site Director Candidate has a maximum of 7 days to appoint another person to the position as a replacement."
+            },
+            {
+              "num": "5.07",
+              "text": "The Elections Committee has a right to suspend the appointment of any Site Director Candidate’s direct staff should they have other positions in Site-416 that would either compromise their ability to be able to perform more pertinent duties to site operations, or if the Committee suspects that the direct staff’s other positions on-site could cause bias of any form in the favor of the Site Director Candidate that outweighs the benefits of their appointed position. This does not apply to cabinet members, who cannot have their candidacy suspended until they go before the Elections Committee, pending their confirmation hearing if the Elections Committee does not reach a majority vote."
+            }
+          ]
+        },
+        {
+          "heading": "§6 - Voter Verification and Rules",
+          "clauses": [
+            {
+              "num": "6.01",
+              "text": "Any member in the Site-416: Roleplay communications server that has Level 2 or above with the server’s Maki bot (obtained by speaking in any channel sufficiently) will give them the Eligible Voter role. This role will be pinged throughout the election process for polls, surveys, and general announcements regarding the election."
+            },
+            {
+              "num": "6.02",
+              "text": "Should any member of the community find that they do not have the Eligible Voter role, they may request the Elections Committee or any available moderator to role them, provided that they have the adequate proof. Do not harass any Site-416 staff members for this bylaw."
+            },
+            {
+              "num": "6.03",
+              "text": "By participating in the election processes of Site-416 for Site Director, all voters and candidates agree to the bylaws listed here, and promise that they will not use malicious or manipulative means to help rig the vote against any one candidate. This includes but is not limited to:\n• 6.03(A): Creating alternate accounts for the purpose of voting multiple times within an election in favor of a candidate.\n• 6.04(B): Using a position within Site-416 to tilt the vote with a certain candidate by the use of threats of demotion, blacklist, or any other form of punishment.\n• 6.04(C): While individual endorsements are allowed in which a member may announce their support of a Site Directorate candidate, persons shall not be allowed to pressure entire groups of personnel (departments, factions, etc) to vote a certain way, even if they do not use threats to do so."
+            },
+            {
+              "num": "6.05",
+              "text": "Slandering a candidate outside of the roleplay experience and generating a toxic atmosphere surrounding the election and its candidates in order to favor a specific candidate.\n• 6.05(A): Personal attacks, either IRP or OoRP, are prohibited from the election processes to ensure fair play from all candidates and to prevent any form of defamation or damaged integrity.\n• 6.05(B): The substance of an attack, written, spoken, or otherwise acted, can be classified as personal at the discretion of the Elections Committee or Administrative Department Command."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Article III - Election Processes",
+      "sections": [
+        {
+          "heading": "§7 - Election Cycle Commencement",
+          "clauses": [
+            {
+              "num": "7.01",
+              "text": "The start of the election season shall be announced no later than the same calendar month as the official end of the current Site Director’s term, unless their term ends on the final week of the month, in which case an extra week is added as a grace period."
+            },
+            {
+              "num": "7.02",
+              "text": "The first week of the election cycle is marked by the release of the Proposed Site Directorate Application, which applicants may have 4-7 days to fill out, depending on the severity of the timeline and grace period."
+            },
+            {
+              "num": "7.03",
+              "text": "There is no limit to the amount of people that can fill out the Proposed Site Directorate Application, so long as no duplicate applications are submitted. A member can submit an application for Site Director Candidate and also apply as a cabinet member or direct staff for another running proposed Site Director at the same time, until the application process is over. A member can run under up to two separate candidacies. Should one of the two candidates not pass the application phase, the member will still remain in the cabinet or staff position under any other members that have passed."
+            },
+            {
+              "num": "7.04",
+              "text": "If two running cabinets have more than two of the same members running within their cabinet or direct staff between each other, the Election Committee has the right to suspend either one of or both of the candidacies."
+            }
+          ]
+        },
+        {
+          "heading": "§8 - Primary Elections",
+          "clauses": [
+            {
+              "num": "8.01",
+              "text": "Those who pass the Commencement of the Election Cycle via the Proposed Site Directorate Application are considered the primary candidates, and will move on to the Primary Elections. This stage is defined as a 1-2 week phase, and will ultimately decide with 2-3 final candidates will move on to the General Elections."
+            },
+            {
+              "num": "8.02",
+              "text": "Main events that are included in the Primary Elections include the Town Hall Gathering, as well as the vote to decide which candidates move on to the General Elections as the final candidates."
+            },
+            {
+              "num": "8.03",
+              "text": "In most cases, the two most highly voted candidates within the Preliminary Vote of the Primary Elections will move on to the General Elections. However, in the case that the margin of difference between the top three candidates is less than 15%, the three most highly voted candidates will move on to the General Elections instead."
+            },
+            {
+              "num": "8.04",
+              "text": "The Primary Election serves as the central phase in which all accepted candidates of the Proposed Site Directorate Application may advertise their campaign through propaganda, public endorsements, and press briefings regarding their plans and aspirations in becoming Site Director."
+            },
+            {
+              "num": "8.05",
+              "text": "Candidates MAY NOT receive public endorsements from the Site Owner, Server Management of Site-416, or any member of the Administrative Department Command, to prevent any form of bias within the community. They also MAY NOT intentionally defame any candidate. Candidates may not advertise their campaigns in channels only they have access to (staff exclusive or VIP exclusive channels)."
+            },
+            {
+              "num": "8.06",
+              "text": "The Elections Committee shall not release the percentages of the votes resulting from the Preliminary Vote polling, but rather only announce which candidates will be moving onto the General Elections, as to prevent any form of popularity bias in the Final Vote concluding the General Elections phase."
+            }
+          ]
+        },
+        {
+          "heading": "§9 - General Elections",
+          "clauses": [
+            {
+              "num": "9.01",
+              "text": "The General Elections will begin once the Preliminary Vote has been released by the Elections Committee. At the end of the period for the Primary Elections, a form shall be made available to all Eligible Voters. As mentioned in Bylaw 8.03, only 2-3 candidates will make it to the General Elections."
+            },
+            {
+              "num": "9.02",
+              "text": "The period of the General Elections shall last for 1-2 weeks as is needed for scheduling events held within this phase and ensure that all final candidates have a chance to compose further advertisement for their campaign."
+            },
+            {
+              "num": "9.03",
+              "text": "Main events that are included within the General Elections include the Site Directorial Debate, as well as the Final Vote that decides which candidate is elected to the position of the Site Director. Candidates are still fully allowed to host their own central events such as press conferences, public appearances, speeches, and any other events so long as they work in conjunction with O4 to host said events in-game."
+            },
+            {
+              "num": "9.04",
+              "text": "The Final Vote for Site Director is to be presented no later than 2-3 days after the Site Directorial Debate has taken place, to give time for any final speeches, or forfeitures of any candidate’s campaign before the Final Vote."
+            },
+            {
+              "num": "9.05",
+              "text": "Bylaw 8.05 applies to General Elections as well as the Primary Elections."
+            },
+            {
+              "num": "9.06",
+              "text": "The Final Vote and the Preliminary Vote during the Primary Election shall both be open for a span of 72 hours, and may only be released once the respective previous events for each Vote has already taken place."
+            }
+          ]
+        },
+        {
+          "heading": "§10 - Inauguration",
+          "clauses": [
+            {
+              "num": "10.01",
+              "text": "After the Final Vote has concluded, the candidate with the majority vote of the collective members will be duly elected to the position of Site Director."
+            },
+            {
+              "num": "10.02",
+              "text": "For the week following the unveiling of results, the Inaugural Week will take place, in which the community may choose to celebrate the election of the new Site Director.\nAt the end of the Inaugural Week, the Inaugural Ball will take place, a public event in which the transfer of power will officially be given to the new Site Director, and be commemorated by the Elections Committee as well as other Site Authorities."
+            },
+            {
+              "num": "10.03",
+              "text": "The Elections Committee has up to a week after the Inaugural Ball to announce an appointment date for the confirmation hearings of the new Site Director’s proposed cabinet members, should they have had any confirmed at the start of the election."
+            },
+            {
+              "num": "10.04",
+              "text": "Should a proposed cabinet member fail their confirmation hearing, the currently sitting member will retain their role as the cabinet member. If nobody is occupying the cabinet position, the nominee of the runner-up will have a confirmation hearing appointment set in the first proposed member’s place."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Article IV - Election Events",
+      "sections": [
+        {
+          "heading": "§11 - Town Hall Gathering",
+          "clauses": [
+            {
+              "num": "11.01",
+              "text": "The Town Hall Gathering Event is to be held towards the end of the Primary Election, with no specific time nor date to help with the flexibility of scheduling on behalf of each specific candidate."
+            },
+            {
+              "num": "11.02",
+              "text": "Any member of the 416 community, regardless of their status as an Eligible Voter or not, may attend the Town Hall Gathering and participate in providing inquiries for the candidates to respond to."
+            },
+            {
+              "num": "11.03",
+              "text": "The purpose of the Town Hall Gathering is to provide a space where regular members of the community can ask site-related questions to the candidates and open a collaborative discussion on all sides of the candidacy."
+            },
+            {
+              "num": "11.04",
+              "text": "The Elections Committee among other Site Authorities will filter all inquiries incoming from community members to ensure that questions being asked are not biased, skewed in any way, or simply troll questions. Said site authorities have the authorization to block any inquiries they feel violate this statute."
+            },
+            {
+              "num": "11.05",
+              "text": "Questions asked by the audience must be applicable to all candidates on the podium, and not one specific member. This is to ensure that no one candidate is given more speaking time than others."
+            },
+            {
+              "num": "11.06",
+              "text": "At the start of the event, the moderator of the Town Hall Gathering (Any member of the Administrative Department’s Command or Elections Committee) will open with an introduction of each candidate that has passed the Proposed Site Directorate application, and proceed to explain the above bylaws in a summarized manner. Only then will they begin asking questions publicly posted by members of the community, and they may use their discretion to decide when the open discussion time on a question has been satisfied before moving on to the next."
+            },
+            {
+              "num": "11.07",
+              "text": "The Town Hall Gathering will be held on a Discord stage, and it is recommended that each candidate have a microphone prepared for the event so they may be able to respond in an efficient manner. If a candidate is not able to use a microphone for the Debate, they are allowed to nominate a proxy to speak on behalf of them, so long as the responses to the questions are still their own. A proxy can be any member of the 416 Community, including non-eligible voters."
+            }
+          ]
+        },
+        {
+          "heading": "§12 - Site Directorial Debate",
+          "clauses": [
+            {
+              "num": "12.01",
+              "text": "The Site Directorial Debate is to be held towards the end of the General Elections, with no specific time nor date to help with the flexibility of scheduling on behalf of each specific candidate."
+            },
+            {
+              "num": "12.02",
+              "text": "The purpose of the Site Directorial Debate is to provide specific inquiries to the final candidates of the General Elections regarding ongoing issues and topics on-site, to help the public gauge the general plan and campaign a candidate is behind."
+            },
+            {
+              "num": "12.03",
+              "text": "The Elections Committee will be the sole entity to draft all inquiries that will be asked during the Site Directorial Debate. The categories of the questions within the debate will be shared with the candidates approximately 24 hours before the scheduled event takes place. Sharing the questions themselves is prohibited, and will only become public knowledge outside of the Committee when they are being asked during the Debate."
+            },
+            {
+              "num": "12.04",
+              "text": "The moderator of the Site Directorial Debate (any member of the ADC or Elections Committee, preferably the Elections Committee), will begin the debate with an introduction of both themselves as well as the final candidates participating. The following will occur in chronological order:\n• 12.05(A): If two final candidates are present, a coin will be flipped to decide which candidate will begin to respond to the first inquiry. If there are three final candidates, a spinner will be used to decide the order of candidates instead.\n• 12.05(B): After the first question has been asked, the first person to respond will rotate in the order that was decided at the start. For example, if there are three candidates, the one who gave the second response to the first question would now give the first response to the second question, and so on.\n• 12.05(C): The number of questions and categories for each debate will vary heavily, but the moderator will authorize a “half-time” break once 50% of the categories have been fulfilled and asked. This will constitute a 10-15 minute break where candidates may conduct business outside of the debate, speak freely regarding topics of their choice, or use this time to ask for a continuance should they not be able to attend the remainder of the event."
+            },
+            {
+              "num": "12.06",
+              "text": "Each candidate will have up to 90 seconds to respond to a question. After every candidate has cycled through their 90 seconds each to respond, a 60 second open discussion regarding that question will commence. If a candidate does not reach the 90 second mark before they finish their response, or if no candidates have anything further to respond with regarding an inquiry, the moderator may end the timer early and move on to the next question."
+            },
+            {
+              "num": "12.07",
+              "text": "The Site Directorial Debate will be held on a Discord stage, and it is recommended that each candidate have a microphone prepared for the event so they may be able to respond in an efficient manner. If a candidate is not able to use a microphone for the Debate, they are allowed to nominate a proxy to speak on behalf of them, so long as the responses to the questions are still their own. A proxy can be any member of the 416 Community, including non-eligible voters."
+            },
+            {
+              "num": "12.08",
+              "text": "Once all questions have been responded to, or if a continuance was announced due to a candidate not being able to finish the event, the moderator will close out the event and announce the date that the Final Vote shall be released."
+            }
+          ]
+        },
+        {
+          "heading": "§13 - Inaugural Ball",
+          "clauses": [
+            {
+              "num": "13.01",
+              "text": "The Inaugural Ball is a celebratory event where members of Site-416 come together and congratulate the new Site Director on their position. Administrative Department Command will be in attendance to commemorate the winning candidate, and the Site Director may then lay out their plans for their term."
+            },
+            {
+              "num": "13.02",
+              "text": "The Inaugural Ball is to be held 7 days following the announcement of the newly elected Site Director, or at the end of the Inaugural Week."
+            },
+            {
+              "num": "13.03",
+              "text": "The Inaugural Ball is an in-game event, unlike the Town Hall Gathering and the Site Directorial Debate. As such, all members attending the event are asked to use their most formal or in-depth OCs to attend the event should they have one, though this is not a requirement."
+            }
+          ]
+        },
+        {
+          "heading": "§14 - Confirmation Hearings",
+          "clauses": [
+            {
+              "num": "14.01",
+              "text": "Confirmation hearings must be scheduled at the latest, 2 weeks after the Inaugural Ball. Confirmation hearings may also be held during the Inaugural Week if needed. All proposed cabinet members must attend their confirmation hearing to be accepted into the official cabinet position."
+            },
+            {
+              "num": "14.02",
+              "text": "It is preferred that all cabinet members attend the confirmation hearing as a singular event instead of separate confirmation hearings, where the Elections Committee may be able to process all proposed members in the same event."
+            },
+            {
+              "num": "14.03",
+              "text": "Similarly to the Town Hall Gathering and Site Directorial Debate, the confirmation hearing(s) will be held on a Site-416 Discord Stage, and proposed cabinet members are encouraged to have a working microphone at their disposal. The Administrative Department Command will also be asked to have their microphones available for this event."
+            },
+            {
+              "num": "14.04",
+              "text": "Proposed cabinet members will be asked a series of questions regarding their competence to act as the position they have been proposed for. If they are running for the position with an OC, that OC’s former positions and work ethic will be taken into account and asked about."
+            },
+            {
+              "num": "14.05",
+              "text": "During a confirmation hearing, the Elections Committee Chairman will act as the chairman of the hearing, and wields full authority to recognize other the Administrative Department Command or Election Committee members, giving them the ability to speak when necessary or if they have a question for the proposed cabinet member."
+            },
+            {
+              "num": "14.06",
+              "text": "The confirmation hearing’s committee will be made up of 5 members of the Administrative Department Command or Elections Committee. The four that do not include the Elections Committee Chairman will be chosen based on their ability to attend the hearing, speak with a microphone during the event, as well as their familiarity with the protocols for election events."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Article V - Candidacy Forfeiture and Suspension",
+      "sections": [
+        {
+          "heading": "§15 - Site Director Forfeiture",
+          "clauses": [
+            {
+              "num": "15.01",
+              "text": "Any candidate holds the right to forfeit their candidacy during any point in the campaign, and is not able to reverse this decision once it has been officially processed by the Elections Committee and publicly announced."
+            },
+            {
+              "num": "15.02",
+              "text": "Should there only be two candidates remaining when one forfeits, the last candidate will run unopposed and win the election for Site Director election by default."
+            },
+            {
+              "num": "15.03",
+              "text": "If a candidate suspends their candidacy after they have been announced the newly elected Site Director, the runner-up will take their place as the new Site Director."
+            }
+          ]
+        },
+        {
+          "heading": "§16 - Cabinet Member Forfeiture",
+          "clauses": [
+            {
+              "num": "16.01",
+              "text": "If a cabinet member should suspend their appointment before their confirmation hearing, and the new Site Director has already been elected, the SiD will be given a total of 4 days to replace them with another candidate instead of the 7 granted if the Cabinet Member forfeited during the election season as stated by Bylaw 5.06."
+            },
+            {
+              "num": "16.02",
+              "text": "If a cabinet member forfeits after their confirmation hearing, the runner-up’s appointment for the cabinet member of that same position will be nominated instead in their own confirmation hearing."
+            },
+            {
+              "num": "16.03",
+              "text": "Should a cabinet member fail their confirmation and there are not any other available candidates for the position, the seat will remain occupied by the same person or empty until the next election cycle."
+            }
+          ]
+        },
+        {
+          "heading": "§17 - Site Director and Cabinet Member Suspension",
+          "clauses": [
+            {
+              "num": "17.01",
+              "text": "Should any candidates or members of their cabinet violate any of the bylaws listed, depending on the severity of the bylaw, the Elections Committee may hold a vote with the Administrative Department Command to suspend their campaign."
+            },
+            {
+              "num": "17.02",
+              "text": "Should any candidate or cabinet member commit a moderation infraction outside the scope of these bylaws serious enough to warrant a warning, their campaign will be automatically suspended."
+            },
+            {
+              "num": "17.03",
+              "text": "Should a winning candidate for Site Director commit an infraction that warrants a warning, get banned, or take a sudden leave from the Site-416 community, and the new cabinet members have not been sworn in yet, the old cabinet members will enact the line of succession until the new cabinet members have been sworn in.\n[NOTICE]: The Elections Committee wishes to express that the position of the Site Director is not simply one to acquire on a whim. (2) It is a position that will take effort, dedication, and wit. (5) As such, the election process for choosing the next Site Director is understandably thorough, as is the process for choosing the cabinet members. (6) By reading these bylaws, you understand that taking the responsibility of a Site Director is no light responsibility, and you swear to fulfill the obligations and duties of said position should you be elected. (2) Throughout this paragraph, there are 5 digits surrounded by parenthesis. (8) You must enter the 5 digits in the order of which they appear throughout the paragraph into the Proposed Site Directorate Application. This is considered your access code, and will determine if you have read this agreement or not."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "directorateBylaws": [
+    {
+      "title": "Article I - General Overview",
+      "sections": [
+        {
+          "heading": "§1 - Bylaws Jurisdiction",
+          "clauses": [
+            {
+              "num": "1.01",
+              "text": "Site Authorities are granted the power to frame and establish these bylaws."
+            },
+            {
+              "num": "1.02",
+              "text": "Site Authorities are defined by any member of Site-416 in an administrative position that allows them access to documents handled by the Elections Committee and Administrative Department Command, as well as members of the office with executive oversight powers."
+            },
+            {
+              "num": "1.03",
+              "text": "The jurisdiction of these bylaws are limited to the Site Directorate of Site-416, and does not apply to any other groups or entities on-site, nor should it be used as a reference for bylaws to abide by outside of a Site Directorate which has already been duly elected and sworn in."
+            }
+          ]
+        },
+        {
+          "heading": "§2 - Bylaws Purpose and Interpretation",
+          "clauses": [
+            {
+              "num": "2.01",
+              "text": "The purpose of this document and its bylaws are to lay out and govern the processes in which a Site Directorate may operate in the duration of its term, as well as to establish limitations to their jurisdiction and authority."
+            },
+            {
+              "num": "2.02",
+              "text": "No bylaws within this document shall be contradictory with the active guidelines of Site-416, whether they are moderation or roleplay oriented. Such a violation of this bylaw will warrant an immediate amendment to the document."
+            },
+            {
+              "num": "2.03",
+              "text": "The interpretation of this document and its terms solely rest with the involved Site Authorities mentioned in Article 1.2, and may be rectified with any member of Site-416 that wishes to inquire upon the definition of an article further by contacting the Administrative Department Command."
+            }
+          ]
+        },
+        {
+          "heading": "§3 - Amendment Process",
+          "clauses": [
+            {
+              "num": "3.01",
+              "text": "Any and all amendments to this document must first be approved by both the Elections Committee Chair as well as any other body within the accepted members of Site Authority that hold the power to edit or request edits to this document and its bylaws."
+            },
+            {
+              "num": "3.02",
+              "text": "Should no members of the Administrative Department Command be available to modify this document or approve amendments, the Chairman of the Elections Committee or the Chamber of Administration and Governance may approve the amendment process in place of the ADC."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Article II - Site Directorate Jurisdiction",
+      "sections": [
+        {
+          "heading": "§4 - Departmental Privilege",
+          "clauses": [
+            {
+              "num": "4.01",
+              "text": "The Site Directorate, to a limited degree, may relay orders, proposals, and notices to both combative and civil departments working within Site-416. Persons with the ability to forward such documentation include:\n• Site Director\n• Directorate Chief of Staff\n• Cabinet Members ( For their respective fields, jurisdictions explained in Article 3 )"
+            },
+            {
+              "num": "4.02",
+              "text": "Under no circumstances can the Site Directorate send an order to a department to do any of the following actions:\n• Halt all operations within that department indefinitely.\n• Break any regulations under the Code of Ethics or Foundation Law.\n• Promote, demote, or remove any members under the department’s employment.\n• Permanently change inner-departmental guidelines belonging to the department."
+            },
+            {
+              "num": "4.03",
+              "text": "Orders sent out by the Site Directorate to any departments are not to have any OoRP effects unless the Department Head agrees to said changes beforehand. Any orders to change any OoRP operations of departments are to be treated as requests instead."
+            },
+            {
+              "num": "4.04",
+              "text": "Along with relevant documentation, the authorized persons mentioned above may request meetings with Department Heads for any reason. Meetings can be held between one or more Department Head and any relevant person of authority within the Site Directorate. Meetings must be scheduled and announced at least 24 hours in advance."
+            }
+          ]
+        },
+        {
+          "heading": "§5 - Infraction Partial Exemption",
+          "clauses": [
+            {
+              "num": "5.01",
+              "text": "All members of the Site Directorate, including members of the direct staff as well as cabinet members, receive an exemption of Foundation Law minor crimes, and may not be prosecuted for said actions by any prosecutorial bodies within Site-416 while they are still in office. This does not exempt them from any felony level crimes or CoE violations, which they may be investigated and prosecuted for at any point during their term. If they are found guilty and are forced into incarceration, the succession protocol goes active."
+            },
+            {
+              "num": "5.02",
+              "text": "If an infraction (minor crime) was committed under the umbrella of a Directorate member’s duty, they are exempt from prosecution altogether, regardless of whether they remain in office at that time or not. The determination of whether a minor crime was committed within the realms of the Directorate’s duties or not is decided by the Elections Committee. If a decision cannot be made by said entity, it is forwarded to the Administrative Department Command."
+            },
+            {
+              "num": "5.03",
+              "text": "If an infraction (minor crime) is decided to have not been committed under the umbrella of the Directorate’s duty, the defendant may be prosecuted at the Internal Compliance Authority’s discretion following the end of the Directorate’s term."
+            }
+          ]
+        },
+        {
+          "heading": "§6 - IRP and OoRP Authority",
+          "clauses": [
+            {
+              "num": "6.01",
+              "text": "In matters of chain of command during site crises or correlating orders, the Site Directorate lies lower only from the Administrative Department Command, as well as any OoRP staff groups that operate within Site-416."
+            },
+            {
+              "num": "6.02",
+              "text": "The Site Directorate is not meant to hold any OoRP authority, and cannot use their position within the Directorate to force any changes outside of the roleplay experiences they participate in beyond what these bylaws outline."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Article III - Cabinet Member Jurisdictions",
+      "sections": [
+        {
+          "heading": "§7 - Personnel Director",
+          "clauses": [
+            {
+              "num": "7.01",
+              "text": "The appointed Personnel Director resides over any and all Foundation-aligned departments and subfactions not directly tied to the Security and Scientific Directors respectively. They hold jurisdiction in overseeing and communicating with any groups that fall within this bracket, excluding exceptions outlined in Bylaw 6.02."
+            },
+            {
+              "num": "7.02",
+              "text": "The Personnel Director may also communicate with any non-Foundation aligned factions that are not considered hostile without having to go through the Foreign Affairs Division's approval or related communication channels."
+            },
+            {
+              "num": "7.03",
+              "text": "The primary objective of the Personnel Director, their jurisdiction notwithstanding, is to ensure that the allocation and effectiveness of personnel within Site-416 remains optimal, to ensure that operations continue at the maximum efficiency allowed by ethical limitations. These duties will be both practical and financial, meaning that the Personnel Director will not only need to review the practicality of a personnel’s placement on-site, but also whether or not said placement is cost-effective and financially sound."
+            }
+          ]
+        },
+        {
+          "heading": "§8 - Security Director",
+          "clauses": [
+            {
+              "num": "8.01",
+              "text": "The appointed Security Director presides over all Foundation-aligned security related departments and subfactions. They hold jurisdiction in overseeing and communicating with any groups that fall within this bracket, excluding exceptions outlined in Bylaw 6.02."
+            },
+            {
+              "num": "8.02",
+              "text": "The Security Director may communicate with any non-Foundation aligned factions that are not considered hostile without having to go through the Foreign Affairs Division’s approval or related communication channels."
+            },
+            {
+              "num": "8.03",
+              "text": "The Security Director may also communicate with any hostile factions without having to go through the Foreign Affairs Division’s approval or related communication channels in order to negotiate on behalf of the Site Directorate, provided that any physical meeting takes place on Foundation grounds with maximum security protocols."
+            },
+            {
+              "num": "8.04",
+              "text": "The primary objective of the Security Director, their jurisdiction notwithstanding, is to ensure the security and preservation of all personnel as well as SCPs stored onsite. They will also be expected to work in close conjunction with Administrative Department Command in regards to the preservation of the veil. Specific duties managed by the Security Director may include the acquisition of materials and equipment for combative groups, pre-planned scenario preparation in advanced breach or raid situations, managing security-oriented programs such as keycard clearance systems, along with much more."
+            }
+          ]
+        },
+        {
+          "heading": "§9 - Research Director",
+          "clauses": [
+            {
+              "num": "9.01",
+              "text": "The appointed Research Director presides over any and all research-oriented subdivisions, departments, and subfactions. This does not inherently include all civil groups, simply those concerned with the scientific progression of site operations through means of research and testing. They hold jurisdiction in overseeing and communicating with any groups that fall within this bracket, excluding exceptions outlined in Bylaw 6.02."
+            },
+            {
+              "num": "9.02",
+              "text": "Due to the nature of their work, the Research Director may not communicate with any non-Foundation aligned factions without prior approval from the Foreign Affairs Division or the Site Director."
+            },
+            {
+              "num": "9.03",
+              "text": "The primary objective of the Research Director, their jurisdiction notwithstanding, is to ensure that all research objectives are met at an efficient pace in order to progress the scientific agenda of Site-416 and its groups. Specific duties pertaining to the purview of the Research Director include the oversight of ongoing research projects, relaying information between research groups to coordinate efforts on collective goals, contracting and acquiring materials for research usage, and more."
+            }
+          ]
+        },
+        {
+          "heading": "§10 - Direct Staff Positions",
+          "clauses": [
+            {
+              "num": "10.01",
+              "text": "While Direct Staff positions under the Directorate have substantially less jurisdiction, only serving the Site Director and not managing a specific group on-site, below is their duties and primary objectives as follows:\n• 10.01(A): Directorate Chief of Staff, acts as the Site Director’s primary aide. Assists in scheduling of events, completion of site policies, and manages communications between the cabinet members listed above and the Site Director.\n• 10.01(B): Directorate Press Secretary, composes regularly scheduled “press releases”, informing the public of the Site Directorate’s work throughout the duration of its term. Also acts as the Site Director’s PR specialist, informing them of how policies or decisions may affect their public standing and approval rates.\n• 10.01(C): Directorate Attorney, handles all legal work on behalf of the Site Director, outlining and verifying all legal verbiage within relevant documentation produced by the Directorate. Also acts as the Site Director’s personal attorney for the duration of their term. May also represent other Directorate members at their own discretion."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Article IV - Enumerated Powers of Directorate",
+      "sections": [
+        {
+          "heading": "§11 - Clarification of Autonomy",
+          "clauses": [
+            {
+              "num": "11.01",
+              "text": "Members of the Directorate’s Cabinet are not under the direct control of the Site Director. Since Cabinet members can theoretically stay in their positions for multiple terms concurrently, they are under no direct obligation to follow the Site Director’s orders in terms of policy stance. For this reason, the Site Director cannot initiate an impeachment hearing for a Cabinet member on the basis of insubordination."
+            },
+            {
+              "num": "11.02",
+              "text": "Members of the Cabinet, although autonomous on their own from the Site Director, are expected to act in the best interests of the Foundation regardless of the views they hold on their peers within the Directorate."
+            }
+          ]
+        },
+        {
+          "heading": "§12 - Directorate Proposals",
+          "clauses": [
+            {
+              "num": "12.01",
+              "text": "With regards to Bylaw 4.01, any documentation sent out by the Site Directorate which is not an order or notice but still provides instructions or suggestions to a group or singular individual within Site-416 is considered a Directorate Proposal."
+            },
+            {
+              "num": "12.02",
+              "text": "Directorate Proposals can also be proposals given by any member of Site-416 to the Directorate in order for them to forward the proposal to relevant parties and officially request the change with the power vested in the Directorate."
+            }
+          ]
+        },
+        {
+          "heading": "§13 - Impeachments / Competency Hearings",
+          "clauses": [
+            {
+              "num": "13.01",
+              "text": "In the case where a Cabinet Member under the Directorate is not considered competent or able to continue in their position, and is unwilling or unable to resign their position, the Site Director, Ethics Committee Chairman, or Elections Committee Chairman may call for a Competency Hearing. During said hearing, a gathering of at least 5 Elections Committee or ADC personnel including the Chairman will convene and vote by majority whether a Cabinet Member is physically and mentally fit to continue in their position. If it is ruled that they are unfit, they are to be removed from office posthaste."
+            },
+            {
+              "num": "13.02",
+              "text": "In the case where the Site Director is not considered competent or able to continue in their position, and is unwilling or unable to resign their position, a majority of two-thirds of the cabinet, the Ethics Committee Chairman, the Internal Compliance Authority Director, or the Elections Committee Chairman may call for a Competency Hearing. During said hearing, a gathering of at minimum 5 Administrative Department Command personnel including at least two HRs will convene and vote by majority whether the Site Director is physically and mentally fit to continue in their position. If it is ruled that they are unfit, they are to be recommended for impeachment to a separate committee, explained further below."
+            },
+            {
+              "num": "13.03",
+              "text": "Once impeachment has been recommended by the Administrative Department Command competency hearing committee, they are to go before an impeachment hearing to determine whether they are to be removed from office or allowed to serve the remainder of their term, taking place no later than (3) weeks after the hearing is approved."
+            },
+            {
+              "num": "13.04",
+              "text": "An impeachment hearing against a currently sitting Site Director must be composed of a total of 10 members, from the following groups mentioned below. In order to successfully impeach the Site Director and remove them from office, a 70% majority must be reached between these 10 members. The members are composed as follows:\n• Three HRs within the Administrative Department Command [OOTA]\n• Two HRs within the Ethics Committee\n• Two HRs within the Internal Compliance Authority.\n• Two Commissioners within the Elections Committee.\n• The Elections Committee Chairman as the presiding chair of the impeachment committee.\nAny one of the following may appoint a proxy to attend in their absence, so long as they are part of the same department. This proxy will then gain full voting power in the primary representative’s absence. No person may vote twice in an impeachment hearing, even if they hold several positions of authority across all relevant departments."
+            },
+            {
+              "num": "13.05",
+              "text": "Any successfully impeached Site Director will have 1 week to vacate their office, in which case the next person within the line of succession will serve as the interim Site Director for the remainder of term. If someone is appointed to the position of Site Director following the impeachment of the old Site Director, and two months of the term has already passed, they are allowed to run for Site Director within the next election cycle."
+            },
+            {
+              "num": "13.06",
+              "text": "Two months into a Site Director’s four month term, a poll will go out to all eligible voters in the Site-416 community asking them if they believe the current Site Director has been active enough throughout the first half of their term. If more than 70% of the eligible voters vote “No” with a minimum of at least 150 votes to be valid, an impeachment hearing will automatically be triggered for the Site Director and Cabinet."
+            }
+          ]
+        },
+        {
+          "heading": "§14 - Other Enumerated Powers",
+          "clauses": [
+            {
+              "num": "14.01 - Map Changes",
+              "text": "The Site Directorate, throughout their term, but preferably at the start of their term, may request small changes to the Engineering and Technical team for adjustments or minor additions around the map. These requests are not mandatory, and the final changes are left up to the discretion of the builders of the map."
+            },
+            {
+              "num": "14.02 - Zulu-9 Command",
+              "text": "The Site Director and any cabinet members are able to use Zulu-9 \"Pax Praetoriana” at their own discretion, being able to direct them to lead private investigations, operations, and asset protection without prior authorization, so long as any actions resulting from the orders given do not infringe on the Code of Ethics or Foundation Law."
+            },
+            {
+              "num": "14.03 - SCP Contact Prohibition",
+              "text": "Despite the high clearance level of Site Directorate members allowing them access to much of the site, due to their status as high profile individuals, all members of the Directorate are forbidden from coming into deliberate contact with any designated SCPs or anomalous objects without prior authorization from the Ethics Committee to ensure that contact is necessary. The Research Director is exempt from this bylaw."
+            },
+            {
+              "num": "14.04 - Emergency Fund Allocation",
+              "text": "Members of the Site Directorate may allocate emergency supplies, arms, and funds to use in case of emergency situations, such as kidnappings, power outages, or severe raids or breaches. It is the responsibility of cabinet members to source supplies themselves for this emergency account, and all funds and supplies allocated for this account must be reported in a fiscal report to CONAS once at the end of every term."
+            },
+            {
+              "num": "14.05 - State of Emergency",
+              "text": "The Site Director has the power to announce a temporary state of emergency on-site, which immediately enacts Code Black and locks down all secure areas such as the Control Room, Containment Zones, and the High-Security Data Storage. This state of emergency has a maximum duration of 1 hour, or until the Site Director, any Ethics Committee HR+, or Administrative Department Command HR+ orders a lift on the state of emergency."
+            },
+            {
+              "num": "14.06 - Departmental Subpoenas and Sanctions",
+              "text": "The Site Directorate may send subpoenas to any member of a Foundation-aligned department and compel them to appear before a member of the Directorate for any reason, so long as that subpoena gives the recipient at minimum 1 week of time to appear between the time they are served with the subpoena and the expected meeting time. A recipient is not liable to prosecution for not appearing for a subpoena they never received for whatever reason. The Site Directorate may also impose sanctions on a department, restricting their access to Directorate and administrative offices for a period of at most 7 days, as well as removing their department from the list of emergency fund recipients (Bylaw 14.04). Both department subpoenas and departmental sanctions can be blocked by the Ethics Committee if they have reason to believe said actions are being used in violation of the Code of Ethics."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Article V - Line of Succession",
+      "sections": [
+        {
+          "heading": "§15 - Succession Protocol",
+          "clauses": [
+            {
+              "num": "15.01",
+              "text": "In the case that the Site Director becomes temporarily incapacitated and is unable to finish their duties, the person next in the line of succession, assuming they are also not incapacitated, is to presume the responsibility of the acting Site Director until the permanent Site Director has become able to competently hold his office again."
+            },
+            {
+              "num": "15.02",
+              "text": "in the case that the Site Director perishes, the following contains the line of succession after the Site Director:\n• Personnel Director\n• Security Director\n• Research Director\n• Chief of Staff\nOnce positions have been reorganised and the next viable successor takes the role of Site Director, they will be able to appoint a person to serve within their old cabinet position. This person will have to go through a confirmation hearing before they claim the old cabinet member’s post."
+            }
+          ]
+        },
+        {
+          "heading": "§16 - Emergency Election Protocol",
+          "clauses": [
+            {
+              "num": "15.01",
+              "text": "In the case that all Directorate members within the line of succession are declared deceased or otherwise unable to carry out their duties, an emergency election is to be called, regardless of the amount of time left on the term."
+            },
+            {
+              "num": "15.02",
+              "text": "Following the death of a Site Director or before an emergency election protocol, a week-long period of mourning is authorized where personnel may reflect on the impact a Directorate left throughout its time. If the facility has an outdoor area, a funeral is authorized and organized by the Elections Committee, and the deceased Site Director is given a military honors funeral carried out by Zulu-9. If the facility is either underwater or in some other area where a traditional land funeral is not possible, sea burials may be carried out."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Article VI - Nuclear Launch Protocols",
+      "sections": [
+        {
+          "heading": "§17 - Warhead Security Clarification",
+          "clauses": [
+            {
+              "num": "17.01",
+              "text": "Due to the nature and privacy of the security and location of nuclear warheads pertinent to the security of Site-416, as well as the public nature of this document, all specific statistics about Site-416’s nuclear stockpile and security will be heavily guarded and not included in this document. Any requests for such documentation can be made by L5 personnel."
+            },
+            {
+              "num": "17.02",
+              "text": "Any warheads covered by this document and related ones include all off-site warheads that may not be launched directly by facilities as well as warheads that are stored directly on Site-416 facilities, both of which can be launched with proper nuclear procedure mentioned in related documents."
+            }
+          ]
+        },
+        {
+          "heading": "§18 - Nuclear Launch Procedure",
+          "clauses": [
+            {
+              "num": "18.01",
+              "text": "The only change authorized by the Site Directorate Bylaws to the currently standing Nuclear Launch Procedure formulated by the Ethics Committee is the proxy of the Site Director for authorization in the case they are incapacitated. Any member of the Succession Protocol may authorize operations including ones of this nature on behalf of the Site Director, so long as they follow proper protocol to do so."
+            },
+            {
+              "num": "18.02",
+              "text": "In the event of a successful, authorised nuclear launch, all members of the Site Directorate are then able to evacuate either off-site or to an on-site breach shelter, and are encouraged to initiate a site-wide evacuation as well regardless of whether a retaliatory strike is expected or not."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Administrative Department Command (ADC)",
+      "definition": "The primary administrative authority that helps oversee groups such as the Site Directorate among other entities."
+    },
+    {
+      "term": "Cabinet",
+      "definition": "The collective group which holds all Cabinet Members currently serving under a Site Director and working for the Directorate. Includes the Personnel Director, Security Director, and Research Director. Not to be confused with Site Directorate; the cabinet only consists of the cabinet members, while the Site Directorate defines all groups in the office, including the Site Director and Direct Staff,"
+    },
+    {
+      "term": "Cabinet Members",
+      "definition": "Members of the Site Directorate’s Cabinet which includes the Personnel Director, Security Director, and Research Director. Not to be confused with Direct Staff Members, which do not have the same authority as Cabinet Members."
+    },
+    {
+      "term": "Code of Ethics (CoE)",
+      "definition": "A regulatory document written and upheld by the Ethics Committee, which the Site Directorate is required to abide by if they wish to remain in office."
+    },
+    {
+      "term": "Candidacy",
+      "definition": "The state, fact, or position of being a candidate - meaning a person running for an elected office."
+    },
+    {
+      "term": "Direct Staff Members",
+      "definition": "Members of the Site Directorate’s Direct Staff which includes the Directorate Chief of Staff, Directorate Press Secretary, and Directorate Attorney. Not to be confused with Cabinet Members, which hold higher authority than Direct Staff."
+    },
+    {
+      "term": "Elections Committee (ELC)",
+      "definition": "The primary regulatory committee that deals with election and Site Directorate affairs, including the drafting of legislation pertaining to the Site Directorate to ensure formality and justice."
+    },
+    {
+      "term": "Enumerated Powers",
+      "definition": "Powers explicitly given and outlined to the Site Directorate under the Site Directorate Bylaws which expands their authority."
+    },
+    {
+      "term": "Ethics Committee (EC)",
+      "definition": "The primary regulatory entity dealing in ethical concerns for the Foundation. Plays a role in helping regulate the Site Directorate, ensuring they do not violate the Code of Ethics."
+    },
+    {
+      "term": "Foreign Affairs Division (FAD)",
+      "definition": "A division in the Ethics Committee with the specialization of dealing with Groups of Interest involved with, in relation with, or against the Foundation."
+    },
+    {
+      "term": "Forfeiture",
+      "definition": "To forfeit, or cancel a pursuit; in the context of these bylaws, a candidacy or appointment to the Site Directorate."
+    },
+    {
+      "term": "Hearing",
+      "definition": "A court proceeding in which a charged person goes before a committee/panel of individuals which determine a sentence or outcome for the charged person."
+    },
+    {
+      "term": "Impeachment",
+      "definition": "The formal process of charging a public official with misconduct or a crime."
+    },
+    {
+      "term": "In-Roleplay (IRP)",
+      "definition": "Applies in roleplay scenarios; to be “canon lore”."
+    },
+    {
+      "term": "Out-of-Roleplay (OoRP)",
+      "definition": "Does not apply to roleplay scenarios; must be disregarded in lore or “canon” settings where roleplayers are acting."
+    },
+    {
+      "term": "Personnel Director",
+      "definition": "The Cabinet Member that presides over any and all Foundation-aligned departments and subfactions not directly tied to the Security and Scientific Directors respectively, under the direction of the Site Director."
+    },
+    {
+      "term": "Research Director",
+      "definition": "The Cabinet Member that presides over any and all research-oriented subdivisions, departments, and subfactions under the direction of the Site Director."
+    },
+    {
+      "term": "Site Authorities",
+      "definition": "Any member of Site-416 in an administrative position that allows them access to documents handled by the Elections Committee and Administrative Department Command, as well as members of the office with executive oversight powers."
+    },
+    {
+      "term": "Security Director",
+      "definition": "The Cabinet Member that presides over all Foundation-aligned security related departments and subfactions under the direction of the Site Director."
+    },
+    {
+      "term": "Site Director (SiD, Director)",
+      "definition": "The highest position in the Site Directorate, responsible for overseeing their assigned site and its related facilities."
+    },
+    {
+      "term": "Site Directorate (Directorate / Office of SiD)",
+      "definition": "The collective office in which the Site Director, Cabinet Members, and Direct Staff along with any secondary staff serving the Site Director work for. Umbrella term for anything relating to the Site Director or the members under them."
+    }
+  ]
+}

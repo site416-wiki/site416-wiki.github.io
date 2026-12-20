@@ -53,7 +53,7 @@ interface DirectoryGroup {
 
 const DIRECTORY_GROUPS: DirectoryGroup[] = [
   {
-    heading: 'Governance & Oversight',
+    heading: 'Administration & Oversight',
     items: [
       {
         path: '/ec',
@@ -282,6 +282,64 @@ const QUICK_ARCHIVES = [
   { label: 'SSF Handbooks & Commands', meta: '5 Manuals · 17-Slide Drills', path: '/ssf#ssf-handbooks' },
   { label: 'Foreign Affairs Division (FAD)', meta: '14-GoI Public Affairs Database', path: '/ec/fad#fad-database' },
   { label: 'NRC Divisional Handbooks', meta: '5-Tab Executive Reference', path: '/nrc#nrc-handbook' },
+  { label: 'Site Directorate (SiD)', meta: 'Election & Directorate Bylaws · Cabinet · Succession', path: '/sid' },
+  { label: 'Public Teams & Roleplay Credits', meta: '12 Public Teams · Cumulative Ranks · Item Store', path: '/pa' },
+  { label: 'Hitchhiker’s Guide to OCs', meta: 'Submission Rules · Morphs · SCiPnet Format', path: '/oc-guide' },
+];
+
+const CORE_PRINCIPLES = [
+  {
+    title: 'Respect',
+    body: 'Treat every member, roleplayer, and staff member with courtesy across Discord and in-game sessions.',
+  },
+  {
+    title: 'Integrity',
+    body: 'Follow site regulations in letter and spirit. No exploiting, metagaming, alt accounts, or falsified reports.',
+  },
+  {
+    title: 'Cooperation',
+    body: 'Work constructively across departments, subfactions, and staff branches to keep sessions organized.',
+  },
+];
+
+const MANAGEMENT_TEAM = [
+  { name: 'bettieblack', rank: 'Site Ownership', role: 'Management Supervisor', avatar: '/images/staff/bettieblack.png' },
+  { name: 'alexlayden30', rank: 'Server Management', role: 'Internal Affairs', avatar: '/images/staff/alexlayden30.png' },
+  { name: 'witrecx64', rank: 'Junior Management', role: 'Server Operations', avatar: '/images/staff/witrecx64.png' },
+];
+
+const STAFF_DIRECTORS = [
+  { name: 'TheGloriousMonarch', role: 'Faction Management', avatar: '/images/staff/thegloriousmonarch.png' },
+  { name: 'Batcat_416', role: 'Anomaly Actors', avatar: '/images/staff/batcat_416.png' },
+  { name: 'jeffshu3', role: 'O4 Command', avatar: '/images/staff/jeffshu3.png' },
+  { name: 'MichaelCool90s', role: 'OC Oversight', avatar: '/images/staff/michaelcool90s.png' },
+  { name: 'NukeyTT', role: 'Engineering & Technical', avatar: '/images/staff/nukeytt.png' },
+];
+
+const SENIOR_MODS = [
+  { name: 'SimplyyIndex', avatar: '/images/staff/simplyyindex.png' },
+  { name: 'SukizuFox', avatar: '/images/staff/sukizufox.png' },
+  { name: 'Geckoo_416', avatar: '/images/staff/geckoo_416.png' },
+  { name: 'StarFireIce29', avatar: '/images/staff/starfireice29.png' },
+  { name: 'mineturtle_416', avatar: '/images/staff/mineturtle_416.png' },
+];
+
+const STAFF_BRANCHES = [
+  { name: 'Management', detail: 'Site Ownership, Senior/Server/Junior Management holding final supervisory authority.' },
+  { name: 'Oversight', detail: 'Senior Moderators and Heads of FM, O4 Command, OC Oversight, Anomaly Acting, Lore Writers, and Map Dev.' },
+  { name: 'Moderation', detail: 'Server Moderators and Trial Moderators enforcing Site-416 standards across Discord and in-game.' },
+  { name: 'Faction Management', detail: 'Executive, Senior, Faction, and Trial Managers overseeing Departments, Subfactions, and the CTR.' },
+  { name: 'In-Game Support', detail: 'Senior, Standard, and Trial IGS assisting moderators with morphs and live session support.' },
+  { name: 'Specialized Staff', detail: 'O4 Command (events), Anomaly Actors (SCPs), Lore Writers, OC Oversight, and Election Directorate.' },
+];
+
+const SERVER_ECOSYSTEM = [
+  { name: 'Site-416 Discord', detail: 'Primary community hub subject to all Manual of Operations policies and ticket support.' },
+  { name: 'Staff Hub', detail: 'Private coordination server for verified staff and department, subfaction, and gang HRs with SSU mod perms.' },
+  { name: 'Public Affairs Server', detail: 'Open roleplay forum and bulletin hub for department notices and regulation updates. No metagaming.' },
+  { name: 'Ban Appeals Server', detail: 'Dedicated server where blacklisted members submit formal appeals after their required waiting period.' },
+  { name: 'Department Servers', detail: 'Official Foundation department servers owned by Site-416 and governed under full primary moderation.' },
+  { name: 'Exclusive 416 Subfactions', detail: 'Subfactions operating exclusively within Site-416, held to the same moderation standards as departments.' },
 ];
 
 export default function HomePage() {
@@ -549,6 +607,186 @@ export default function HomePage() {
               Foundation departments, specialized task forces, research institutes, and oversight
               bodies. Browse any department below or search the Manual of Operations.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* =================================================================
+          SECTION 1B: SITE-416 PRINCIPLES & LEADERSHIP ROSTER
+      ================================================================== */}
+      <section
+        id="site-governance"
+        className="border-t border-white/10 bg-[#090b0f] py-24 md:py-28"
+      >
+        <div className="mx-auto max-w-[1280px] space-y-20 px-6 sm:px-12">
+          {/* Core Principles */}
+          <div>
+            <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                Core Principles
+              </h2>
+              <div className="flex flex-wrap items-center gap-5 text-xs font-semibold">
+                <button
+                  type="button"
+                  onClick={() => flipTo('/sid')}
+                  className="inline-flex items-center gap-1.5 text-white/80 transition-colors hover:text-white"
+                >
+                  Site Directorate (SiD)
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => flipTo('/oc-guide')}
+                  className="inline-flex items-center gap-1.5 text-white/80 transition-colors hover:text-white"
+                >
+                  OC Creation Guide
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+                <a
+                  href="https://discord.gg/WeQjnq6GgZ"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-white/60 transition-colors hover:text-white"
+                >
+                  Ban Appeals Server
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-8 border-y border-white/10 py-8 md:grid-cols-3">
+              {CORE_PRINCIPLES.map((p) => (
+                <div key={p.title} className="border-l-2 border-white/20 pl-5">
+                  <h3 className="text-base font-semibold text-white">{p.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/65">{p.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Site-416 Leadership & Directors Roster (3-Tier Editorial Hierarchy) */}
+          <div className="space-y-10">
+            <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+              Management &amp; Directors
+            </h2>
+
+            {/* Tier 1: Site Management (3-column) */}
+            <div>
+              <div className="mb-4 text-xs font-semibold tracking-[0.16em] text-white/45 uppercase">
+                Site Management
+              </div>
+              <div className="grid grid-cols-1 divide-y divide-white/10 border-y border-white/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+                {MANAGEMENT_TEAM.map((m) => (
+                  <div
+                    key={m.name}
+                    className="flex items-center gap-4 px-5 py-5 transition-colors hover:bg-white/[0.025]"
+                  >
+                    <img
+                      src={m.avatar}
+                      alt={m.name}
+                      width={52}
+                      height={52}
+                      loading="lazy"
+                      className="h-13 w-13 shrink-0 rounded-full bg-white/5 object-cover ring-1 ring-white/20"
+                    />
+                    <div className="min-w-0">
+                      <div className="truncate text-base font-semibold text-white">{m.name}</div>
+                      <div className="truncate text-xs font-medium text-white/80">{m.rank}</div>
+                      <div className="truncate text-xs text-white/45">{m.role}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Tier 2: Staff Directors (5-column, zero orphans) */}
+            <div>
+              <div className="mb-4 text-xs font-semibold tracking-[0.16em] text-white/45 uppercase">
+                Staff Directors
+              </div>
+              <div className="grid grid-cols-2 divide-y divide-white/10 border-y border-white/10 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-y-0">
+                {STAFF_DIRECTORS.map((d) => (
+                  <div
+                    key={d.name}
+                    className="flex items-center gap-3 px-4 py-4 transition-colors hover:bg-white/[0.025]"
+                  >
+                    <img
+                      src={d.avatar}
+                      alt={d.name}
+                      width={40}
+                      height={40}
+                      loading="lazy"
+                      className="h-10 w-10 shrink-0 rounded-full bg-white/5 object-cover ring-1 ring-white/15"
+                    />
+                    <div className="min-w-0">
+                      <div className="truncate text-sm font-semibold text-white">{d.name}</div>
+                      <div className="truncate text-xs text-white/55">{d.role}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Tier 3: Senior Moderators (5-column, zero repeated role labels) */}
+            <div>
+              <div className="mb-4 flex items-baseline justify-between gap-2">
+                <span className="text-xs font-semibold tracking-[0.16em] text-white/45 uppercase">
+                  Senior Moderators
+                </span>
+                <span className="text-xs text-white/35">Moderation &amp; IGS Supervisors</span>
+              </div>
+              <div className="grid grid-cols-2 divide-y divide-white/10 border-y border-white/10 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-y-0">
+                {SENIOR_MODS.map((s) => (
+                  <div
+                    key={s.name}
+                    className="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-white/[0.025]"
+                  >
+                    <img
+                      src={s.avatar}
+                      alt={s.name}
+                      width={36}
+                      height={36}
+                      loading="lazy"
+                      className="h-9 w-9 shrink-0 rounded-full bg-white/5 object-cover ring-1 ring-white/15"
+                    />
+                    <div className="min-w-0 truncate text-sm font-medium text-white/90">
+                      {s.name}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Staff Branches & Primary Server Ecosystem */}
+          <div className="grid grid-cols-1 gap-12 border-t border-white/10 pt-14 lg:grid-cols-2">
+            <div>
+              <h3 className="mb-5 text-xl font-semibold tracking-tight text-white">
+                Staff Branches
+              </h3>
+              <div className="divide-y divide-white/10 border-y border-white/10">
+                {STAFF_BRANCHES.map((branch) => (
+                  <div key={branch.name} className="py-3.5">
+                    <div className="text-sm font-semibold text-white">{branch.name}</div>
+                    <p className="mt-1 text-xs leading-relaxed text-white/60">{branch.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h3 className="mb-5 text-xl font-semibold tracking-tight text-white">
+                Primary Server Ecosystem
+              </h3>
+              <div className="divide-y divide-white/10 border-y border-white/10">
+                {SERVER_ECOSYSTEM.map((srv) => (
+                  <div key={srv.name} className="py-3.5">
+                    <div className="text-sm font-semibold text-white">{srv.name}</div>
+                    <p className="mt-1 text-xs leading-relaxed text-white/60">{srv.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>

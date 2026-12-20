@@ -1,0 +1,792 @@
+{
+  "teams": [
+    {
+      "code": "Nu7",
+      "name": "MTF Nu-7 “Hammer Down”",
+      "ranks": [
+        {
+          "rank": "Recruit",
+          "note": null,
+          "price": 0,
+          "itemId": "Nu7_Recruit",
+          "displayName": "[Nu7] Recruit"
+        },
+        {
+          "rank": "Junior Operative",
+          "note": null,
+          "price": 4,
+          "itemId": "Nu7_Junior_Operative",
+          "displayName": "[Nu7] Junior Operative"
+        },
+        {
+          "rank": "Operative",
+          "note": null,
+          "price": 10,
+          "itemId": "Nu7_Operative",
+          "displayName": "[Nu7] Operative"
+        },
+        {
+          "rank": "Lance Operative",
+          "note": null,
+          "price": 20,
+          "itemId": "Nu7_Lance_Operative",
+          "displayName": "[Nu7] Lance Operative"
+        },
+        {
+          "rank": "Expert Operative",
+          "note": null,
+          "price": 50,
+          "itemId": "Nu7_Expert_Operative",
+          "displayName": "[Nu7] Expert Operative"
+        },
+        {
+          "rank": "Senior Operative",
+          "note": null,
+          "price": 80,
+          "itemId": "Nu7_Senior_Operative",
+          "displayName": "[Nu7] Senior Operative"
+        },
+        {
+          "rank": "Tactical Agent",
+          "note": null,
+          "price": 60,
+          "itemId": "Nu7_Tactical_Agent",
+          "displayName": "[Nu7] Tactical Agent"
+        },
+        {
+          "rank": "Assault Specialist",
+          "note": null,
+          "price": 40,
+          "itemId": "Nu7_Assault_Specialist",
+          "displayName": "[Nu7] Assault Specialist"
+        }
+      ]
+    },
+    {
+      "code": "B7",
+      "name": "MTF Beta-7 “Maz Hatters”",
+      "ranks": [
+        {
+          "rank": "Recruit",
+          "note": null,
+          "price": 0,
+          "itemId": "B7_Recruit",
+          "displayName": "[B7] Recruit"
+        },
+        {
+          "rank": "Junior Operative",
+          "note": null,
+          "price": 4,
+          "itemId": "B7_Junior_Operative",
+          "displayName": "[B7] Junior Operative"
+        },
+        {
+          "rank": "Operative",
+          "note": null,
+          "price": 10,
+          "itemId": "B7_Operative",
+          "displayName": "[B7] Operative"
+        },
+        {
+          "rank": "Lance Operative",
+          "note": null,
+          "price": 20,
+          "itemId": "B7_Lance_Operative",
+          "displayName": "[B7] Lance Operative"
+        },
+        {
+          "rank": "Expert Operative",
+          "note": null,
+          "price": 50,
+          "itemId": "B7_Expert_Operative",
+          "displayName": "[B7] Expert Operative"
+        },
+        {
+          "rank": "Senior Operative",
+          "note": null,
+          "price": 80,
+          "itemId": "B7_Senior_Operative",
+          "displayName": "[B7] Senior Operative"
+        },
+        {
+          "rank": "Tactical Agent",
+          "note": null,
+          "price": 60,
+          "itemId": "B7_Tactical_Agent",
+          "displayName": "[B7] Tactical Agent"
+        },
+        {
+          "rank": "Biohazard Specialist",
+          "note": null,
+          "price": 40,
+          "itemId": "B7_Biohazard_Specialist",
+          "displayName": "[B7] Biohazard Specialist"
+        }
+      ]
+    },
+    {
+      "code": "E11",
+      "name": "MTF Epsilon-11 “Nine-Tailed Fox”",
+      "ranks": [
+        {
+          "rank": "Recruit",
+          "note": null,
+          "price": 0,
+          "itemId": "E11_Recruit",
+          "displayName": "[E11] Recruit"
+        },
+        {
+          "rank": "Junior Operative",
+          "note": null,
+          "price": 4,
+          "itemId": "E11_Junior_Operative",
+          "displayName": "[E11] Junior Operative"
+        },
+        {
+          "rank": "Operative",
+          "note": null,
+          "price": 10,
+          "itemId": "E11_Operative",
+          "displayName": "[E11] Operative"
+        },
+        {
+          "rank": "Lance Operative",
+          "note": null,
+          "price": 20,
+          "itemId": "E11_Lance_Operative",
+          "displayName": "[E11] Lance Operative"
+        },
+        {
+          "rank": "Expert Operative",
+          "note": null,
+          "price": 50,
+          "itemId": "E11_Expert_Operative",
+          "displayName": "[E11] Expert Operative"
+        },
+        {
+          "rank": "Senior Operative",
+          "note": null,
+          "price": 80,
+          "itemId": "E11_Senior_Operative",
+          "displayName": "[E11] Senior Operative"
+        },
+        {
+          "rank": "Tactical Agent",
+          "note": null,
+          "price": 60,
+          "itemId": "E11_Tactical_Agent",
+          "displayName": "[E11] Tactical Agent"
+        },
+        {
+          "rank": "Containment Specialist",
+          "note": null,
+          "price": 40,
+          "itemId": "E11_Containment_Specialist",
+          "displayName": "[E11] Containment Specialist"
+        }
+      ]
+    },
+    {
+      "code": "A1",
+      "name": "MTF Alpha-1 “Red Right Hand”",
+      "ranks": [
+        {
+          "rank": "Recruit",
+          "note": null,
+          "price": 0,
+          "itemId": "A1_Recruit",
+          "displayName": "[A1] Recruit"
+        },
+        {
+          "rank": "Junior Operative",
+          "note": null,
+          "price": 4,
+          "itemId": "A1_Junior_Operative",
+          "displayName": "[A1] Junior Operative"
+        },
+        {
+          "rank": "Operative",
+          "note": null,
+          "price": 10,
+          "itemId": "A1_Operative",
+          "displayName": "[A1] Operative"
+        },
+        {
+          "rank": "Lance Operative",
+          "note": null,
+          "price": 20,
+          "itemId": "A1_Lance_Operative",
+          "displayName": "[A1] Lance Operative"
+        },
+        {
+          "rank": "Expert Operative",
+          "note": null,
+          "price": 50,
+          "itemId": "A1_Expert_Operative",
+          "displayName": "[A1] Expert Operative"
+        },
+        {
+          "rank": "Senior Operative",
+          "note": null,
+          "price": 80,
+          "itemId": "A1_Senior_Operative",
+          "displayName": "[A1] Senior Operative"
+        },
+        {
+          "rank": "Tactical Agent",
+          "note": null,
+          "price": 60,
+          "itemId": "A1_Tactical_Agent",
+          "displayName": "[A1] Tactical Agent"
+        },
+        {
+          "rank": "Protection Specialist",
+          "note": null,
+          "price": 40,
+          "itemId": "A1_Protection_Specialist",
+          "displayName": "[A1] Protection Specialist"
+        }
+      ]
+    },
+    {
+      "code": "ScD",
+      "name": "Scientific Department (ScD)",
+      "ranks": [
+        {
+          "rank": "Intern",
+          "note": null,
+          "price": 0,
+          "itemId": "ScD_Intern",
+          "displayName": "[ScD] Intern"
+        },
+        {
+          "rank": "Junior Researcher",
+          "note": null,
+          "price": 4,
+          "itemId": "ScD_Junior_Researcher",
+          "displayName": "[ScD] Junior Researcher"
+        },
+        {
+          "rank": "Researcher",
+          "note": null,
+          "price": 10,
+          "itemId": "ScD_Researcher",
+          "displayName": "[ScD] Researcher"
+        },
+        {
+          "rank": "Experienced Researcher",
+          "note": null,
+          "price": 20,
+          "itemId": "ScD_Experienced_Researcher",
+          "displayName": "[ScD] Experienced Researcher"
+        },
+        {
+          "rank": "Senior Researcher",
+          "note": null,
+          "price": 50,
+          "itemId": "ScD_Senior_Researcher",
+          "displayName": "[ScD] Senior Researcher"
+        },
+        {
+          "rank": "Seasoned Researcher",
+          "note": null,
+          "price": 80,
+          "itemId": "ScD_Seasoned_Researcher",
+          "displayName": "[ScD] Seasoned Researcher"
+        },
+        {
+          "rank": "Veteran Researcher",
+          "note": null,
+          "price": 60,
+          "itemId": "ScD_Veteran_Researcher",
+          "displayName": "[ScD] Veteran Researcher"
+        },
+        {
+          "rank": "Branch Specialist",
+          "note": "Thaumological / Biological / Chemical / Theological",
+          "price": 40,
+          "itemId": "ScD_Branch_Specialist",
+          "displayName": "[ScD] Branch Specialist"
+        }
+      ]
+    },
+    {
+      "code": "IA",
+      "name": "Intelligence Agency (IA)",
+      "ranks": [
+        {
+          "rank": "Inexperienced Investigator",
+          "note": null,
+          "price": 0,
+          "itemId": "IA_Inexperienced_Investigator",
+          "displayName": "[IA] Inexperienced Investigator"
+        },
+        {
+          "rank": "Junior Investigator",
+          "note": null,
+          "price": 4,
+          "itemId": "IA_Junior_Investigator",
+          "displayName": "[IA] Junior Investigator"
+        },
+        {
+          "rank": "Investigator",
+          "note": null,
+          "price": 10,
+          "itemId": "IA_Investigator",
+          "displayName": "[IA] Investigator"
+        },
+        {
+          "rank": "Experienced Investigator",
+          "note": null,
+          "price": 20,
+          "itemId": "IA_Experienced_Investigator",
+          "displayName": "[IA] Experienced Investigator"
+        },
+        {
+          "rank": "Senior Investigator",
+          "note": null,
+          "price": 50,
+          "itemId": "IA_Senior_Investigator",
+          "displayName": "[IA] Senior Investigator"
+        },
+        {
+          "rank": "Seasoned Investigator",
+          "note": null,
+          "price": 80,
+          "itemId": "IA_Seasoned_Investigator",
+          "displayName": "[IA] Seasoned Investigator"
+        },
+        {
+          "rank": "Veteran Investigator",
+          "note": null,
+          "price": 60,
+          "itemId": "IA_Veteran_Investigator",
+          "displayName": "[IA] Veteran Investigator"
+        },
+        {
+          "rank": "Specialist Investigator",
+          "note": null,
+          "price": 40,
+          "itemId": "IA_Specialist_Investigator",
+          "displayName": "[IA] Specialist Investigator"
+        }
+      ]
+    },
+    {
+      "code": "ISD",
+      "name": "Internal Security Department (ISD)",
+      "ranks": [
+        {
+          "rank": "Interning Agent",
+          "note": null,
+          "price": 0,
+          "itemId": "ISD_Interning_Agent",
+          "displayName": "[ISD] Interning Agent"
+        },
+        {
+          "rank": "Junior Agent",
+          "note": null,
+          "price": 4,
+          "itemId": "ISD_Junior_Agent",
+          "displayName": "[ISD] Junior Agent"
+        },
+        {
+          "rank": "Agent",
+          "note": null,
+          "price": 10,
+          "itemId": "ISD_Agent",
+          "displayName": "[ISD] Agent"
+        },
+        {
+          "rank": "Experienced Agent",
+          "note": null,
+          "price": 20,
+          "itemId": "ISD_Experienced_Agent",
+          "displayName": "[ISD] Experienced Agent"
+        },
+        {
+          "rank": "Senior Agent",
+          "note": null,
+          "price": 50,
+          "itemId": "ISD_Senior_Agent",
+          "displayName": "[ISD] Senior Agent"
+        },
+        {
+          "rank": "Seasoned Agent",
+          "note": null,
+          "price": 80,
+          "itemId": "ISD_Seasoned_Agent",
+          "displayName": "[ISD] Seasoned Agent"
+        },
+        {
+          "rank": "Veteran Agent",
+          "note": null,
+          "price": 60,
+          "itemId": "ISD_Veteran_Agent",
+          "displayName": "[ISD] Veteran Agent"
+        },
+        {
+          "rank": "Internal Specialist",
+          "note": null,
+          "price": 40,
+          "itemId": "ISD_Internal_Specialist",
+          "displayName": "[ISD] Internal Specialist"
+        }
+      ]
+    },
+    {
+      "code": "RRT",
+      "name": "Rapid Response Team (RRT)",
+      "ranks": [
+        {
+          "rank": "Team Member",
+          "note": null,
+          "price": 0,
+          "itemId": "RRT_Team_Member",
+          "displayName": "[RRT] Team Member"
+        },
+        {
+          "rank": "Junior Operator",
+          "note": null,
+          "price": 4,
+          "itemId": "RRT_Junior_Operator",
+          "displayName": "[RRT] Junior Operator"
+        },
+        {
+          "rank": "Operator",
+          "note": null,
+          "price": 10,
+          "itemId": "RRT_Operator",
+          "displayName": "[RRT] Operator"
+        },
+        {
+          "rank": "Experienced Operator",
+          "note": null,
+          "price": 20,
+          "itemId": "RRT_Experienced_Operator",
+          "displayName": "[RRT] Experienced Operator"
+        },
+        {
+          "rank": "Senior Operator",
+          "note": null,
+          "price": 50,
+          "itemId": "RRT_Senior_Operator",
+          "displayName": "[RRT] Senior Operator"
+        },
+        {
+          "rank": "Seasoned Operator",
+          "note": null,
+          "price": 80,
+          "itemId": "RRT_Seasoned_Operator",
+          "displayName": "[RRT] Seasoned Operator"
+        },
+        {
+          "rank": "Veteran Operator",
+          "note": null,
+          "price": 60,
+          "itemId": "RRT_Veteran_Operator",
+          "displayName": "[RRT] Veteran Operator"
+        },
+        {
+          "rank": "Response Specialist",
+          "note": null,
+          "price": 40,
+          "itemId": "RRT_Response_Specialist",
+          "displayName": "[RRT] Response Specialist"
+        }
+      ]
+    },
+    {
+      "code": "MD",
+      "name": "Medical Department (MD)",
+      "ranks": [
+        {
+          "rank": "Intern",
+          "note": null,
+          "price": 0,
+          "itemId": "MD_Intern",
+          "displayName": "[MD] Intern"
+        },
+        {
+          "rank": "Junior Physician",
+          "note": null,
+          "price": 4,
+          "itemId": "MD_Junior_Physician",
+          "displayName": "[MD] Junior Physician"
+        },
+        {
+          "rank": "Physician",
+          "note": null,
+          "price": 10,
+          "itemId": "MD_Physician",
+          "displayName": "[MD] Physician"
+        },
+        {
+          "rank": "Experienced Physician",
+          "note": null,
+          "price": 20,
+          "itemId": "MD_Experienced_Physician",
+          "displayName": "[MD] Experienced Physician"
+        },
+        {
+          "rank": "Senior Physician",
+          "note": null,
+          "price": 50,
+          "itemId": "MD_Senior_Physician",
+          "displayName": "[MD] Senior Physician"
+        },
+        {
+          "rank": "Seasoned Physician",
+          "note": null,
+          "price": 80,
+          "itemId": "MD_Seasoned_Physician",
+          "displayName": "[MD] Seasoned Physician"
+        },
+        {
+          "rank": "Veteran Physician",
+          "note": null,
+          "price": 60,
+          "itemId": "MD_Veteran_Physician",
+          "displayName": "[MD] Veteran Physician"
+        },
+        {
+          "rank": "(Branch) Specialist",
+          "note": "Immunological / Psychological / Physiotherapy / Radiology / Infectious Disease",
+          "price": 40,
+          "itemId": "MD_Branch_Specialist",
+          "displayName": "[MD] (Branch) Specialist"
+        }
+      ]
+    },
+    {
+      "code": "AD",
+      "name": "Administrative Department (AD)",
+      "ranks": [
+        {
+          "rank": "Advisors",
+          "note": null,
+          "price": 0,
+          "itemId": "AD_Advisors",
+          "displayName": "[AD] Advisors"
+        },
+        {
+          "rank": "Junior Personnel",
+          "note": null,
+          "price": 4,
+          "itemId": "AD_Junior_Personnel",
+          "displayName": "[AD] Junior Personnel"
+        },
+        {
+          "rank": "Trained Personnel",
+          "note": null,
+          "price": 10,
+          "itemId": "AD_Trained_Personnel",
+          "displayName": "[AD] Trained Personnel"
+        },
+        {
+          "rank": "Experienced Personnel",
+          "note": null,
+          "price": 20,
+          "itemId": "AD_Experienced_Personnel",
+          "displayName": "[AD] Experienced Personnel"
+        },
+        {
+          "rank": "Senior Personnel",
+          "note": null,
+          "price": 50,
+          "itemId": "AD_Senior_Personnel",
+          "displayName": "[AD] Senior Personnel"
+        },
+        {
+          "rank": "Seasoned Personnel",
+          "note": null,
+          "price": 80,
+          "itemId": "AD_Seasoned_Personnel",
+          "displayName": "[AD] Seasoned Personnel"
+        },
+        {
+          "rank": "Veteran Personnel",
+          "note": null,
+          "price": 60,
+          "itemId": "AD_Veteran_Personnel",
+          "displayName": "[AD] Veteran Personnel"
+        },
+        {
+          "rank": "(Branch) Specialist",
+          "note": "Financial / Human Resources / Logistics",
+          "price": 40,
+          "itemId": "AD_Branch_Specialist",
+          "displayName": "[AD] (Branch) Specialist"
+        }
+      ]
+    },
+    {
+      "code": "MCA",
+      "name": "Maintenance Crew Alpha (MCA)",
+      "ranks": [
+        {
+          "rank": "Repairman",
+          "note": null,
+          "price": 0,
+          "itemId": "MCA_Repairman",
+          "displayName": "[MCA] Repairman"
+        },
+        {
+          "rank": "Junior Technician",
+          "note": null,
+          "price": 4,
+          "itemId": "MCA_Junior_Technician",
+          "displayName": "[MCA] Junior Technician"
+        },
+        {
+          "rank": "Technician",
+          "note": null,
+          "price": 10,
+          "itemId": "MCA_Technician",
+          "displayName": "[MCA] Technician"
+        },
+        {
+          "rank": "Experienced Technician",
+          "note": null,
+          "price": 20,
+          "itemId": "MCA_Experienced_Technician",
+          "displayName": "[MCA] Experienced Technician"
+        },
+        {
+          "rank": "Senior Technician",
+          "note": null,
+          "price": 50,
+          "itemId": "MCA_Senior_Technician",
+          "displayName": "[MCA] Senior Technician"
+        },
+        {
+          "rank": "Seasoned Technician",
+          "note": null,
+          "price": 80,
+          "itemId": "MCA_Seasoned_Technician",
+          "displayName": "[MCA] Seasoned Technician"
+        },
+        {
+          "rank": "Veteran Technician",
+          "note": null,
+          "price": 60,
+          "itemId": "MCA_Veteran_Technician",
+          "displayName": "[MCA] Veteran Technician"
+        },
+        {
+          "rank": "(Branch) Engineer",
+          "note": "Mechanical / Hydrodynamic / Electrical / (None)",
+          "price": 40,
+          "itemId": "MCA_Branch_Engineer",
+          "displayName": "[MCA] (Branch) Engineer"
+        }
+      ]
+    },
+    {
+      "code": "SD",
+      "name": "Security Department (SD)",
+      "ranks": [
+        {
+          "rank": "Cadet",
+          "note": null,
+          "price": 0,
+          "itemId": "SD_Cadet",
+          "displayName": "[SD] Cadet"
+        },
+        {
+          "rank": "Junior Guard",
+          "note": null,
+          "price": 4,
+          "itemId": "SD_Junior_Guard",
+          "displayName": "[SD] Junior Guard"
+        },
+        {
+          "rank": "Guard",
+          "note": null,
+          "price": 10,
+          "itemId": "SD_Guard",
+          "displayName": "[SD] Guard"
+        },
+        {
+          "rank": "Experienced Guard",
+          "note": null,
+          "price": 20,
+          "itemId": "SD_Experienced_Guard",
+          "displayName": "[SD] Experienced Guard"
+        },
+        {
+          "rank": "Senior Guard",
+          "note": null,
+          "price": 50,
+          "itemId": "SD_Senior_Guard",
+          "displayName": "[SD] Senior Guard"
+        },
+        {
+          "rank": "Seasoned Guard",
+          "note": null,
+          "price": 80,
+          "itemId": "SD_Seasoned_Guard",
+          "displayName": "[SD] Seasoned Guard"
+        },
+        {
+          "rank": "Veteran Guard",
+          "note": null,
+          "price": 60,
+          "itemId": "SD_Veteran_Guard",
+          "displayName": "[SD] Veteran Guard"
+        },
+        {
+          "rank": "Security Specialist",
+          "note": null,
+          "price": 40,
+          "itemId": "SD_Security_Specialist",
+          "displayName": "[SD] Security Specialist"
+        }
+      ]
+    }
+  ],
+  "teamCoordinator": {
+    "rank": "Team Coordinator",
+    "prefix": "TC",
+    "price": 30,
+    "itemId": "TC_Team_Coordinator",
+    "displayName": "[TC] Team Coordinator"
+  },
+  "items": [
+    {
+      "name": "Medkit",
+      "price": 10,
+      "itemId": "Medkit"
+    },
+    {
+      "name": "Tablet",
+      "price": 10,
+      "itemId": "Tablet"
+    },
+    {
+      "name": "EMF Reader",
+      "price": 6,
+      "itemId": "EMF Reader"
+    },
+    {
+      "name": "Power Core",
+      "price": 6,
+      "itemId": "Power Core"
+    },
+    {
+      "name": "Scanner",
+      "price": 6,
+      "itemId": "Scanner"
+    },
+    {
+      "name": "Vial",
+      "price": 6,
+      "itemId": "Vial"
+    },
+    {
+      "name": "Crowbar",
+      "price": 5,
+      "itemId": "Crowbar"
+    }
+  ]
+}

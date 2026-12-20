@@ -348,6 +348,33 @@ const ROUTES = [
     favicon: '/images/tsh-logo.png',
     color: '#050d08',
   },
+  {
+    route: 'oc-guide',
+    title: 'Hitchhiker’s Guide to OCs · Site-416',
+    description:
+      'Official Site-416 Original Character creation guide covering submission rules, morph and permscale balance, SCiPnet formatting, writing 101, and glossary.',
+    og: 'og-home.jpg',
+    favicon: '/images/ec-official-seal.png',
+    color: '#08090c',
+  },
+  {
+    route: 'sid',
+    title: 'Site Directorate (SiD) · Site-416',
+    description:
+      'Official Site-416 Site Directorate and Election Bylaws covering the Site Director, Cabinet Members, Direct Staff, Impeachment Hearings, Line of Succession, and Glossary.',
+    og: 'og-home.jpg',
+    favicon: '/images/ec-official-seal.png',
+    color: '#060a13',
+  },
+  {
+    route: 'pa',
+    title: 'Public Teams & Roleplay Credits · Site-416',
+    description:
+      'Public Affairs Roleplay Credits guide, cumulative public team ranks across 12 teams, Team Coordinator rules, and one-off in-game item store.',
+    og: 'og-home.jpg',
+    favicon: '/images/ec-official-seal.png',
+    color: '#08090c',
+  },
 ];
 
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
