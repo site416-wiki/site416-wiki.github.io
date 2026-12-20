@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useCms } from './CmsProvider';
 
 interface Flake {
   x: number;
@@ -25,9 +26,13 @@ interface BurstParticle {
  * of the viewport; scrolling shakes off the accumulated snow in physics-driven puffs.
  */
 export function ChristmasSnow() {
+  const { editMode, activeRoute } = useCms();
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
+  const disabled = editMode || activeRoute === '/admin';
+
   useEffect(() => {
+    if (disabled) return;
     // Active during the winter holiday season (Dec 1 - Jan 24); automatically turns off on Jan 25
     const now = new Date();
     const month = now.getMonth(); // 0 = Jan, 11 = Dec
@@ -70,15 +75,15 @@ export function ChristmasSnow() {
     };
     resize();
 
-    const flakeCount = Math.min(72, Math.max(36, Math.floor(width / 22)));
+    const flakeCount = Math.min(60, Math.max(30, Math.floor(width / 26)));
     const flakes: Flake[] = Array.from({ length: flakeCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: 1.1 + Math.random() * 2.1,
-      vy: 0.45 + Math.random() * 0.95,
-      vx: (Math.random() - 0.5) * 0.35,
+      r: 1.1 + Math.random() * 2.0,
+      vy: 0.32 + Math.random() * 0.62,
+      vx: (Math.random() - 0.5) * 0.3,
       phase: Math.random() * Math.PI * 2,
-      alpha: 0.45 + Math.random() * 0.5,
+      alpha: 0.42 + Math.random() * 0.48,
     }));
 
     const bursts: BurstParticle[] = [];
@@ -147,7 +152,7 @@ export function ChristmasSnow() {
         const colIdx = Math.max(0, Math.min(cols - 1, Math.round(f.x / COL_STEP)));
         const groundY = height - pile[colIdx];
         if (f.y >= groundY) {
-          depositSnow(f.x, f.r * 0.12);
+          depositSnow(f.x, f.r * 0.065);
           f.y = -6 - Math.random() * 20;
           f.x = Math.random() * width;
         }
@@ -213,7 +218,9 @@ export function ChristmasSnow() {
       window.removeEventListener('resize', resize);
       window.removeEventListener('scroll', onScroll);
     };
-  }, []);
+  }, [disabled]);
+
+  if (disabled) return null;
 
   return (
     <canvas

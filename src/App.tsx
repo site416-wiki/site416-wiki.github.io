@@ -45,6 +45,7 @@ import HomePage from './pages/HomePage';
 import { DiagonalTransitionProvider, usePageFlip } from './components/DiagonalTransition';
 import { CmsProvider } from './components/CmsProvider';
 import { CmsPageLayer } from './components/CmsPageLayer';
+import { ChristmasSnow } from './components/ChristmasSnow';
 import { CORE_DEPARTMENTS } from './components/DepartmentsDropdown';
 
 function highlightMatch(text: string, query: string) {
@@ -851,6 +852,7 @@ export function App() {
   return (
     <BrowserRouter>
       <CmsProvider>
+        <ChristmasSnow />
         <DiagonalTransitionProvider>
           <CmsPageLayer>
             <Routes>

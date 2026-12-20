@@ -3,7 +3,6 @@ import { ArrowRight, ChevronDown, ChevronRight, ExternalLink, Search } from 'luc
 import { usePageFlip } from '../components/DiagonalTransition';
 import { CORE_DEPARTMENTS } from '../components/DepartmentsDropdown';
 import { SubfactionsMenu } from '../components/SubfactionsMenu';
-import { ChristmasSnow } from '../components/ChristmasSnow';
 import mopData from '../data/manual-of-operations.json';
 
 interface MopSubsection {
@@ -392,7 +391,6 @@ export default function HomePage() {
       id="top"
       className="min-h-screen bg-[#08090c] text-white antialiased selection:bg-white/20 selection:text-white"
     >
-      <ChristmasSnow />
       {/* =================================================================
           HERO: FULL-BLEED SITE-416 FACILITY SHOWCASE
       ================================================================== */}
