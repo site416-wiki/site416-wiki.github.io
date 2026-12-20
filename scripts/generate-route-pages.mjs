@@ -312,7 +312,7 @@ function escapeHtml(str) {
 }
 
 for (const item of ROUTES) {
-  const fullUrl = `${BASE_URL}/${item.route}`;
+  const fullUrl = `${BASE_URL}/${item.route}/`;
   const imageUrl = `${DYNAMIC_OG_BASE}?route=/${item.route}`;
   const t = escapeHtml(item.title);
   const d = escapeHtml(item.description);
@@ -320,6 +320,7 @@ for (const item of ROUTES) {
   let html = template
     .replace(/<meta name="theme-color" content="[^"]*"\s*\/>/, `<meta name="theme-color" content="${item.color}" />`)
     .replace(/<link rel="icon" type="image\/png" href="[^"]*"\s*\/>/, `<link rel="icon" type="image/png" href="${item.favicon}" />`)
+    .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${fullUrl}" />`)
     .replace(/<title>[^<]*<\/title>/, `<title>${t}</title>`)
     .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/>/s, `<meta name="description" content="${d}" />`)
     .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${t}" />`)
@@ -342,7 +343,7 @@ fs.writeFileSync(path.join(DIST, '404.html'), template, 'utf8');
 const today = new Date().toISOString().split('T')[0];
 const sitemapUrls = [
   `${BASE_URL}/`,
-  ...ROUTES.map((r) => `${BASE_URL}/${r.route}`),
+  ...ROUTES.map((r) => `${BASE_URL}/${r.route}/`),
 ];
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
