@@ -134,7 +134,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
         setUser(null);
         setPermission(null);
         setEditModeState(false);
-        if (window.location.pathname === '/admin') {
+        if (window.location.pathname.replace(/\/+$/, '') === '/admin') {
           window.location.replace('/');
         }
         return;

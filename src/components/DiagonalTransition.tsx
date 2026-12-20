@@ -54,7 +54,12 @@ export function DiagonalTransitionProvider({ children }: { children: ReactNode }
 
   const flipTo = useCallback(
     (to: string) => {
-      if (to === location.pathname + location.hash || phase !== 'idle') return;
+      const norm = (p: string) => {
+        const [pathPart, hashPart] = p.split('#');
+        const cleanPath = pathPart.length > 1 ? pathPart.replace(/\/+$/, '') : pathPart || '/';
+        return hashPart ? `${cleanPath}#${hashPart}` : cleanPath;
+      };
+      if (norm(to) === norm(location.pathname + location.hash) || phase !== 'idle') return;
 
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduced) {

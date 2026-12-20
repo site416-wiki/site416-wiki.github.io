@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, ChevronDown, ChevronRight, ExternalLink, Search } from 'lucide-react';
 import coeData from './data/coe-structured.json';
 import FadSubpage from './pages/FadSubpage';
@@ -848,9 +848,24 @@ function EthicsCommitteeHome() {
   );
 }
 
+function TrailingSlashNormalizer() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (location.pathname.length > 1 && location.pathname.endsWith('/')) {
+      const cleanPath = location.pathname.replace(/\/+$/, '') || '/';
+      navigate(`${cleanPath}${location.search}${location.hash}`, { replace: true });
+    }
+  }, [location.pathname, location.search, location.hash, navigate]);
+
+  return null;
+}
+
 export function App() {
   return (
     <BrowserRouter>
+      <TrailingSlashNormalizer />
       <CmsProvider>
         <ChristmasSnow />
         <DiagonalTransitionProvider>

@@ -12,7 +12,8 @@ export default function DynamicCmsPage() {
   const { flipTo } = usePageFlip();
   const { pagesByRoute } = useCms();
 
-  const page = pagesByRoute[location.pathname];
+  const cleanPath = (location.pathname || '/').replace(/\/+$/, '') || '/';
+  const page = pagesByRoute[cleanPath];
 
   useEffect(() => {
     if (page?.title) {
