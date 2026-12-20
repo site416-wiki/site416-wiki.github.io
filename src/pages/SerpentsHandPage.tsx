@@ -375,21 +375,22 @@ export default function SerpentsHandPage() {
           SECTION 4: JOIN FOOTER
       ================================================================== */}
       <footer id="join" className="border-t border-emerald-400/20 bg-[#050d08] py-20">
-        <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-8 px-6 sm:px-12 md:flex-row md:items-center">
+        <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-8 px-6 sm:px-12 lg:flex-row lg:items-center">
           <div className="flex items-center gap-4">
             <img
               src="/images/tsh-logo.png"
               alt="The Serpent's Hand Emblem"
               width={56}
               height={56}
-              className="h-14 w-14 object-contain"
+              className="h-14 w-14 shrink-0 object-contain"
             />
             <div>
               <h2
-                className="text-3xl font-bold text-white sm:text-4xl"
+                className="text-2xl font-bold text-white sm:text-3xl"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
-                Join the Hand; <span className="italic text-emerald-400">Earn the Serpent’s Wisdom</span>
+                Join the Hand;{' '}
+                <span className="italic text-emerald-400">Earn the Serpent’s Wisdom</span>
               </h2>
               <p className="mt-1 text-sm text-[#d7e8dc]/70">
                 Submit an entry application or enter the Serpent’s Hand Discord sanctuary.
@@ -397,24 +398,24 @@ export default function SerpentsHandPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex shrink-0 flex-wrap items-center gap-3 sm:flex-nowrap">
             <a
               href="https://docs.google.com/forms/d/e/1FAIpQLSdtTDJAGVHy-1zXENjBlXfHtRW0cgveppgHEdCW7cDLpyB3Sg/viewform?usp=sharing&ouid=117912704164461294355"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-6 py-3 text-sm font-semibold text-[#050d08] transition hover:bg-emerald-300"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-emerald-400 px-6 py-3 text-sm font-semibold text-[#050d08] transition hover:bg-emerald-300"
             >
               <span>Entry Application</span>
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </a>
             <a
               href="https://discord.gg/ZcHnAt2dyU"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-emerald-400/45 bg-[#08170e] px-6 py-3 text-sm font-semibold text-emerald-200 transition hover:border-emerald-300 hover:bg-emerald-950/70"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-emerald-400/45 bg-[#08170e] px-6 py-3 text-sm font-semibold text-emerald-200 transition hover:border-emerald-300 hover:bg-emerald-950/70"
             >
               <span>Serpent’s Hand Discord</span>
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </a>
           </div>
         </div>

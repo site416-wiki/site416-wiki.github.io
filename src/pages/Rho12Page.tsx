@@ -245,7 +245,9 @@ export default function Rho12Page() {
     syncBar();
     window.addEventListener('resize', syncBar);
     return () => window.removeEventListener('resize', syncBar);
-  }, [activeTab]);
+    // Only sync on mount & resize so selectTab controls the stretch-then-retract animation
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const tabOrder: ArchiveTab[] = ['dissaray', 'ranks', 'relations', 'patrons', 'resources'];
   const selectTab = (next: ArchiveTab) => {
@@ -260,13 +262,13 @@ export default function Rho12Page() {
         prevBtn.offsetLeft + prevBtn.offsetWidth,
         nextBtn.offsetLeft + nextBtn.offsetWidth
       );
-      // Step 1: extend across to target tab
+      // Step 1: extend across to span both old and new tabs
       setInkBar({ left: startLeft, width: endRight - startLeft });
       setActiveTab(next);
       // Step 2: retract cleanly into target tab
       inkTimerRef.current = window.setTimeout(() => {
         setInkBar({ left: nextBtn.offsetLeft, width: nextBtn.offsetWidth });
-      }, 150);
+      }, 210);
     } else {
       setActiveTab(next);
     }
@@ -378,9 +380,9 @@ export default function Rho12Page() {
               >
                 RHO-12 · ITTOQQORTOORMIIT, GREENLAND · EST. 1972
               </div>
-              <h1 className="text-[clamp(56px,9.5vw,132px)] leading-[0.9] font-black tracking-[-0.04em] uppercase">
-                <span className="text-[#f3f4f6]">THE </span>
-                <span className="text-[#dfc05b]">GRACE</span>
+              <h1 className="text-[clamp(56px,9.5vw,132px)] leading-[0.88] font-black uppercase">
+                <span className="tracking-[-0.10em] text-[#f3f4f6]">THE</span>{' '}
+                <span className="tracking-[-0.04em] text-[#dfc05b]">GRACE</span>
               </h1>
               <p className="mt-4 max-w-xl text-sm font-medium tracking-[0.06em] text-white/75 uppercase">
                 Global Redemption Association and Control Enforcement
@@ -603,9 +605,9 @@ export default function Rho12Page() {
         <div className="mx-auto max-w-[1280px] px-6 sm:px-12">
           <div className="mb-10 flex flex-col justify-between gap-4 border-b border-white/12 pb-8 md:flex-row md:items-end">
             <div>
-              <h2 className="text-4xl font-black tracking-[-0.03em] text-white uppercase sm:text-5xl">
-                <span className="text-[#f3f4f6]">THE </span>
-                <span className="text-[#dfc05b]">ARCHIVE</span>
+              <h2 className="text-4xl font-black text-white uppercase sm:text-5xl">
+                <span className="tracking-[-0.10em] text-[#f3f4f6]">THE</span>{' '}
+                <span className="tracking-[-0.03em] text-[#dfc05b]">ARCHIVE</span>
               </h2>
             </div>
 
@@ -667,7 +669,7 @@ export default function Rho12Page() {
             })}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 h-[2px] bg-[#dfc05b] transition-all duration-200 ease-out"
+              className="pointer-events-none absolute bottom-0 h-[2px] bg-[#dfc05b] transition-all duration-200 ease-in-out"
               style={{ left: inkBar.left, width: inkBar.width }}
             />
           </div>
@@ -844,14 +846,20 @@ export default function Rho12Page() {
                       {sec.items.map(([name, qty, price]) => (
                         <div
                           key={name}
-                          className="flex items-baseline justify-between gap-2 py-2.5 text-xs"
+                          className="grid grid-cols-[1fr_54px_124px] items-baseline gap-2 py-2.5 text-xs"
                         >
                           <span className="font-medium text-white">{name}</span>
                           <span
-                            className="shrink-0 text-white/55 tabular-nums"
+                            className="text-right text-white/55 tabular-nums"
                             style={{ fontFamily: "'JetBrains Mono', monospace" }}
                           >
-                            {qty} · <strong className="text-[#dfc05b]">{price}</strong>
+                            {qty}
+                          </span>
+                          <span
+                            className="text-right font-semibold text-[#dfc05b] tabular-nums"
+                            style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                          >
+                            {price}
                           </span>
                         </div>
                       ))}
