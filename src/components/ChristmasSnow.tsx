@@ -28,6 +28,13 @@ export function ChristmasSnow() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    // Active during the winter holiday season (Dec 1 - Jan 24); automatically turns off on Jan 25
+    const now = new Date();
+    const month = now.getMonth(); // 0 = Jan, 11 = Dec
+    const day = now.getDate();
+    const isSnowSeason = month === 11 || (month === 0 && day < 25);
+    if (!isSnowSeason) return;
+
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
 
@@ -63,7 +70,7 @@ export function ChristmasSnow() {
     };
     resize();
 
-    const flakeCount = Math.min(95, Math.max(45, Math.floor(width / 16)));
+    const flakeCount = Math.min(72, Math.max(36, Math.floor(width / 22)));
     const flakes: Flake[] = Array.from({ length: flakeCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
@@ -140,7 +147,7 @@ export function ChristmasSnow() {
         const colIdx = Math.max(0, Math.min(cols - 1, Math.round(f.x / COL_STEP)));
         const groundY = height - pile[colIdx];
         if (f.y >= groundY) {
-          depositSnow(f.x, f.r * 0.28);
+          depositSnow(f.x, f.r * 0.12);
           f.y = -6 - Math.random() * 20;
           f.x = Math.random() * width;
         }

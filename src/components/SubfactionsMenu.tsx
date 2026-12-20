@@ -184,7 +184,11 @@ export function SubfactionsMenu({ currentPath, onOpen }: SubfactionsMenuProps) {
       {open ? (
         <div
           className={`absolute top-full left-1/2 mt-2.5 -translate-x-1/2 rounded-2xl border border-white/15 bg-[#0f1014]/95 p-2.5 shadow-2xl backdrop-blur-xl ${
-            allItems.length > 6 ? 'grid w-[490px] max-w-[92vw] grid-cols-2 gap-1' : 'w-64'
+            allItems.length > 10
+              ? 'grid w-[700px] max-w-[94vw] grid-cols-2 gap-1 sm:grid-cols-3'
+              : allItems.length > 6
+                ? 'grid w-[490px] max-w-[92vw] grid-cols-2 gap-1'
+                : 'w-64'
           }`}
         >
           {allItems.map((item) => {
