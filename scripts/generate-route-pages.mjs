@@ -303,6 +303,51 @@ const ROUTES = [
     favicon: '/images/sota-logo.png',
     color: '#080706',
   },
+  {
+    route: 'subfactions/cotsk',
+    title: 'Children of the Scarlet King · Site-416',
+    description:
+      'Seven seals, Seven rings, Seven thrones for the Scarlet King. GoI-586 Threat Level Black: The Camopi Church across Children of Khahrahk, Camopi Knights, and Kueše-Tai-Daošre.',
+    og: 'og-cotsk.jpg',
+    favicon: '/images/cotsk-logo.png',
+    color: '#060203',
+  },
+  {
+    route: 'subfactions/ordo-divinus',
+    title: 'Ordo Divinus · Site-416',
+    description:
+      'Weakness is a choice. Secure your place in the new world. Ancient transhuman collective across Order of Death, Legio Gladii, Fulgur Praefects, and Liber Primus.',
+    og: 'og-ordo-divinus.jpg',
+    favicon: '/images/ordo-logo.png',
+    color: '#07070b',
+  },
+  {
+    route: 'subfactions/gru-p',
+    title: 'GRU Division “P” · Site-416',
+    description:
+      'Where others see threats to be contained, we see weapons to be controlled. Division Psychotronics and GRU-S Spetsnaz operations on Site-416.',
+    og: 'og-grup.jpg',
+    favicon: '/images/grup-logo.png',
+    color: '#0b0d0a',
+  },
+  {
+    route: 'subfactions/rho-12',
+    title: 'Rho-12 “The Grace” · Site-416',
+    description:
+      'We don’t make exceptions. Global Redemption Association and Control Enforcement across Vanguard, Farwatch, Special Forces, and Operation DISSARAY.',
+    og: 'og-rho12.jpg',
+    favicon: '/images/rho12-logo.png',
+    color: '#0c0d10',
+  },
+  {
+    route: 'subfactions/serpents-hand',
+    title: 'The Serpent’s Hand · Site-416',
+    description:
+      'The Garden is the Serpent’s place. Wanderers of the Library and Site-416 cell The Getula’s Venom opposing the 1868 Veil.',
+    og: 'og-tsh.jpg',
+    favicon: '/images/tsh-logo.png',
+    color: '#050d08',
+  },
 ];
 
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');

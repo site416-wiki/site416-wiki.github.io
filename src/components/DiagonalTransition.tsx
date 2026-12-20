@@ -92,6 +92,11 @@ export function DiagonalTransitionProvider({ children }: { children: ReactNode }
       const goingToGcf = to.includes('/subfactions/gcf');
       const goingToOwl = to.includes('/subfactions/owl');
       const goingToSota = to.includes('/subfactions/sota');
+      const goingToCotsk = to.includes('/subfactions/cotsk');
+      const goingToOrdo = to.includes('/subfactions/ordo-divinus');
+      const goingToGrup = to.includes('/subfactions/gru-p');
+      const goingToRho12 = to.includes('/subfactions/rho-12');
+      const goingToTsh = to.includes('/subfactions/serpents-hand');
       setDirection(
         goingToFad ||
           goingToIca ||
@@ -119,24 +124,29 @@ export function DiagonalTransitionProvider({ children }: { children: ReactNode }
           goingToRoss ||
           goingToGcf ||
           goingToOwl ||
-          goingToSota
+          goingToSota ||
+          goingToCotsk ||
+          goingToOrdo ||
+          goingToGrup ||
+          goingToRho12 ||
+          goingToTsh
           ? 'forward'
           : 'reverse'
       );
       setAccentTone(
         goingToFad || goingToVirux
           ? 'teal'
-          : goingToIca || goingToAngus || goingToAwcy
+          : goingToIca || goingToAngus || goingToAwcy || goingToCotsk || goingToGrup
             ? 'crimson'
             : goingToTsb
               ? 'blue'
               : goingToTpr
                 ? 'white'
-                : goingToCdrp || goingToMp || goingToL88 || goingToEt || goingToAmbrose || goingToRoss
+                : goingToCdrp || goingToMp || goingToL88 || goingToEt || goingToAmbrose || goingToRoss || goingToRho12
                   ? 'amber'
-              : goingToDri || goingToGcf
+              : goingToDri || goingToGcf || goingToTsh
                 ? 'emerald'
-                : goingToAmi || goingToIota4 || goingToAsc
+                : goingToAmi || goingToIota4 || goingToAsc || goingToOrdo
                   ? 'violet'
                   : goingToIpb
                     ? 'vermilion'

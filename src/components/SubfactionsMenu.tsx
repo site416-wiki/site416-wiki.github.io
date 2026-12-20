@@ -36,6 +36,12 @@ export const SUBFACTIONS: SubfactionNavItem[] = [
     colorClass: 'text-red-400 hover:text-red-300',
   },
   {
+    path: '/subfactions/cotsk',
+    label: 'Children of the Scarlet King',
+    logo: '/images/cotsk-logo.png',
+    colorClass: 'text-red-400 hover:text-red-300',
+  },
+  {
     path: '/subfactions/conas',
     label: 'CONAS',
     logo: '/images/conas-logo.png',
@@ -60,6 +66,12 @@ export const SUBFACTIONS: SubfactionNavItem[] = [
     colorClass: 'text-emerald-300 hover:text-emerald-200',
   },
   {
+    path: '/subfactions/gru-p',
+    label: 'GRU Division “P”',
+    logo: '/images/grup-logo.png',
+    colorClass: 'text-amber-300 hover:text-amber-200',
+  },
+  {
     path: '/subfactions/iota-4',
     label: 'Iota-4 “Veilrunners”',
     logo: '/images/iota4-logo.png',
@@ -72,10 +84,28 @@ export const SUBFACTIONS: SubfactionNavItem[] = [
     colorClass: 'text-zinc-200 hover:text-white',
   },
   {
+    path: '/subfactions/ordo-divinus',
+    label: 'Ordo Divinus',
+    logo: '/images/ordo-logo.png',
+    colorClass: 'text-purple-300 hover:text-purple-200',
+  },
+  {
+    path: '/subfactions/rho-12',
+    label: 'Rho-12 “The Grace”',
+    logo: '/images/rho12-logo.png',
+    colorClass: 'text-amber-300 hover:text-amber-200',
+  },
+  {
     path: '/subfactions/ross',
     label: 'Ross & Co.',
     logo: '/images/ross-logo.png',
     colorClass: 'text-amber-200 hover:text-amber-100',
+  },
+  {
+    path: '/subfactions/serpents-hand',
+    label: 'The Serpent’s Hand',
+    logo: '/images/tsh-logo.png',
+    colorClass: 'text-emerald-300 hover:text-emerald-200',
   },
   {
     path: '/subfactions/sota',

@@ -6,6 +6,8 @@ import { usePageFlip } from '../components/DiagonalTransition';
 
 const NOTCH_CLIP =
   'polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px)';
+const NOTCH_INNER_CLIP =
+  'polygon(9.5px 0, calc(100% - 9.5px) 0, 100% 9.5px, 100% calc(100% - 9.5px), calc(100% - 9.5px) 100%, 9.5px 100%, 0 calc(100% - 9.5px), 0 9.5px)';
 
 const CHRONICLE_TABS = [
   {
@@ -298,10 +300,15 @@ export default function SotaPage() {
                 target="_blank"
                 rel="noreferrer"
                 style={{ clipPath: NOTCH_CLIP }}
-                className="inline-flex items-center gap-2 bg-[#16120e]/90 px-7 py-3 text-xs font-semibold tracking-[0.18em] text-[#f0d8b2] uppercase ring-1 ring-[#d97c2b]/50 ring-inset transition hover:bg-[#221a13] hover:text-white"
+                className="group inline-flex bg-[#d97c2b]/60 p-[1px] transition hover:bg-[#ea9242]"
               >
-                Valhöll Bíðr
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <span
+                  style={{ clipPath: NOTCH_INNER_CLIP }}
+                  className="inline-flex items-center gap-2 bg-[#16120e] px-7 py-3 text-xs font-semibold tracking-[0.18em] text-[#f0d8b2] uppercase transition group-hover:bg-[#221a13] group-hover:text-white"
+                >
+                  Valhöll Bíðr
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
               </a>
             </div>
           </div>

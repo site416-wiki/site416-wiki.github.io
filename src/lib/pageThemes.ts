@@ -322,6 +322,11 @@ const ROUTE_THEME_MAP: Record<string, string> = {
   '/subfactions/gcf': 'emerald',
   '/subfactions/owl': 'obsidian',
   '/subfactions/sota': 'nordic',
+  '/subfactions/cotsk': 'crimson',
+  '/subfactions/ordo-divinus': 'violet',
+  '/subfactions/gru-p': 'crimson',
+  '/subfactions/rho-12': 'amber',
+  '/subfactions/serpents-hand': 'emerald',
 };
 
 export function getPageTheme(route: string, overridePreset?: string | null): PageThemeProfile {

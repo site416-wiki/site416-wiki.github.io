@@ -34,6 +34,11 @@ import RossPage from './pages/RossPage';
 import GcfPage from './pages/GcfPage';
 import OwlPage from './pages/OwlPage';
 import SotaPage from './pages/SotaPage';
+import CotskPage from './pages/CotskPage';
+import OrdoDivinusPage from './pages/OrdoDivinusPage';
+import GrupPage from './pages/GrupPage';
+import Rho12Page from './pages/Rho12Page';
+import SerpentsHandPage from './pages/SerpentsHandPage';
 import AdminPage from './pages/AdminPage';
 import DynamicCmsPage from './pages/DynamicCmsPage';
 import HomePage from './pages/HomePage';
@@ -287,30 +292,37 @@ function EthicsCommitteeHome() {
               <div
                 className={
                   openMenu === 'departments'
-                    ? 'absolute top-full left-1/2 mt-2.5 grid w-[440px] -translate-x-1/2 grid-cols-2 gap-1 rounded-2xl border border-white/15 bg-[#12151b]/95 p-2.5 shadow-2xl backdrop-blur-xl'
+                    ? 'absolute top-full left-1/2 mt-2.5 grid w-[490px] max-w-[92vw] -translate-x-1/2 grid-cols-2 gap-1 rounded-2xl border border-white/15 bg-[#12151b]/95 p-2.5 shadow-2xl backdrop-blur-xl'
                     : 'absolute top-full left-24 mt-2.5 w-64 rounded-2xl border border-white/15 bg-[#12151b]/95 p-2 shadow-2xl backdrop-blur-xl'
                 }
               >
                 {openMenu === 'departments' ? (
                   <>
-                                                    {CORE_DEPARTMENTS.map((dept) => {
-                  const isActive = dept.path === '/ec';
-                  return (
-                    <button
-                      key={dept.path}
-                      type="button"
-                      onClick={() => {
-                        setOpenMenu(null);
-                        if (!isActive) flipTo(dept.path);
-                      }}
-                      className={`block w-full rounded-xl px-3 py-2 text-left text-xs transition-colors ${
-                        isActive ? dept.activeClass : dept.colorClass
-                      }`}
-                    >
-                      {dept.label}
-                    </button>
-                  );
-                })}
+                    {CORE_DEPARTMENTS.map((dept) => {
+                      const isActive = dept.path === '/ec';
+                      return (
+                        <button
+                          key={dept.path}
+                          type="button"
+                          onClick={() => {
+                            setOpenMenu(null);
+                            if (!isActive) flipTo(dept.path);
+                          }}
+                          className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs transition-colors ${
+                            isActive ? dept.activeClass : dept.colorClass
+                          }`}
+                        >
+                          <img
+                            src={dept.logo}
+                            alt=""
+                            width={20}
+                            height={20}
+                            className="h-5 w-5 shrink-0 rounded-sm object-contain"
+                          />
+                          <span className="truncate">{dept.label}</span>
+                        </button>
+                      );
+                    })}
                   </>
                 ) : (
                   <>
@@ -877,6 +889,11 @@ export function App() {
               <Route path="/subfactions/gcf" element={<GcfPage />} />
               <Route path="/subfactions/owl" element={<OwlPage />} />
               <Route path="/subfactions/sota" element={<SotaPage />} />
+              <Route path="/subfactions/cotsk" element={<CotskPage />} />
+              <Route path="/subfactions/ordo-divinus" element={<OrdoDivinusPage />} />
+              <Route path="/subfactions/gru-p" element={<GrupPage />} />
+              <Route path="/subfactions/rho-12" element={<Rho12Page />} />
+              <Route path="/subfactions/serpents-hand" element={<SerpentsHandPage />} />
               <Route path="*" element={<DynamicCmsPage />} />
             </Routes>
           </CmsPageLayer>
