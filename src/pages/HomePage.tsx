@@ -806,38 +806,46 @@ export default function HomePage() {
               </h2>
 
               <div className="divide-y divide-white/10 border-y border-white/10">
-                {group.items.map((dept) => (
-                  <button
-                    key={dept.path}
-                    type="button"
-                    onClick={() => flipTo(dept.path)}
-                    className="group grid w-full grid-cols-1 items-center gap-4 px-4 py-6 text-left transition-colors hover:bg-white/[0.03] focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none md:grid-cols-12 md:gap-8"
-                  >
-                    <div className="flex items-center gap-4 md:col-span-4">
-                      <img
-                        src={dept.logo}
-                        alt=""
-                        width={36}
-                        height={36}
-                        className="h-9 w-9 shrink-0 object-contain"
-                      />
-                      <span className={`text-lg font-semibold ${dept.accent} group-hover:text-white`}>
-                        {dept.name}
-                      </span>
-                    </div>
+                {group.items.map((dept) => {
+                  const href = `${dept.path.replace(/\/+$/, '')}/`;
+                  return (
+                    <a
+                      key={dept.path}
+                      href={href}
+                      onClick={(e) => {
+                        if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                          e.preventDefault();
+                          flipTo(dept.path);
+                        }
+                      }}
+                      className="group grid w-full grid-cols-1 items-center gap-4 px-4 py-6 text-left transition-colors hover:bg-white/[0.03] focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none md:grid-cols-12 md:gap-8"
+                    >
+                      <div className="flex items-center gap-4 md:col-span-4">
+                        <img
+                          src={dept.logo}
+                          alt=""
+                          width={36}
+                          height={36}
+                          className="h-9 w-9 shrink-0 object-contain"
+                        />
+                        <span className={`text-lg font-semibold ${dept.accent} group-hover:text-white`}>
+                          {dept.name}
+                        </span>
+                      </div>
 
-                    <p className="text-sm leading-relaxed text-white/65 md:col-span-7">
-                      {dept.summary}
-                    </p>
+                      <p className="text-sm leading-relaxed text-white/65 md:col-span-7">
+                        {dept.summary}
+                      </p>
 
-                    <div className="flex justify-end pr-1.5 md:col-span-1">
-                      <ArrowRight
-                        className="h-4 w-4 text-white/40 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-white"
-                        aria-hidden="true"
-                      />
-                    </div>
-                  </button>
-                ))}
+                      <div className="flex justify-end pr-1.5 md:col-span-1">
+                        <ArrowRight
+                          className="h-4 w-4 text-white/40 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-white"
+                          aria-hidden="true"
+                        />
+                      </div>
+                    </a>
+                  );
+                })}
               </div>
             </div>
           ))}
@@ -1019,25 +1027,34 @@ export default function HomePage() {
         </h2>
 
         <div className="grid grid-cols-1 gap-x-12 gap-y-2 md:grid-cols-2">
-          {QUICK_ARCHIVES.map((item) => (
-            <button
-              key={item.label}
-              type="button"
-              onClick={() => flipTo(item.path)}
-              className="group flex items-center justify-between gap-4 border-b border-white/10 px-3 py-5 text-left transition-colors hover:border-white/30 hover:bg-white/[0.02] focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
-            >
-              <div>
-                <div className="text-[15px] font-semibold text-white group-hover:text-white">
-                  {item.label}
+          {QUICK_ARCHIVES.map((item) => {
+            const [basePath, hashPart] = item.path.split('#');
+            const href = `${basePath.replace(/\/+$/, '')}/${hashPart ? `#${hashPart}` : ''}`;
+            return (
+              <a
+                key={item.label}
+                href={href}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    flipTo(item.path);
+                  }
+                }}
+                className="group flex items-center justify-between gap-4 border-b border-white/10 px-3 py-5 text-left transition-colors hover:border-white/30 hover:bg-white/[0.02] focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+              >
+                <div>
+                  <div className="text-[15px] font-semibold text-white group-hover:text-white">
+                    {item.label}
+                  </div>
+                  <div className="mt-0.5 text-xs text-white/50">{item.meta}</div>
                 </div>
-                <div className="mt-0.5 text-xs text-white/50">{item.meta}</div>
-              </div>
-              <ArrowRight
-                className="mr-1 h-4 w-4 shrink-0 text-white/35 transition-transform group-hover:translate-x-1 group-hover:text-white"
-                aria-hidden="true"
-              />
-            </button>
-          ))}
+                <ArrowRight
+                  className="mr-1 h-4 w-4 shrink-0 text-white/35 transition-transform group-hover:translate-x-1 group-hover:text-white"
+                  aria-hidden="true"
+                />
+              </a>
+            );
+          })}
         </div>
       </section>
 
