@@ -398,7 +398,10 @@ const homeJsonLd = JSON.stringify({
     'Site-416 Unofficial Wiki covering Foundation departments, Mobile Task Forces, Groups of Interest, Site Directorate Bylaws, OC Creation Guide, and Public Affairs.',
 });
 
-const homeStaticFallback = `<div id="root"><main style="max-width:960px;margin:0 auto;padding:48px 24px;font-family:sans-serif;color:#fff">
+const srOnlyStyle =
+  'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0';
+
+const homeStaticFallback = `<div id="root"><main style="${srOnlyStyle}">
       <h1>Site-416 Unofficial Wiki</h1>
       <p>Operations, departments, Groups of Interest, Site Directorate Bylaws, OC Creation Guide, and Public Affairs documentation for Site-416.</p>
       <nav aria-label="Site-416 Directory"><ul>
@@ -431,7 +434,7 @@ for (const item of ROUTES) {
     },
   });
 
-  const pageStaticFallback = `<div id="root"><main style="max-width:960px;margin:0 auto;padding:48px 24px;font-family:sans-serif;color:#fff">
+  const pageStaticFallback = `<div id="root"><main style="${srOnlyStyle}">
       <nav><a href="${BASE_URL}/">Site-416 Unofficial Wiki</a></nav>
       <h1>${t}</h1>
       <p>${d}</p>
