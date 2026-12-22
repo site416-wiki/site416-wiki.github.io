@@ -521,7 +521,7 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
         ensureGoogleFontLoaded(el.fontFamily);
       }
     });
-  }, [activeRoute, activePage, pagesReady, children]);
+  }, [activeRoute, activePage, pagesReady, editMode, isFmEditSession, children]);
 
   // Direct-on-canvas click handler for existing coded text & images
   useEffect(() => {

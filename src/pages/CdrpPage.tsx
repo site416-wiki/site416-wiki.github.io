@@ -54,6 +54,77 @@ function normalizeDesignation(raw: string): string {
   return trimmed;
 }
 
+const KNOWN_FACTIONS: Array<{ canonical: string; abbr: string; aliases: string[] }> = [
+  {
+    canonical: 'The Shark Biters',
+    abbr: 'TSB',
+    aliases: ['tsb', 'shark biters', 'the shark biters', 'sharkbiters', 'shark biter', 'sharks'],
+  },
+  {
+    canonical: 'The Black Bargain',
+    abbr: 'TBB',
+    aliases: ['tbb', 'black bargain', 'the black bargain', 'blackbargain', 'bargain'],
+  },
+  {
+    canonical: 'The Pale Rose',
+    abbr: 'TPR',
+    aliases: ['tpr', 'pale rose', 'the pale rose', 'palerose', 'rose'],
+  },
+];
+
+function levenshtein(a: string, b: string): number {
+  const m = a.length;
+  const n = b.length;
+  const dp: number[][] = Array.from({ length: m + 1 }, () => new Array<number>(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      dp[i][j] =
+        a[i - 1] === b[j - 1]
+          ? dp[i - 1][j - 1]
+          : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+    }
+  }
+  return dp[m][n];
+}
+
+function matchSingleFaction(token: string): string {
+  const clean = token.trim();
+  if (!clean) return '';
+  const low = clean.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+  if (!low) return clean;
+
+  // Exact alias match first
+  for (const f of KNOWN_FACTIONS) {
+    if (f.aliases.includes(low)) return f.canonical;
+  }
+
+  // Fuzzy match (handles minor spelling errors like "the shrak biters", "black bargin", "pale ros")
+  let bestCanonical: string | null = null;
+  let bestDist = Infinity;
+  for (const f of KNOWN_FACTIONS) {
+    for (const alias of f.aliases) {
+      if (alias.length <= 3) continue;
+      const dist = levenshtein(low, alias);
+      const maxAllowed = alias.length >= 10 ? 3 : 2;
+      if (dist <= maxAllowed && dist < bestDist) {
+        bestDist = dist;
+        bestCanonical = f.canonical;
+      }
+    }
+  }
+  return bestCanonical ?? clean;
+}
+
+function normalizeFactionInput(raw: string): string {
+  const parts = raw
+    .split(/[,/&+]+/)
+    .map((p) => matchSingleFaction(p))
+    .filter(Boolean);
+  return Array.from(new Set(parts)).join(', ');
+}
+
 function parseRegistryDelta(raw: string | undefined): CdrpRegistryDelta {
   if (!raw) return { added: [], deletedKeys: [], editedByKey: {} };
   try {
@@ -318,124 +389,200 @@ function StaggeredImageSlot({
     }
   };
 
-  const handlePasteUrl = async () => {
-    const raw = window.prompt(`Paste image URL for ${label}:`, src || '');
-    if (!raw || !raw.trim()) return;
+  const [urlModalOpen, setUrlModalOpen] = useState(false);
+  const [urlInput, setUrlInput] = useState('');
+
+  const openUrlModal = () => {
+    setUrlInput(src || '');
+    setUrlModalOpen(true);
+  };
+
+  const handleSubmitUrl = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const raw = urlInput.trim();
+    if (!raw) return;
     setBusy(true);
     try {
-      const mirrored = await mirrorExternalImageUrl(raw.trim(), 'cdrp');
+      const mirrored = await mirrorExternalImageUrl(raw, 'cdrp');
       onSet(slotKey, mirrored.url, label);
     } catch {
-      onSet(slotKey, raw.trim(), label);
+      onSet(slotKey, raw, label);
     } finally {
       setBusy(false);
+      setUrlModalOpen(false);
     }
   };
 
-  if (src) {
-    return (
+  const urlModal = urlModalOpen ? (
+    <div
+      data-cms-ui="true"
+      className="fixed inset-0 z-[190] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      onClick={() => !busy && setUrlModalOpen(false)}
+    >
       <div
-        data-cms-ignore="true"
-        className={`group relative w-full max-w-[240px] overflow-hidden rounded-2xl border border-white/10 bg-[#14100a] ${className}`}
+        role="dialog"
+        aria-modal="true"
+        className="w-full max-w-md rounded-2xl border border-amber-300/25 bg-[#120e08] p-6 text-left text-white shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
       >
-        <img
-          src={src}
-          alt={alt || label}
-          loading="lazy"
-          className="h-auto w-full object-cover"
-        />
-        {canEdit ? (
-          <div
-            data-cms-ui="true"
-            className="absolute inset-0 flex items-center justify-center gap-1.5 bg-black/65 opacity-0 transition-opacity group-hover:opacity-100"
+        <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+          <h3 className="text-sm font-bold text-white">Paste Image URL · {label}</h3>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => setUrlModalOpen(false)}
+            className="rounded-lg p-1 text-white/50 hover:bg-white/10 hover:text-white"
           >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+        <form onSubmit={handleSubmitUrl} className="mt-4 space-y-4">
+          <div>
+            <label className="block text-[11px] font-semibold tracking-wider text-white/55 uppercase">
+              Image Address
+            </label>
             <input
-              ref={fileRef}
-              type="file"
-              accept="image/*"
-              className="hidden"
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                if (f) void handleUpload(f);
-                e.target.value = '';
-              }}
+              type="url"
+              required
+              autoFocus
+              value={urlInput}
+              onChange={(e) => setUrlInput(e.target.value)}
+              placeholder="https://..."
+              className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs text-white placeholder:text-white/35 focus:border-amber-400/60 focus:outline-none"
             />
+          </div>
+          <div className="flex items-center justify-end gap-2">
             <button
               type="button"
               disabled={busy}
-              onClick={() => fileRef.current?.click()}
-              className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#0b0b0c] hover:bg-zinc-200"
-              title="Upload replacement image"
+              onClick={() => setUrlModalOpen(false)}
+              className="rounded-full border border-white/15 px-4 py-1.5 text-xs font-medium text-white/75 hover:bg-white/10 hover:text-white"
             >
-              <Upload className="h-3 w-3" aria-hidden="true" />
-              {busy ? '...' : 'Replace'}
+              Cancel
             </button>
             <button
-              type="button"
-              disabled={busy}
-              onClick={() => void handlePasteUrl()}
-              className="rounded-lg border border-white/25 bg-[#121214] p-1.5 text-white hover:bg-white/15"
-              title="Paste image URL"
+              type="submit"
+              disabled={busy || !urlInput.trim()}
+              className="rounded-full bg-amber-400 px-4 py-1.5 text-xs font-semibold text-[#111111] transition-colors hover:bg-amber-300 disabled:opacity-45"
             >
-              <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => onClear(slotKey)}
-              className="rounded-lg border border-red-400/35 bg-red-950/80 p-1.5 text-red-200 hover:bg-red-900"
-              title="Remove image"
-            >
-              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              {busy ? 'Saving…' : 'Save Image'}
             </button>
           </div>
-        ) : null}
+        </form>
       </div>
+    </div>
+  ) : null;
+
+  if (src) {
+    return (
+      <>
+        <div
+          data-cms-ignore="true"
+          className={`group relative w-full max-w-[240px] overflow-hidden rounded-2xl border border-white/10 bg-[#14100a] ${className}`}
+        >
+          <img
+            src={src}
+            alt={alt || label}
+            loading="lazy"
+            className="h-auto w-full object-cover"
+          />
+          {canEdit ? (
+            <div
+              data-cms-ui="true"
+              className="absolute inset-0 flex items-center justify-center gap-1.5 bg-black/65 opacity-0 transition-opacity group-hover:opacity-100"
+            >
+              <input
+                ref={fileRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) void handleUpload(f);
+                  e.target.value = '';
+                }}
+              />
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => fileRef.current?.click()}
+                className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#0b0b0c] hover:bg-zinc-200"
+                title="Upload replacement image"
+              >
+                <Upload className="h-3 w-3" aria-hidden="true" />
+                {busy ? '...' : 'Replace'}
+              </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={openUrlModal}
+                className="rounded-lg border border-white/25 bg-[#121214] p-1.5 text-white hover:bg-white/15"
+                title="Paste image URL"
+              >
+                <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => onClear(slotKey)}
+                className="rounded-lg border border-red-400/35 bg-red-950/80 p-1.5 text-red-200 hover:bg-red-900"
+                title="Remove image"
+              >
+                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          ) : null}
+        </div>
+        {urlModal}
+      </>
     );
   }
 
   if (!canEdit) return null;
 
   return (
-    <div
-      data-cms-ignore="true"
-      data-cms-ui="true"
-      className={`flex aspect-[4/4] w-full max-w-[240px] flex-col items-center justify-center gap-2.5 rounded-2xl border border-dashed border-amber-300/30 bg-[#14100a]/80 p-4 text-center ${className}`}
-    >
-      <input
-        ref={fileRef}
-        type="file"
-        accept="image/*"
-        className="hidden"
-        onChange={(e) => {
-          const f = e.target.files?.[0];
-          if (f) void handleUpload(f);
-          e.target.value = '';
-        }}
-      />
-      <ImagePlus className="h-6 w-6 text-amber-300/60" aria-hidden="true" />
-      <div className="text-[11px] font-medium text-white/75">{label}</div>
-      <div className="flex items-center gap-1.5">
-        <button
-          type="button"
-          disabled={busy}
-          onClick={() => fileRef.current?.click()}
-          className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#0b0b0c] hover:bg-zinc-200"
-        >
-          <Upload className="h-3 w-3" aria-hidden="true" />
-          {busy ? 'Uploading...' : 'Upload'}
-        </button>
-        <button
-          type="button"
-          disabled={busy}
-          onClick={() => void handlePasteUrl()}
-          className="inline-flex items-center gap-1 rounded-lg border border-white/20 bg-[#121214] px-2 py-1.5 text-[11px] font-medium text-zinc-200 hover:bg-white/10"
-        >
-          <Link2 className="h-3 w-3" aria-hidden="true" />
-          URL
-        </button>
+    <>
+      <div
+        data-cms-ignore="true"
+        data-cms-ui="true"
+        className={`flex aspect-[4/4] w-full max-w-[240px] flex-col items-center justify-center gap-2.5 rounded-2xl border border-dashed border-amber-300/30 bg-[#14100a]/80 p-4 text-center ${className}`}
+      >
+        <input
+          ref={fileRef}
+          type="file"
+          accept="image/*"
+          className="hidden"
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            if (f) void handleUpload(f);
+            e.target.value = '';
+          }}
+        />
+        <ImagePlus className="h-6 w-6 text-amber-300/60" aria-hidden="true" />
+        <div className="text-[11px] font-medium text-white/75">{label}</div>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => fileRef.current?.click()}
+            className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#0b0b0c] hover:bg-zinc-200"
+          >
+            <Upload className="h-3 w-3" aria-hidden="true" />
+            {busy ? 'Uploading...' : 'Upload'}
+          </button>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={openUrlModal}
+            className="inline-flex items-center gap-1 rounded-lg border border-white/20 bg-[#121214] px-2 py-1.5 text-[11px] font-medium text-zinc-200 hover:bg-white/10"
+          >
+            <Link2 className="h-3 w-3" aria-hidden="true" />
+            URL
+          </button>
+        </div>
       </div>
-    </div>
+      {urlModal}
+    </>
   );
 }
 
@@ -443,7 +590,7 @@ export default function CdrpPage() {
   const { flipTo } = usePageFlip();
   const { activePage, editMode, isFmEditSession, canEditRoute, updateDraft, publishDraft } = useCms();
   const canEditSlots = editMode && isFmEditSession && canEditRoute('/cdrp');
-  const canManageRegistry = canEditRoute('/cdrp');
+  const canManageRegistry = canEditSlots;
 
   const setSlotImage = (slotKey: string, src: string, alt: string) => {
     updateDraft((prev) => ({
@@ -480,6 +627,8 @@ export default function CdrpPage() {
   const [formUser, setFormUser] = useState('');
   const [formFaction, setFormFaction] = useState('');
   const [formType, setFormType] = useState<string>('TYPE III');
+  const [formTypeOpen, setFormTypeOpen] = useState(false);
+  const formTypeRef = useRef<HTMLDivElement>(null);
   const [formChanges, setFormChanges] = useState('');
   const [formNotes, setFormNotes] = useState('');
   const [formSaving, setFormSaving] = useState(false);
@@ -507,6 +656,9 @@ export default function CdrpPage() {
     const onOutsideClick = (e: MouseEvent) => {
       if (typeDropdownRef.current && !typeDropdownRef.current.contains(e.target as Node)) {
         setTypeDropdownOpen(false);
+      }
+      if (formTypeRef.current && !formTypeRef.current.contains(e.target as Node)) {
+        setFormTypeOpen(false);
       }
     };
     document.addEventListener('mousedown', onOutsideClick);
@@ -647,6 +799,8 @@ export default function CdrpPage() {
       };
 
       if (editingRecord) {
+        const normalizedFaction =
+          formTab === 'faction' ? normalizeFactionInput(formFaction) : undefined;
         if (editingRecord._addedId) {
           nextDelta.added = nextDelta.added.map((a) =>
             a.id === editingRecord._addedId
@@ -656,7 +810,7 @@ export default function CdrpPage() {
                   user: username,
                   designation: desig,
                   type: formType,
-                  faction: formTab === 'faction' ? formFaction.trim() : undefined,
+                  faction: normalizedFaction,
                   changes: formChanges.trim(),
                   notes: formNotes.trim(),
                 }
@@ -667,7 +821,7 @@ export default function CdrpPage() {
             user: username,
             designation: desig,
             type: formType,
-            faction: formTab === 'faction' ? formFaction.trim() : undefined,
+            faction: normalizedFaction,
             changes: formChanges.trim(),
             notes: formNotes.trim(),
           };
@@ -683,7 +837,7 @@ export default function CdrpPage() {
           user: username,
           designation: desig,
           type: formType,
-          faction: formTab === 'faction' ? formFaction.trim() : undefined,
+          faction: formTab === 'faction' ? normalizeFactionInput(formFaction) : undefined,
           changes: formChanges.trim(),
           notes: formNotes.trim(),
         };
@@ -742,6 +896,7 @@ export default function CdrpPage() {
 
   const filteredRows = useMemo(() => {
     const q = query.trim().toLowerCase();
+    const matchedFactionQuery = q ? matchSingleFaction(q).toLowerCase() : '';
     return activeRows.filter((r) => {
       if (typeFilter !== 'ALL') {
         const types = r.type
@@ -751,9 +906,11 @@ export default function CdrpPage() {
         if (!types.includes(typeFilter)) return false;
       }
       if (!q) return true;
+      const facLow = r.faction ? r.faction.toLowerCase() : '';
       return (
         r.user.toLowerCase().includes(q) ||
-        (r.faction ? r.faction.toLowerCase().includes(q) : false) ||
+        facLow.includes(q) ||
+        (matchedFactionQuery && matchedFactionQuery !== q && facLow.includes(matchedFactionQuery)) ||
         r.designation.toLowerCase().includes(q) ||
         r.notes.toLowerCase().includes(q) ||
         r.changes.toLowerCase().includes(q)
@@ -1093,25 +1250,31 @@ export default function CdrpPage() {
                 </div>
               );
             }
-            if (showSlot && h.slotKey) {
-              return (
+            return (
+              <div
+                key={h.role}
+                className={
+                  showSlot && h.slotKey
+                    ? `grid items-center gap-8 py-10 ${
+                        idx % 2 === 1 ? 'lg:grid-cols-[240px_1fr]' : 'lg:grid-cols-[1fr_240px]'
+                      }`
+                    : 'py-8'
+                }
+              >
                 <div
-                  key={h.role}
-                  className={`grid items-center gap-8 py-10 ${
-                    idx % 2 === 1 ? 'lg:grid-cols-[240px_1fr]' : 'lg:grid-cols-[1fr_240px]'
+                  className={`grid gap-4 lg:items-start ${
+                    showSlot && h.slotKey
+                      ? `lg:grid-cols-[240px_1fr] ${idx % 2 === 1 ? 'lg:order-2' : 'lg:order-1'}`
+                      : 'lg:grid-cols-[260px_1fr]'
                   }`}
                 >
-                  <div
-                    className={`grid gap-4 lg:grid-cols-[240px_1fr] lg:items-start ${
-                      idx % 2 === 1 ? 'lg:order-2' : 'lg:order-1'
-                    }`}
-                  >
-                    <div>
-                      <h3 className="text-lg font-bold text-white">{h.role}</h3>
-                      <p className="mt-1 text-xs text-amber-200/70">{h.scope}</p>
-                    </div>
-                    <p className="text-sm leading-relaxed text-white/75">{h.description}</p>
+                  <div>
+                    <h3 className="text-lg font-bold text-white">{h.role}</h3>
+                    <p className="mt-1 text-xs text-amber-200/70">{h.scope}</p>
                   </div>
+                  <p className="text-sm leading-relaxed text-white/75">{h.description}</p>
+                </div>
+                {showSlot && h.slotKey ? (
                   <StaggeredImageSlot
                     slotKey={h.slotKey}
                     label={`${h.role} Uniform`}
@@ -1122,19 +1285,7 @@ export default function CdrpPage() {
                     onSet={setSlotImage}
                     onClear={clearSlotImage}
                   />
-                </div>
-              );
-            }
-            return (
-              <div
-                key={h.role}
-                className="grid gap-4 py-8 lg:grid-cols-[260px_1fr] lg:items-start"
-              >
-                <div>
-                  <h3 className="text-lg font-bold text-white">{h.role}</h3>
-                  <p className="mt-1 text-xs text-amber-200/70">{h.scope}</p>
-                </div>
-                <p className="text-sm leading-relaxed text-white/75">{h.description}</p>
+                ) : null}
               </div>
             );
           })}
@@ -1221,48 +1372,22 @@ export default function CdrpPage() {
                 </div>
               );
             }
-            if (showSlot && sub.slotKey) {
-              return (
+            return (
+              <div
+                key={sub.code}
+                className={
+                  showSlot && sub.slotKey
+                    ? `grid items-center gap-8 py-10 lg:gap-12 ${
+                        idx % 2 === 1 ? 'md:grid-cols-[1fr_240px]' : 'md:grid-cols-[240px_1fr]'
+                      }`
+                    : 'py-10'
+                }
+              >
                 <div
-                  key={sub.code}
-                  className={`grid items-center gap-8 py-10 lg:gap-12 ${
-                    idx % 2 === 1 ? 'md:grid-cols-[1fr_240px]' : 'md:grid-cols-[240px_1fr]'
+                  className={`border-l-2 border-amber-500/50 pl-5 ${
+                    showSlot && sub.slotKey ? (idx % 2 === 1 ? 'md:order-1' : 'md:order-2') : ''
                   }`}
                 >
-                  <StaggeredImageSlot
-                    slotKey={sub.slotKey}
-                    label={`${sub.code} Uniform`}
-                    className={idx % 2 === 1 ? 'md:order-2 md:justify-self-end' : 'md:order-1'}
-                    canEdit={canEditSlots}
-                    src={slotSrc}
-                    alt={slotOverride?.alt}
-                    onSet={setSlotImage}
-                    onClear={clearSlotImage}
-                  />
-                  <div
-                    className={`border-l-2 border-amber-500/50 pl-5 ${
-                      idx % 2 === 1 ? 'md:order-1' : 'md:order-2'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="text-xs font-extrabold tracking-widest text-amber-400">
-                        {sub.code}
-                      </span>
-                      <span className="text-xs font-semibold text-white/60 tabular-nums">
-                        {sub.hp}
-                      </span>
-                    </div>
-                    <h3 className="mt-1 text-2xl font-bold text-white">{sub.name}</h3>
-                    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/75">
-                      {sub.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            }
-            return (
-              <div key={sub.code} className="py-10">
-                <div className="border-l-2 border-amber-500/50 pl-5">
                   <div className="flex items-center gap-3">
                     <span className="text-xs font-extrabold tracking-widest text-amber-400">
                       {sub.code}
@@ -1276,6 +1401,18 @@ export default function CdrpPage() {
                     {sub.description}
                   </p>
                 </div>
+                {showSlot && sub.slotKey ? (
+                  <StaggeredImageSlot
+                    slotKey={sub.slotKey}
+                    label={`${sub.code} Uniform`}
+                    className={idx % 2 === 1 ? 'md:order-2 md:justify-self-end' : 'md:order-1'}
+                    canEdit={canEditSlots}
+                    src={slotSrc}
+                    alt={slotOverride?.alt}
+                    onSet={setSlotImage}
+                    onClear={clearSlotImage}
+                  />
+                ) : null}
               </div>
             );
           })}
@@ -1430,7 +1567,7 @@ export default function CdrpPage() {
             <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Class-D Designation Registry
             </h2>
-            <p className="mt-2 text-xs text-white/55 tabular-nums">
+            <p data-cms-ignore="true" className="mt-2 text-xs text-white/55 tabular-nums">
               {records
                 ? `${mergedRegistry.designation.length.toLocaleString()} individual · ${mergedRegistry.factionDesignation.length.toLocaleString()} faction records`
                 : 'Loading registry…'}
@@ -1565,96 +1702,98 @@ export default function CdrpPage() {
           </div>
         ) : null}
 
-        <div className="mt-4 flex items-center justify-between text-xs text-white/45 tabular-nums">
-          <span>
-            Showing {pageRows.length} of {filteredRows.length.toLocaleString()} matching records
-          </span>
-          <span>
-            Page {safePage} of {totalPages}
-          </span>
-        </div>
+        <div data-cms-ignore="true">
+          <div className="mt-4 flex items-center justify-between text-xs text-white/45 tabular-nums">
+            <span>
+              Showing {pageRows.length} of {filteredRows.length.toLocaleString()} matching records
+            </span>
+            <span>
+              Page {safePage} of {totalPages}
+            </span>
+          </div>
 
-        <div className="mt-3 overflow-x-auto">
-          <table className="w-full border-collapse text-left text-xs">
-            <thead className="border-b border-white/10 text-[11px] text-white/45 uppercase">
-              <tr>
-                <th className="py-3 pr-4">User</th>
-                {regTab === 'faction' ? <th className="py-3 pr-4">Faction</th> : null}
-                <th className="py-3 pr-4">TYPE</th>
-                <th className="py-3 pr-4">Designation</th>
-                <th className="py-3 pr-4">Changes</th>
-                <th className="py-3">Notes</th>
-                {canManageRegistry ? <th className="py-3 pl-4 text-right">Actions</th> : null}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/10">
-              {pageRows.map((r) => (
-                <tr key={r._key} className="hover:bg-white/[0.02]">
-                  <td translate="no" className="py-3 pr-4 font-medium text-white">
-                    {highlightAmber(r.user || 'N/A', query)}
-                  </td>
-                  {regTab === 'faction' ? (
-                    <td className="py-3 pr-4 text-white/80">
-                      {highlightAmber(r.faction || 'N/A', query)}
-                    </td>
-                  ) : null}
-                  <td className="py-3 pr-4 whitespace-nowrap">{renderTypeTokens(r.type)}</td>
-                  <td translate="no" className="py-3 pr-4 tabular-nums text-amber-200">
-                    {highlightAmber(r.designation || 'N/A', query)}
-                  </td>
-                  <td className="max-w-xs truncate py-3 pr-4 text-white/70" title={r.changes}>
-                    {highlightAmber(r.changes || '-', query)}
-                  </td>
-                  <td className="max-w-xs truncate py-3 text-white/55" title={r.notes}>
-                    {highlightAmber(r.notes || '-', query)}
-                  </td>
-                  {canManageRegistry ? (
-                    <td className="py-3 pl-4 text-right whitespace-nowrap" data-cms-ui="true">
-                      <div className="inline-flex items-center gap-1">
-                        <button
-                          type="button"
-                          onClick={() => openEditModal(r)}
-                          title={`Edit ${r.designation || r.user}`}
-                          className="rounded-lg p-1.5 text-white/55 transition-colors hover:bg-white/10 hover:text-amber-300"
-                        >
-                          <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setDeletingRecord(r)}
-                          title={`Delete ${r.designation || r.user}`}
-                          className="rounded-lg p-1.5 text-white/55 transition-colors hover:bg-red-500/15 hover:text-red-300"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        </button>
-                      </div>
-                    </td>
-                  ) : null}
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full border-collapse text-left text-xs">
+              <thead className="border-b border-white/10 text-[11px] text-white/45 uppercase">
+                <tr>
+                  <th className="py-3 pr-4">User</th>
+                  {regTab === 'faction' ? <th className="py-3 pr-4">Faction</th> : null}
+                  <th className="py-3 pr-4">TYPE</th>
+                  <th className="py-3 pr-4">Designation</th>
+                  <th className="py-3 pr-4">Changes</th>
+                  <th className="py-3">Notes</th>
+                  {canManageRegistry ? <th className="py-3 pl-4 text-right">Actions</th> : null}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-white/10">
+                {pageRows.map((r) => (
+                  <tr key={r._key} className="hover:bg-white/[0.02]">
+                    <td translate="no" className="py-3 pr-4 font-medium text-white">
+                      {highlightAmber(r.user || 'N/A', query)}
+                    </td>
+                    {regTab === 'faction' ? (
+                      <td className="py-3 pr-4 text-white/80">
+                        {highlightAmber(r.faction || 'N/A', query)}
+                      </td>
+                    ) : null}
+                    <td className="py-3 pr-4 whitespace-nowrap">{renderTypeTokens(r.type)}</td>
+                    <td translate="no" className="py-3 pr-4 tabular-nums text-amber-200">
+                      {highlightAmber(r.designation || 'N/A', query)}
+                    </td>
+                    <td className="max-w-xs truncate py-3 pr-4 text-white/70" title={r.changes}>
+                      {highlightAmber(r.changes || '-', query)}
+                    </td>
+                    <td className="max-w-xs truncate py-3 text-white/55" title={r.notes}>
+                      {highlightAmber(r.notes || '-', query)}
+                    </td>
+                    {canManageRegistry ? (
+                      <td className="py-3 pl-4 text-right whitespace-nowrap" data-cms-ui="true">
+                        <div className="inline-flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => openEditModal(r)}
+                            title={`Edit ${r.designation || r.user}`}
+                            className="rounded-lg p-1.5 text-white/55 transition-colors hover:bg-white/10 hover:text-amber-300"
+                          >
+                            <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setDeletingRecord(r)}
+                            title={`Delete ${r.designation || r.user}`}
+                            className="rounded-lg p-1.5 text-white/55 transition-colors hover:bg-red-500/15 hover:text-red-300"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          </button>
+                        </div>
+                      </td>
+                    ) : null}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
-        <div className="mt-6 flex items-center justify-between">
-          <button
-            type="button"
-            disabled={safePage <= 1}
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            className="inline-flex items-center gap-1 rounded-full border border-white/15 px-4 py-2 text-xs text-white/80 disabled:opacity-35 hover:bg-white/10"
-          >
-            <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            Previous
-          </button>
-          <button
-            type="button"
-            disabled={safePage >= totalPages}
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            className="inline-flex items-center gap-1 rounded-full border border-white/15 px-4 py-2 text-xs text-white/80 disabled:opacity-35 hover:bg-white/10"
-          >
-            Next
-            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
+          <div className="mt-6 flex items-center justify-between">
+            <button
+              type="button"
+              disabled={safePage <= 1}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              className="inline-flex items-center gap-1 rounded-full border border-white/15 px-4 py-2 text-xs text-white/80 disabled:opacity-35 hover:bg-white/10"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              Previous
+            </button>
+            <button
+              type="button"
+              disabled={safePage >= totalPages}
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              className="inline-flex items-center gap-1 rounded-full border border-white/15 px-4 py-2 text-xs text-white/80 disabled:opacity-35 hover:bg-white/10"
+            >
+              Next
+              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </section>
 
@@ -1763,25 +1902,57 @@ export default function CdrpPage() {
                   ) : null}
                 </div>
 
-                <div>
-                  <label
-                    htmlFor="cdrp-form-type"
-                    className="block text-[11px] font-semibold tracking-wider text-white/55 uppercase"
-                  >
+                <div ref={formTypeRef} className="relative">
+                  <span className="block text-[11px] font-semibold tracking-wider text-white/55 uppercase">
                     Classification
-                  </label>
-                  <select
+                  </span>
+                  <button
                     id="cdrp-form-type"
-                    value={formType}
-                    onChange={(e) => setFormType(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#1b150c] px-3.5 py-2 text-xs text-white focus:border-amber-400/60 focus:outline-none"
+                    type="button"
+                    aria-haspopup="listbox"
+                    aria-expanded={formTypeOpen}
+                    onClick={() => setFormTypeOpen((v) => !v)}
+                    className="mt-1.5 flex w-full items-center justify-between gap-2 rounded-xl border border-amber-300/30 bg-[#1b150c] px-3.5 py-2 text-xs font-medium text-white transition-colors hover:border-amber-300/60 focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:outline-none"
                   >
-                    {RECORD_TYPES.map((t) => (
-                      <option key={t} value={t} className="bg-[#120e08] text-white">
-                        {t}
-                      </option>
-                    ))}
-                  </select>
+                    <span>{formType}</span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 shrink-0 text-amber-300 transition-transform duration-200 ${
+                        formTypeOpen ? 'rotate-180' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  {formTypeOpen ? (
+                    <div
+                      role="listbox"
+                      aria-label="Select TYPE classification"
+                      className="absolute right-0 left-0 z-40 mt-1.5 overflow-hidden rounded-2xl border border-amber-200/20 bg-[#140f08]/98 p-1.5 shadow-2xl backdrop-blur-xl"
+                    >
+                      {RECORD_TYPES.map((t) => {
+                        const selected = formType === t;
+                        return (
+                          <button
+                            key={t}
+                            type="button"
+                            role="option"
+                            aria-selected={selected}
+                            onClick={() => {
+                              setFormType(t);
+                              setFormTypeOpen(false);
+                            }}
+                            className={`block w-full rounded-xl px-3 py-2 text-left text-xs transition-colors ${
+                              selected
+                                ? 'bg-amber-400 font-semibold text-[#111111]'
+                                : 'text-white/80 hover:bg-white/10 hover:text-white'
+                            }`}
+                          >
+                            {t}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ) : null}
                 </div>
               </div>
 
@@ -1825,9 +1996,42 @@ export default function CdrpPage() {
                       autoComplete="off"
                       value={formFaction}
                       onChange={(e) => setFormFaction(e.target.value)}
-                      placeholder="e.g. TSB, TBB, TPR"
+                      placeholder="TSB, TBB, TPR (comma for multiple)"
                       className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs text-white placeholder:text-white/35 focus:border-amber-400/60 focus:outline-none"
                     />
+                    {formFaction.trim() ? (
+                      <div className="mt-1 text-[11px] text-emerald-300/85">
+                        Saved as: {normalizeFactionInput(formFaction)}
+                      </div>
+                    ) : null}
+                    <div className="mt-1.5 flex flex-wrap gap-1.5">
+                      {KNOWN_FACTIONS.map((f) => {
+                        const currentList = normalizeFactionInput(formFaction)
+                          .split(',')
+                          .map((s) => s.trim())
+                          .filter(Boolean);
+                        const active = currentList.includes(f.canonical);
+                        return (
+                          <button
+                            key={f.abbr}
+                            type="button"
+                            onClick={() => {
+                              const next = active
+                                ? currentList.filter((x) => x !== f.canonical)
+                                : [...currentList, f.canonical];
+                              setFormFaction(next.join(', '));
+                            }}
+                            className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold transition-colors ${
+                              active
+                                ? 'border-amber-300/70 bg-amber-400/20 text-amber-200'
+                                : 'border-white/15 bg-white/[0.03] text-white/55 hover:text-white'
+                            }`}
+                          >
+                            {f.abbr}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 ) : null}
               </div>
@@ -1864,7 +2068,7 @@ export default function CdrpPage() {
                   value={formNotes}
                   onChange={(e) => setFormNotes(e.target.value)}
                   placeholder="e.g. Promoted via TSEM, legacy number, etc."
-                  className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs text-white placeholder:text-white/35 focus:border-amber-400/60 focus:outline-none"
+                  className="mt-1.5 w-full resize-none rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs text-white placeholder:text-white/35 focus:border-amber-400/60 focus:outline-none"
                 />
               </div>
 
