@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   ArrowDown,
   ArrowUp,
@@ -89,6 +89,7 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
   const { flipTo } = usePageFlip();
   const {
     user,
+    pagesReady,
     activeRoute,
     activePage,
     customPages,
@@ -235,10 +236,11 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
     setContextMenu(null);
   }, [activeRoute]);
 
-  // Hydrate text/image overrides, section order, section styles, hidden items & cloned items onto the live DOM
-  useEffect(() => {
+  // Hydrate text/image overrides, section order, section styles, hidden items & cloned items
+  // synchronously BEFORE browser paint (useLayoutEffect) so default hero/text NEVER flash or ghost!
+  useLayoutEffect(() => {
     const root = containerRef.current;
-    if (!root || activeRoute === '/admin') return;
+    if (!root || !pagesReady || activeRoute === '/admin') return;
 
     const mainEl = (root.querySelector('main') ?? root) as HTMLElement;
     let sections = Array.from(
@@ -519,7 +521,7 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
         ensureGoogleFontLoaded(el.fontFamily);
       }
     });
-  }, [activeRoute, activePage, children]);
+  }, [activeRoute, activePage, pagesReady, children]);
 
   // Direct-on-canvas click handler for existing coded text & images
   useEffect(() => {
@@ -1015,6 +1017,10 @@ export function CmsPageLayer({ children }: { children: ReactNode }) {
 
   const selectedCanvasElement =
     (activePage.canvas_elements ?? []).find((e) => e.id === selectedCanvasId) ?? null;
+
+  if (!pagesReady && activeRoute !== '/admin') {
+    return <div className="min-h-screen bg-[#08090c]" />;
+  }
 
   return (
     <div className={`relative ${editMode ? 'cms-edit-active' : ''}`}>

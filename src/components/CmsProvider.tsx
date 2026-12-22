@@ -34,6 +34,7 @@ import {
 interface CmsContextValue {
   isSupabaseConfigured: boolean;
   loading: boolean;
+  pagesReady: boolean;
   user: CmsUser | null;
   permission: CmsPermission | null;
   isOwner: boolean;
@@ -83,14 +84,37 @@ export function useCms(): CmsContextValue {
   return ctx;
 }
 
+const CMS_PAGES_CACHE_KEY = 'site416_cms_pages_cache_v1';
+
+function readCachedPages(): Record<string, CmsPageRecord> | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(CMS_PAGES_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      return parsed as Record<string, CmsPageRecord>;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return null;
+}
+
 export function CmsProvider({ children }: { children: ReactNode }) {
   const location = useLocation();
   const activeRoute = (location.pathname || '/').replace(/\/+$/, '') || '/';
 
+  const [initialCache] = useState<Record<string, CmsPageRecord> | null>(() => readCachedPages());
   const [loading, setLoading] = useState(true);
+  const [pagesReady, setPagesReady] = useState<boolean>(
+    () => !isSupabaseConfigured || initialCache !== null
+  );
   const [user, setUser] = useState<CmsUser | null>(null);
   const [permission, setPermission] = useState<CmsPermission | null>(null);
-  const [pagesByRoute, setPagesByRoute] = useState<Record<string, CmsPageRecord>>({});
+  const [pagesByRoute, setPagesByRoute] = useState<Record<string, CmsPageRecord>>(
+    () => initialCache ?? {}
+  );
   const [localTestEditAsFm, setLocalTestEditAsFm] = useState(false);
   const [isFmEditSession, setIsFmEditSession] = useState(false);
   const [editMode, setEditModeState] = useState(false);
@@ -109,10 +133,24 @@ export function CmsProvider({ children }: { children: ReactNode }) {
         map[p.route] = p;
       }
       setPagesByRoute(map);
+      try {
+        window.localStorage.setItem(CMS_PAGES_CACHE_KEY, JSON.stringify(map));
+      } catch {
+        // ignore quota/private mode errors
+      }
     } catch {
       // Silently ignore if backend not configured
+    } finally {
+      setPagesReady(true);
     }
   }, []);
+
+  // Safety cap: on a cold visit with slow/offline network, never hold page reveal past 800ms
+  useEffect(() => {
+    if (pagesReady) return;
+    const t = window.setTimeout(() => setPagesReady(true), 800);
+    return () => window.clearTimeout(t);
+  }, [pagesReady]);
 
   const refreshAuth = useCallback(async () => {
     try {
@@ -316,7 +354,15 @@ export function CmsProvider({ children }: { children: ReactNode }) {
         user,
         summary || 'Updated page content'
       );
-      setPagesByRoute((prev) => ({ ...prev, [page.route]: page }));
+      setPagesByRoute((prev) => {
+        const next = { ...prev, [page.route]: page };
+        try {
+          window.localStorage.setItem(CMS_PAGES_CACHE_KEY, JSON.stringify(next));
+        } catch {
+          // ignore storage errors
+        }
+        return next;
+      });
       setDraftPage(null);
       setUndoStack([]);
       setRedoStack([]);
@@ -330,7 +376,15 @@ export function CmsProvider({ children }: { children: ReactNode }) {
     async (rev: CmsRevision) => {
       if (!user) throw new Error('Not signed in');
       const restored = await rollbackPageToRevision(rev, user);
-      setPagesByRoute((prev) => ({ ...prev, [restored.route]: restored }));
+      setPagesByRoute((prev) => {
+        const next = { ...prev, [restored.route]: restored };
+        try {
+          window.localStorage.setItem(CMS_PAGES_CACHE_KEY, JSON.stringify(next));
+        } catch {
+          // ignore storage errors
+        }
+        return next;
+      });
       setDraftPage(null);
       setUndoStack([]);
       setRedoStack([]);
@@ -369,6 +423,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
     () => ({
       isSupabaseConfigured,
       loading,
+      pagesReady,
       user,
       permission,
       isOwner,
@@ -406,6 +461,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
     }),
     [
       loading,
+      pagesReady,
       user,
       permission,
       isOwner,
