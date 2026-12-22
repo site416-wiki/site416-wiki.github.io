@@ -280,7 +280,7 @@ const QUICK_ARCHIVES = [
   { label: 'Keycard Clearances (L0 to L5)', meta: 'CTR Tab 7 · Anti-Theft Rules', path: '/raisa#raisa-keycards' },
   { label: 'Class-D Designation Registry', meta: '1,747 Searchable Records', path: '/cdrp#cdrp-registry' },
   { label: 'SSF Handbooks & Commands', meta: '5 Manuals · 17-Slide Drills', path: '/ssf#ssf-handbooks' },
-  { label: 'Foreign Affairs Division (FAD)', meta: '18-GoI Public Affairs Database', path: '/ec/fad#fad-database' },
+  { label: 'Foreign Affairs Division (FAD)', meta: 'Public Affairs Database', path: '/ec/fad#fad-database' },
   { label: 'NRC Divisional Handbooks', meta: '5-Tab Executive Reference', path: '/nrc#nrc-handbook' },
   { label: 'Site Directorate (SiD)', meta: 'Election & Directorate Bylaws · Cabinet · Succession', path: '/sid' },
   { label: 'Public Teams & Roleplay Credits', meta: '12 Public Teams · Cumulative Ranks · Item Store', path: '/pa' },
