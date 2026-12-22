@@ -12,21 +12,38 @@ const FAD_LEADERSHIP = [
   { role: 'Leader of DAR', name: 'E. Moore' },
 ];
 
-const FAD_GOI_DATABASE = [
-  { name: 'Coalition of Nations for Anomalous Security', status: 'Foundation Aligned', ri: 'Trusted', points: '10/10', strikes: '0 Strikes', clearance: 'L1 / L2 / L3' },
-  { name: 'Virux Corporation & Associates', status: 'Foundation Aligned', ri: 'Trusted', points: '10/10', strikes: '0 Strikes', clearance: 'L2 (Info L1-L2)' },
-  { name: 'Apex Stellar Control', status: 'Foundation Aligned', ri: 'Reliable', points: '8/10', strikes: '0 Strikes', clearance: 'L1 / L2 / L3' },
-  { name: 'Ross & Co.', status: 'Neutral', ri: 'Reliable', points: '8/10', strikes: '0 Strikes', clearance: 'L1 / L2' },
-  { name: 'Ambrose Restaurants', status: 'Neutral', ri: 'Credible', points: '8/10', strikes: '0 Strikes', clearance: 'L1' },
-  { name: 'ANGUS Corporation', status: 'Neutral', ri: 'Credible', points: '7/10', strikes: '0 Strikes', clearance: 'L1 / L2 (L3 HC)' },
-  { name: 'The Sons of the Allfather', status: 'Neutral', ri: 'Credible', points: '6/10', strikes: 'Strike 1', clearance: 'L1 / L2' },
-  { name: 'Order of the White Lotus', status: 'Neutral', ri: 'Credible', points: '5/10', strikes: 'Strike 1', clearance: 'L1 / L2' },
-  { name: 'Are We Cool Yet?', status: 'Neutral', ri: 'Questionable', points: '4/10', strikes: '0 Strikes', clearance: 'L1 (Info L2)' },
-  { name: 'Global Occult Coalition', status: 'Foundation Aligned', ri: 'Questionable', points: '3/10', strikes: '0 Strikes', clearance: 'L1 / L2' },
-  { name: 'Grand Cicada Front', status: 'Neutral', ri: 'Questionable', points: '3/10', strikes: '0 Strikes', clearance: 'L1 / L2' },
-  { name: 'Furoshiwa Incorporated', status: 'Neutral', ri: 'Questionable', points: '3/10', strikes: '0 Strikes', clearance: 'L1 / L2' },
+interface FadGoiEntry {
+  name: string;
+  status: 'Foundation Aligned' | 'Neutral' | 'Hostile';
+  ri: string;
+  points: string;
+  strikes: string;
+  clearance: string;
+  path?: string;
+}
+
+const FAD_GOI_DATABASE: FadGoiEntry[] = [
+  // Foundation Aligned
+  { name: 'Coalition of Nations for Anomalous Security', status: 'Foundation Aligned', ri: 'Trusted', points: '10/10', strikes: '0 Strikes', clearance: 'L1 / L2 / L3', path: '/subfactions/conas' },
+  { name: 'Virux Corporation & Associates', status: 'Foundation Aligned', ri: 'Trusted', points: '10/10', strikes: '0 Strikes', clearance: 'L2 (Info L1-L2)', path: '/subfactions/virux' },
+  { name: 'Apex Stellar Control', status: 'Foundation Aligned', ri: 'Reliable', points: '8/10', strikes: '0 Strikes', clearance: 'L1 / L2 / L3', path: '/subfactions/asc' },
+  { name: 'Global Occult Coalition', status: 'Foundation Aligned', ri: 'Questionable', points: '3/10', strikes: '0 Strikes', clearance: 'L1 / L2', path: '/subfactions/ungoc' },
+  // Neutral
+  { name: 'Ross & Co.', status: 'Neutral', ri: 'Reliable', points: '8/10', strikes: '0 Strikes', clearance: 'L1 / L2', path: '/subfactions/ross' },
+  { name: 'Ambrose Restaurants', status: 'Neutral', ri: 'Credible', points: '8/10', strikes: '0 Strikes', clearance: 'L1', path: '/subfactions/ambrose' },
+  { name: 'ANGUS Corporation', status: 'Neutral', ri: 'Credible', points: '7/10', strikes: '0 Strikes', clearance: 'L1 / L2 (L3 HC)', path: '/subfactions/angus' },
+  { name: 'The Sons of The Allfather', status: 'Neutral', ri: 'Credible', points: '6/10', strikes: 'Strike 1', clearance: 'L1 / L2', path: '/subfactions/sota' },
+  { name: 'Order of the White Lotus', status: 'Neutral', ri: 'Credible', points: '5/10', strikes: 'Strike 1', clearance: 'L1 / L2', path: '/subfactions/owl' },
+  { name: 'Are We Cool Yet?', status: 'Neutral', ri: 'Questionable', points: '4/10', strikes: '0 Strikes', clearance: 'L1 (Info L2)', path: '/subfactions/awcy' },
+  { name: 'Grand Cicada Front', status: 'Neutral', ri: 'Questionable', points: '3/10', strikes: '0 Strikes', clearance: 'L1 / L2', path: '/subfactions/gcf' },
+  { name: 'Furoshiwa Incorporated', status: 'Neutral', ri: 'Questionable', points: '3/10', strikes: '0 Strikes', clearance: 'L1 / L2', path: '/subfactions/furoshiwa' },
   { name: 'The Elysian Institute', status: 'Neutral', ri: 'Questionable', points: '2/10', strikes: '0 Strikes', clearance: 'L1 / L2' },
-  { name: 'Ordo Divinus', status: 'Hostile', ri: 'Unreliable', points: '0/10', strikes: 'Strike 1', clearance: 'Revoked / Hostile' },
+  // Hostile
+  { name: 'Ordo Divinus', status: 'Hostile', ri: 'Unreliable', points: '0/10', strikes: 'Strike 1', clearance: 'Revoked / Hostile', path: '/subfactions/ordo-divinus' },
+  { name: 'Children of the Scarlet King', status: 'Hostile', ri: 'Hostile', points: '0/10', strikes: 'N/A', clearance: 'None / Hostile', path: '/subfactions/cotsk' },
+  { name: 'GRU Division “P”', status: 'Hostile', ri: 'Hostile', points: '0/10', strikes: 'N/A', clearance: 'None / Hostile', path: '/subfactions/gru-p' },
+  { name: 'Rho-12 “The Grace”', status: 'Hostile', ri: 'Hostile', points: '0/10', strikes: 'N/A', clearance: 'None / Hostile', path: '/subfactions/rho-12' },
+  { name: 'The Serpent’s Hand', status: 'Hostile', ri: 'Hostile', points: '0/10', strikes: 'N/A', clearance: 'None / Hostile', path: '/subfactions/serpents-hand' },
 ];
 
 export default function FadSubpage() {
@@ -265,7 +282,24 @@ export default function FadSubpage() {
             <tbody className="divide-y divide-white/10">
               {filteredGois.map((goi) => (
                 <tr key={goi.name} className="hover:bg-white/[0.02]">
-                  <td className="py-3.5 pr-4 font-medium text-white">{goi.name}</td>
+                  <td className="py-3.5 pr-4 font-medium text-white">
+                    {goi.path ? (
+                      <a
+                        href={`${goi.path}/`}
+                        onClick={(e) => {
+                          if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                            e.preventDefault();
+                            flipTo(goi.path!);
+                          }
+                        }}
+                        className="transition-colors hover:text-teal-300 hover:underline"
+                      >
+                        {goi.name}
+                      </a>
+                    ) : (
+                      goi.name
+                    )}
+                  </td>
                   <td className="py-3.5 pr-4">
                     <span
                       className={
