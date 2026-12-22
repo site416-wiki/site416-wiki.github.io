@@ -1,15 +1,20 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AlertTriangle,
   ArrowRight,
+  CheckCircle2,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
   ImagePlus,
   Link2,
+  Pencil,
+  Plus,
   Search,
   Trash2,
   Upload,
+  X,
 } from 'lucide-react';
 import { usePageFlip } from '../components/DiagonalTransition';
 import { CORE_DEPARTMENTS } from '../components/DepartmentsDropdown';
@@ -18,8 +23,51 @@ import { mirrorExternalImageUrl, uploadCmsImage } from '../lib/cmsStore';
 import type { CdrpRecord, CdrpRegistryPayload } from '../types';
 
 const PAGE_SIZE = 20;
+const CDRP_REGISTRY_OPS_KEY = '__cdrp_registry_ops__';
 
 const TYPE_OPTIONS = ['ALL', 'TYPE I', 'TYPE II', 'TYPE III', 'TYPE IV', 'TYPE X', 'DECEASED'] as const;
+const RECORD_TYPES = ['TYPE III', 'TYPE II', 'TYPE I', 'TYPE IV', 'TYPE X', 'DECEASED'] as const;
+
+interface CdrpAddedRecord extends CdrpRecord {
+  id: string;
+  tab: 'designation' | 'faction';
+}
+
+interface CdrpRegistryDelta {
+  added: CdrpAddedRecord[];
+  deletedKeys: string[];
+  editedByKey: Record<string, Partial<CdrpRecord>>;
+}
+
+interface DisplayCdrpRecord extends CdrpRecord {
+  _key: string;
+  _tab: 'designation' | 'faction';
+  _addedId?: string;
+}
+
+function normalizeDesignation(raw: string): string {
+  const trimmed = raw.trim().toUpperCase().replace(/\s+/g, '');
+  if (!trimmed) return '';
+  if (/^D-/.test(trimmed)) return trimmed;
+  if (/^\d+$/.test(trimmed)) return `D-${trimmed}`;
+  if (/^D\d+$/.test(trimmed)) return `D-${trimmed.slice(1)}`;
+  return trimmed;
+}
+
+function parseRegistryDelta(raw: string | undefined): CdrpRegistryDelta {
+  if (!raw) return { added: [], deletedKeys: [], editedByKey: {} };
+  try {
+    const parsed = JSON.parse(raw);
+    return {
+      added: Array.isArray(parsed?.added) ? parsed.added : [],
+      deletedKeys: Array.isArray(parsed?.deletedKeys) ? parsed.deletedKeys : [],
+      editedByKey:
+        parsed?.editedByKey && typeof parsed.editedByKey === 'object' ? parsed.editedByKey : {},
+    };
+  } catch {
+    return { added: [], deletedKeys: [], editedByKey: {} };
+  }
+}
 
 const TYPE_TIERS = [
   {
@@ -393,8 +441,9 @@ function StaggeredImageSlot({
 
 export default function CdrpPage() {
   const { flipTo } = usePageFlip();
-  const { activePage, editMode, isFmEditSession, canEditRoute, updateDraft } = useCms();
+  const { activePage, editMode, isFmEditSession, canEditRoute, updateDraft, publishDraft } = useCms();
   const canEditSlots = editMode && isFmEditSession && canEditRoute('/cdrp');
+  const canManageRegistry = canEditRoute('/cdrp');
 
   const setSlotImage = (slotKey: string, src: string, alt: string) => {
     updateDraft((prev) => ({
@@ -423,6 +472,22 @@ export default function CdrpPage() {
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
 
+  // Class-D Record Insert / Edit / Delete Modal state
+  const [recordModalOpen, setRecordModalOpen] = useState(false);
+  const [editingRecord, setEditingRecord] = useState<DisplayCdrpRecord | null>(null);
+  const [formTab, setFormTab] = useState<'designation' | 'faction'>('designation');
+  const [formNo, setFormNo] = useState('');
+  const [formUser, setFormUser] = useState('');
+  const [formFaction, setFormFaction] = useState('');
+  const [formType, setFormType] = useState<string>('TYPE III');
+  const [formChanges, setFormChanges] = useState('');
+  const [formNotes, setFormNotes] = useState('');
+  const [formSaving, setFormSaving] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [deletingRecord, setDeletingRecord] = useState<DisplayCdrpRecord | null>(null);
+  const [deleteSaving, setDeleteSaving] = useState(false);
+  const [registryNotice, setRegistryNotice] = useState<string | null>(null);
+
   useEffect(() => {
     document.title = 'Class-D Reform Programme | Site-416';
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
@@ -448,10 +513,232 @@ export default function CdrpPage() {
     return () => document.removeEventListener('mousedown', onOutsideClick);
   }, []);
 
-  const activeRows: CdrpRecord[] = useMemo(() => {
-    if (!records) return [];
-    return regTab === 'designation' ? records.designation : records.factionDesignation;
-  }, [records, regTab]);
+  const registryDelta = useMemo<CdrpRegistryDelta>(
+    () => parseRegistryDelta(activePage.text_overrides?.[CDRP_REGISTRY_OPS_KEY]?.text),
+    [activePage.text_overrides]
+  );
+
+  const mergedRegistry = useMemo(() => {
+    const deletedSet = new Set(registryDelta.deletedKeys);
+    const buildList = (
+      base: CdrpRecord[],
+      tab: 'designation' | 'faction'
+    ): DisplayCdrpRecord[] => {
+      const addedForTab: DisplayCdrpRecord[] = registryDelta.added
+        .filter((a) => a.tab === tab)
+        .map((a) => ({
+          ...a,
+          _key: `added::${a.id}`,
+          _tab: tab,
+          _addedId: a.id,
+        }));
+      const baseMapped: DisplayCdrpRecord[] = base
+        .filter((r) => !deletedSet.has(`${tab}::${r.row}`))
+        .map((r) => {
+          const key = `${tab}::${r.row}`;
+          const patch = registryDelta.editedByKey[key];
+          return {
+            ...(patch ? { ...r, ...patch } : r),
+            _key: key,
+            _tab: tab,
+          };
+        });
+      return [...addedForTab, ...baseMapped];
+    };
+
+    return {
+      designation: buildList(records?.designation ?? [], 'designation'),
+      factionDesignation: buildList(records?.factionDesignation ?? [], 'faction'),
+    };
+  }, [records, registryDelta]);
+
+  const allMergedRecords = useMemo(
+    () => [...mergedRegistry.designation, ...mergedRegistry.factionDesignation],
+    [mergedRegistry]
+  );
+
+  const normalizedFormNo = useMemo(() => normalizeDesignation(formNo), [formNo]);
+
+  // Live duplicate check across BOTH Individual & Faction registries
+  const duplicateMatch = useMemo(() => {
+    if (!normalizedFormNo) return null;
+    const target = normalizedFormNo.toLowerCase();
+    return (
+      allMergedRecords.find(
+        (r) =>
+          r._key !== editingRecord?._key &&
+          r.designation.trim().toLowerCase() === target
+      ) ?? null
+    );
+  }, [allMergedRecords, editingRecord, normalizedFormNo]);
+
+  const existingUserMatch = useMemo(() => {
+    const u = formUser.trim().toLowerCase();
+    if (!u) return null;
+    return (
+      allMergedRecords.find(
+        (r) => r._key !== editingRecord?._key && r.user.trim().toLowerCase() === u
+      ) ?? null
+    );
+  }, [allMergedRecords, editingRecord, formUser]);
+
+  const persistRegistryDelta = async (nextDelta: CdrpRegistryDelta, summary: string) => {
+    const nextOverrides = {
+      ...activePage.text_overrides,
+      [CDRP_REGISTRY_OPS_KEY]: {
+        text: JSON.stringify(nextDelta),
+      },
+    };
+    await publishDraft(summary, { text_overrides: nextOverrides });
+  };
+
+  const openInsertModal = () => {
+    setEditingRecord(null);
+    setFormTab(regTab);
+    setFormNo('');
+    setFormUser('');
+    setFormFaction('');
+    setFormType('TYPE III');
+    setFormChanges('');
+    setFormNotes('');
+    setFormError(null);
+    setRecordModalOpen(true);
+  };
+
+  const openEditModal = (rec: DisplayCdrpRecord) => {
+    setEditingRecord(rec);
+    setFormTab(rec._tab);
+    setFormNo(rec.designation);
+    setFormUser(rec.user);
+    setFormFaction(rec.faction ?? '');
+    setFormType(rec.type || 'TYPE III');
+    setFormChanges(rec.changes ?? '');
+    setFormNotes(rec.notes ?? '');
+    setFormError(null);
+    setRecordModalOpen(true);
+  };
+
+  const handleSaveRecord = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const desig = normalizeDesignation(formNo);
+    const username = formUser.trim();
+    if (!desig) {
+      setFormError('Please enter a Designation number (e.g. D-4160).');
+      return;
+    }
+    if (!username) {
+      setFormError('Please enter a Roblox username.');
+      return;
+    }
+    if (duplicateMatch) {
+      setFormError(
+        `${desig} is already registered to ${duplicateMatch.user} (${duplicateMatch._tab === 'faction' ? 'Faction' : 'Individual'}).`
+      );
+      return;
+    }
+
+    setFormSaving(true);
+    setFormError(null);
+    try {
+      const nextDelta: CdrpRegistryDelta = {
+        added: [...registryDelta.added],
+        deletedKeys: [...registryDelta.deletedKeys],
+        editedByKey: { ...registryDelta.editedByKey },
+      };
+
+      if (editingRecord) {
+        if (editingRecord._addedId) {
+          nextDelta.added = nextDelta.added.map((a) =>
+            a.id === editingRecord._addedId
+              ? {
+                  ...a,
+                  tab: formTab,
+                  user: username,
+                  designation: desig,
+                  type: formType,
+                  faction: formTab === 'faction' ? formFaction.trim() : undefined,
+                  changes: formChanges.trim(),
+                  notes: formNotes.trim(),
+                }
+              : a
+          );
+        } else {
+          nextDelta.editedByKey[editingRecord._key] = {
+            user: username,
+            designation: desig,
+            type: formType,
+            faction: formTab === 'faction' ? formFaction.trim() : undefined,
+            changes: formChanges.trim(),
+            notes: formNotes.trim(),
+          };
+        }
+        await persistRegistryDelta(nextDelta, `Updated Class-D record ${desig} (${username})`);
+        setRegistryNotice(`Updated ${desig} (${username})`);
+      } else {
+        const id = `cdrp-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+        const newEntry: CdrpAddedRecord = {
+          id,
+          tab: formTab,
+          row: -Date.now(),
+          user: username,
+          designation: desig,
+          type: formType,
+          faction: formTab === 'faction' ? formFaction.trim() : undefined,
+          changes: formChanges.trim(),
+          notes: formNotes.trim(),
+        };
+        nextDelta.added = [newEntry, ...nextDelta.added];
+        await persistRegistryDelta(nextDelta, `Added Class-D record ${desig} (${username})`);
+        setRegTab(formTab);
+        setPage(1);
+        setRegistryNotice(`Added ${desig} (${username})`);
+      }
+
+      setRecordModalOpen(false);
+      window.setTimeout(() => setRegistryNotice(null), 3500);
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Failed to save record.');
+    } finally {
+      setFormSaving(false);
+    }
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!deletingRecord) return;
+    setDeleteSaving(true);
+    try {
+      const nextDelta: CdrpRegistryDelta = {
+        added: [...registryDelta.added],
+        deletedKeys: [...registryDelta.deletedKeys],
+        editedByKey: { ...registryDelta.editedByKey },
+      };
+      if (deletingRecord._addedId) {
+        nextDelta.added = nextDelta.added.filter((a) => a.id !== deletingRecord._addedId);
+      } else {
+        if (!nextDelta.deletedKeys.includes(deletingRecord._key)) {
+          nextDelta.deletedKeys.push(deletingRecord._key);
+        }
+        delete nextDelta.editedByKey[deletingRecord._key];
+      }
+      await persistRegistryDelta(
+        nextDelta,
+        `Deleted Class-D record ${deletingRecord.designation} (${deletingRecord.user})`
+      );
+      setRegistryNotice(`Deleted ${deletingRecord.designation} (${deletingRecord.user})`);
+      setDeletingRecord(null);
+      window.setTimeout(() => setRegistryNotice(null), 3500);
+    } catch (err) {
+      window.alert(err instanceof Error ? err.message : 'Failed to delete record.');
+    } finally {
+      setDeleteSaving(false);
+    }
+  };
+
+  const activeRows: DisplayCdrpRecord[] = useMemo(() => {
+    return regTab === 'designation'
+      ? mergedRegistry.designation
+      : mergedRegistry.factionDesignation;
+  }, [mergedRegistry, regTab]);
 
   const filteredRows = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -1145,12 +1432,22 @@ export default function CdrpPage() {
             </h2>
             <p className="mt-2 text-xs text-white/55 tabular-nums">
               {records
-                ? `${records.designation.length.toLocaleString()} individual · ${records.factionDesignation.length.toLocaleString()} faction records`
+                ? `${mergedRegistry.designation.length.toLocaleString()} individual · ${mergedRegistry.factionDesignation.length.toLocaleString()} faction records`
                 : 'Loading registry…'}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5" data-cms-ui="true">
+            {canManageRegistry ? (
+              <button
+                type="button"
+                onClick={openInsertModal}
+                className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-4 py-2 text-xs font-semibold text-[#111111] transition-colors hover:bg-amber-300 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+              >
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                Add Record
+              </button>
+            ) : null}
             <div className="inline-flex rounded-full border border-amber-200/15 bg-white/[0.03] p-1">
               <button
                 type="button"
@@ -1258,6 +1555,16 @@ export default function CdrpPage() {
           </div>
         </div>
 
+        {registryNotice ? (
+          <div
+            data-cms-ui="true"
+            className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-4 py-1.5 text-xs font-medium text-emerald-300"
+          >
+            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+            {registryNotice}
+          </div>
+        ) : null}
+
         <div className="mt-4 flex items-center justify-between text-xs text-white/45 tabular-nums">
           <span>
             Showing {pageRows.length} of {filteredRows.length.toLocaleString()} matching records
@@ -1277,11 +1584,12 @@ export default function CdrpPage() {
                 <th className="py-3 pr-4">Designation</th>
                 <th className="py-3 pr-4">Changes</th>
                 <th className="py-3">Notes</th>
+                {canManageRegistry ? <th className="py-3 pl-4 text-right">Actions</th> : null}
               </tr>
             </thead>
             <tbody className="divide-y divide-white/10">
               {pageRows.map((r) => (
-                <tr key={`${regTab}-${r.row}`} className="hover:bg-white/[0.02]">
+                <tr key={r._key} className="hover:bg-white/[0.02]">
                   <td translate="no" className="py-3 pr-4 font-medium text-white">
                     {highlightAmber(r.user || 'N/A', query)}
                   </td>
@@ -1300,6 +1608,28 @@ export default function CdrpPage() {
                   <td className="max-w-xs truncate py-3 text-white/55" title={r.notes}>
                     {highlightAmber(r.notes || '-', query)}
                   </td>
+                  {canManageRegistry ? (
+                    <td className="py-3 pl-4 text-right whitespace-nowrap" data-cms-ui="true">
+                      <div className="inline-flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => openEditModal(r)}
+                          title={`Edit ${r.designation || r.user}`}
+                          className="rounded-lg p-1.5 text-white/55 transition-colors hover:bg-white/10 hover:text-amber-300"
+                        >
+                          <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDeletingRecord(r)}
+                          title={`Delete ${r.designation || r.user}`}
+                          className="rounded-lg p-1.5 text-white/55 transition-colors hover:bg-red-500/15 hover:text-red-300"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </td>
+                  ) : null}
                 </tr>
               ))}
             </tbody>
@@ -1327,6 +1657,290 @@ export default function CdrpPage() {
           </button>
         </div>
       </section>
+
+      {/* INSERT / EDIT CLASS-D RECORD MODAL */}
+      {recordModalOpen ? (
+        <div
+          data-cms-ui="true"
+          className="fixed inset-0 z-[180] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          onClick={() => !formSaving && setRecordModalOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cdrp-record-modal-title"
+            className="w-full max-w-lg rounded-2xl border border-amber-300/25 bg-[#120e08] p-6 text-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+              <h3 id="cdrp-record-modal-title" className="text-lg font-bold text-white">
+                {editingRecord ? `Edit ${editingRecord.designation}` : 'Insert Class-D Record'}
+              </h3>
+              <button
+                type="button"
+                disabled={formSaving}
+                onClick={() => setRecordModalOpen(false)}
+                className="rounded-lg p-1 text-white/50 hover:bg-white/10 hover:text-white"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveRecord} className="mt-5 space-y-4">
+              {/* Registry Tab Selector */}
+              {!editingRecord || editingRecord._addedId ? (
+                <div>
+                  <label className="block text-[11px] font-semibold tracking-wider text-white/55 uppercase">
+                    Registry List
+                  </label>
+                  <div className="mt-1.5 inline-flex rounded-full border border-amber-200/15 bg-white/[0.03] p-1">
+                    <button
+                      type="button"
+                      onClick={() => setFormTab('designation')}
+                      className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-colors ${
+                        formTab === 'designation'
+                          ? 'bg-amber-400 text-[#111111]'
+                          : 'text-white/65 hover:text-white'
+                      }`}
+                    >
+                      Individual
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setFormTab('faction')}
+                      className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-colors ${
+                        formTab === 'faction'
+                          ? 'bg-amber-400 text-[#111111]'
+                          : 'text-white/65 hover:text-white'
+                      }`}
+                    >
+                      Faction
+                    </button>
+                  </div>
+                </div>
+              ) : null}
+
+              {/* Designation Number + Live Duplicate Checker */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="cdrp-form-no"
+                    className="block text-[11px] font-semibold tracking-wider text-white/55 uppercase"
+                  >
+                    Designation No. *
+                  </label>
+                  <input
+                    id="cdrp-form-no"
+                    type="text"
+                    required
+                    autoComplete="off"
+                    value={formNo}
+                    onChange={(e) => setFormNo(e.target.value)}
+                    placeholder="D-4160 or 4160"
+                    className={`mt-1.5 w-full rounded-xl border bg-white/[0.04] px-3.5 py-2 text-xs text-white placeholder:text-white/35 focus:outline-none ${
+                      duplicateMatch
+                        ? 'border-red-400/70 focus:border-red-400'
+                        : normalizedFormNo
+                          ? 'border-emerald-400/50 focus:border-emerald-400'
+                          : 'border-white/15 focus:border-amber-400/60'
+                    }`}
+                  />
+                  {normalizedFormNo ? (
+                    duplicateMatch ? (
+                      <div className="mt-1.5 flex items-start gap-1.5 text-[11px] text-red-300">
+                        <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span>
+                          {normalizedFormNo} already exists ({duplicateMatch.user} ·{' '}
+                          {duplicateMatch.type})
+                        </span>
+                      </div>
+                    ) : (
+                      <div className="mt-1.5 flex items-center gap-1.5 text-[11px] text-emerald-300">
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span>{normalizedFormNo} is available</span>
+                      </div>
+                    )
+                  ) : null}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="cdrp-form-type"
+                    className="block text-[11px] font-semibold tracking-wider text-white/55 uppercase"
+                  >
+                    Classification
+                  </label>
+                  <select
+                    id="cdrp-form-type"
+                    value={formType}
+                    onChange={(e) => setFormType(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#1b150c] px-3.5 py-2 text-xs text-white focus:border-amber-400/60 focus:outline-none"
+                  >
+                    {RECORD_TYPES.map((t) => (
+                      <option key={t} value={t} className="bg-[#120e08] text-white">
+                        {t}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {/* Username (+ optional Faction) */}
+              <div className={`grid grid-cols-1 gap-4 ${formTab === 'faction' ? 'sm:grid-cols-2' : ''}`}>
+                <div>
+                  <label
+                    htmlFor="cdrp-form-user"
+                    className="block text-[11px] font-semibold tracking-wider text-white/55 uppercase"
+                  >
+                    Username *
+                  </label>
+                  <input
+                    id="cdrp-form-user"
+                    type="text"
+                    required
+                    autoComplete="off"
+                    value={formUser}
+                    onChange={(e) => setFormUser(e.target.value)}
+                    placeholder="Roblox username"
+                    className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs text-white placeholder:text-white/35 focus:border-amber-400/60 focus:outline-none"
+                  />
+                  {existingUserMatch ? (
+                    <div className="mt-1 text-[11px] text-amber-300/80">
+                      Note: {existingUserMatch.user} also holds {existingUserMatch.designation}.
+                    </div>
+                  ) : null}
+                </div>
+
+                {formTab === 'faction' ? (
+                  <div>
+                    <label
+                      htmlFor="cdrp-form-faction"
+                      className="block text-[11px] font-semibold tracking-wider text-white/55 uppercase"
+                    >
+                      Faction
+                    </label>
+                    <input
+                      id="cdrp-form-faction"
+                      type="text"
+                      autoComplete="off"
+                      value={formFaction}
+                      onChange={(e) => setFormFaction(e.target.value)}
+                      placeholder="e.g. TSB, TBB, TPR"
+                      className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs text-white placeholder:text-white/35 focus:border-amber-400/60 focus:outline-none"
+                    />
+                  </div>
+                ) : null}
+              </div>
+
+              {/* Changes */}
+              <div>
+                <label
+                  htmlFor="cdrp-form-changes"
+                  className="block text-[11px] font-semibold tracking-wider text-white/55 uppercase"
+                >
+                  Changes (Optional)
+                </label>
+                <input
+                  id="cdrp-form-changes"
+                  type="text"
+                  value={formChanges}
+                  onChange={(e) => setFormChanges(e.target.value)}
+                  placeholder="e.g. Type-III -> Type-II (22/12/26)"
+                  className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs text-white placeholder:text-white/35 focus:border-amber-400/60 focus:outline-none"
+                />
+              </div>
+
+              {/* Notes */}
+              <div>
+                <label
+                  htmlFor="cdrp-form-notes"
+                  className="block text-[11px] font-semibold tracking-wider text-white/55 uppercase"
+                >
+                  Notes (Optional)
+                </label>
+                <textarea
+                  id="cdrp-form-notes"
+                  rows={2}
+                  value={formNotes}
+                  onChange={(e) => setFormNotes(e.target.value)}
+                  placeholder="e.g. Promoted via TSEM, legacy number, etc."
+                  className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs text-white placeholder:text-white/35 focus:border-amber-400/60 focus:outline-none"
+                />
+              </div>
+
+              {formError ? (
+                <div className="rounded-xl border border-red-400/35 bg-red-500/10 px-3.5 py-2 text-xs text-red-200">
+                  {formError}
+                </div>
+              ) : null}
+
+              <div className="flex items-center justify-end gap-2.5 border-t border-white/10 pt-4">
+                <button
+                  type="button"
+                  disabled={formSaving}
+                  onClick={() => setRecordModalOpen(false)}
+                  className="rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-white/75 hover:bg-white/10 hover:text-white"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={formSaving || Boolean(duplicateMatch)}
+                  className="rounded-full bg-amber-400 px-5 py-2 text-xs font-semibold text-[#111111] transition-colors hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  {formSaving
+                    ? 'Saving…'
+                    : editingRecord
+                      ? 'Save Changes'
+                      : 'Insert Record'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      ) : null}
+
+      {/* DELETE CONFIRMATION MODAL */}
+      {deletingRecord ? (
+        <div
+          data-cms-ui="true"
+          className="fixed inset-0 z-[180] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          onClick={() => !deleteSaving && setDeletingRecord(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="w-full max-w-sm rounded-2xl border border-red-400/30 bg-[#140c0c] p-6 text-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 className="text-base font-bold text-white">Delete Class-D Record?</h3>
+            <p className="mt-2 text-xs leading-relaxed text-white/70">
+              Remove{' '}
+              <strong className="text-amber-200">{deletingRecord.designation || 'N/A'}</strong>{' '}
+              assigned to <strong className="text-white">{deletingRecord.user}</strong> from the
+              live registry?
+            </p>
+            <div className="mt-5 flex items-center justify-end gap-2.5">
+              <button
+                type="button"
+                disabled={deleteSaving}
+                onClick={() => setDeletingRecord(null)}
+                className="rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-white/75 hover:bg-white/10 hover:text-white"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={deleteSaving}
+                onClick={handleConfirmDelete}
+                className="rounded-full bg-red-500 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-red-400 disabled:opacity-50"
+              >
+                {deleteSaving ? 'Deleting…' : 'Delete Record'}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       {/* OFFICIAL CDRP SIGNATORIES (3x3 CALLIGRAPHIC PLAQUE) */}
       <footer className="mx-auto max-w-[1400px] border-t border-amber-200/10 px-6 py-20 sm:px-12">
